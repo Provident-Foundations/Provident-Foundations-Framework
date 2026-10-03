@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel;
 using System.Drawing.Drawing2D;
+using Provident.Foundations.WinForms.Controls.Inheritable;
 
 namespace Provident.Foundations.WinForms.Controls;
 

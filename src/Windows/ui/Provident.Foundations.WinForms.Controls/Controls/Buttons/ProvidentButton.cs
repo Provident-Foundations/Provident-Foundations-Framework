@@ -1,10 +1,12 @@
 ﻿using Provident.Foundations.Events.Arguments;
 using Provident.Foundations.Events.Delegates;
 using System.ComponentModel;
+using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.Runtime.InteropServices;
 
-namespace Provident.Foundations.WinForms.Controls;
+namespace Provident.Foundations.WinForms.Controls.Buttons;
 
 /// <summary>
 /// Provides the simple customizable button implementation.
@@ -69,6 +71,9 @@ public class ProvidentButton : Button, IExceptionEventControl
 
     // Border
     private int _borderWidth;
+
+    private int _cornerRadius = 6;
+    private bool _drawBorder = true;
 
     // Internal flags.
     private bool _checked;
@@ -159,6 +164,46 @@ public class ProvidentButton : Button, IExceptionEventControl
                 _hover = false;
             }
 
+            Invalidate();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the size of the corners of the button.
+    /// </summary>
+    /// <value>
+    /// An integer indicating the corner radius size, in pixels.
+    /// </value>
+    [Browsable(true),
+     Category("Appearance"),
+    DesignerSerializationVisibility(DesignerSerializationVisibility.Visible),
+    Description("Gets or sets the size of the rounded corners of the button.")]
+    public int CornerRadius
+    {
+        get => _cornerRadius;
+        set
+        {
+            _cornerRadius = value;
+            Invalidate();
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets a value indicating whether to draw the border.
+    /// </summary>
+    /// <value>
+    /// <b>true</b> to draw the border; otherwise, <b>false</b>.
+    /// </value>
+    [Browsable(true),
+     Category("Appearance"),
+    DesignerSerializationVisibility(DesignerSerializationVisibility.Visible),
+    Description("Gets or sets the size of the rounded corners of the button.")]
+    public bool DrawBorder
+    {
+        get => _drawBorder;
+        set
+        {
+            _drawBorder = value;
             Invalidate();
         }
     }
@@ -307,6 +352,30 @@ public class ProvidentButton : Button, IExceptionEventControl
         set
         {
             base.Image = value;
+            Invalidate();
+        }
+    }
+    /// <summary>
+    ///  Retrieves the current font for this control. This will be the font used
+    ///  by default for painting and text in the control.
+    /// </summary>
+    [Browsable(true),
+     DesignerSerializationVisibility(DesignerSerializationVisibility.Visible),
+     Category("Appearance"),
+     Localizable(true),
+     AmbientValue(null),
+     Description("The Font for the text to be displayed."),
+     AllowNull()]
+    public override Font Font
+    {
+        get => base.Font;
+        set
+        {
+            _normalFont = value;
+            _hoverFont = value;
+            _pressedFont = value;
+            base.Font = value;
+            Refresh();
             Invalidate();
         }
     }
@@ -669,17 +738,6 @@ public class ProvidentButton : Button, IExceptionEventControl
     }
 
     /// <summary>
-    /// Paints the background of the control.
-    /// </summary>
-    /// <param name="pevent">The <see cref="PaintEventArgs"/> instance containing the event data.</param>
-    protected override void OnPaintBackground(PaintEventArgs pevent)
-    {
-        base.OnPaintBackground(pevent);
-        //SetDrawingQuality(pevent.Graphics);
-        //DrawBackground(pevent.Graphics);
-    }
-
-    /// <summary>
     /// Raises the <see cref="Control.Paint" /> event.
     /// </summary>
     /// <param name="pevent">A <see cref="PaintEventArgs" /> that contains the event data.</param>
@@ -687,6 +745,14 @@ public class ProvidentButton : Button, IExceptionEventControl
     {
         Graphics g = pevent.Graphics;
         SetDrawingQuality(g);
+
+        // Draw the border.
+        if (_drawBorder)
+        {
+            ExecuteDrawBorder(g);
+        }
+
+        // Draw the background.
         DrawBackground(g);
 
         // Use the correct font.
@@ -699,7 +765,11 @@ public class ProvidentButton : Button, IExceptionEventControl
         DrawText(g, textFont);
 
         // Draw the border.
-        DrawBorder(g);
+        if (_drawBorder)
+        {
+            ExecuteDrawBorder(g);
+        }
+
     }
 
     /// <summary>Raises the <see cref="Control.Resize" /> event.</summary>
@@ -800,12 +870,15 @@ public class ProvidentButton : Button, IExceptionEventControl
     /// <param name="g">
     /// The <see cref="Graphics"/> object used to draw the button.
     /// </param>
-    private void DrawBorder(Graphics g)
+    private void ExecuteDrawBorder(Graphics g)
     {
         if (_borderWidth > 0)
         {
+            int r = _cornerRadius;
+
+            GraphicsPath path = RoundedRect(new Rectangle(0,0, Width-1, Height-1), r);
             using Pen borderPen = GetBorderPen();
-            g.DrawRectangle(borderPen, 0, 0, ClientRectangle.Width - 1, ClientRectangle.Height - 1);
+            g.DrawPath(borderPen, path);
         }
     }
     /// <summary>
@@ -936,8 +1009,8 @@ public class ProvidentButton : Button, IExceptionEventControl
     {
         LinearGradientBrush backBrush;
 
-        Rectangle actualRectangle = new(ClientRectangle.X, ClientRectangle.Y - 1, ClientRectangle.Width,
-            ClientRectangle.Height + 2);
+
+        Rectangle actualRectangle = new(0, 0, Width - 1, Height - 1);
 
         if (_pressed)
         {
@@ -957,8 +1030,12 @@ public class ProvidentButton : Button, IExceptionEventControl
                 _normalDirection);
         }
 
-        g.FillRectangle(backBrush, actualRectangle);
-        backBrush.Dispose();
+        g.Clear(Parent?.BackColor ?? Color.White);
+        using (GraphicsPath path = RoundedRect(actualRectangle, _cornerRadius))
+        {
+            g.FillPath(backBrush, path);
+            backBrush.Dispose();
+        }
     }
 
     /// <summary>
@@ -999,9 +1076,13 @@ public class ProvidentButton : Button, IExceptionEventControl
         {
             textFont = _hoverFont;
         }
-        else
+        else if (_normalFont is not null)
         {
             textFont = _normalFont;
+        }
+        else
+        {
+            textFont = Font;
         }
 
         return textFont;
@@ -1107,5 +1188,27 @@ public class ProvidentButton : Button, IExceptionEventControl
             g.TextRenderingHint = TextRenderingHint.ClearTypeGridFit;
         }
     }
+
+    private GraphicsPath RoundedRect(Rectangle bounds, int radius)
+    {
+        int diameter = radius * 2;
+        Size size = new Size(diameter, diameter);
+        Rectangle arc = new Rectangle(bounds.Location, size);
+        GraphicsPath path = new GraphicsPath();
+
+        // top left
+        path.AddArc(arc, 180, 90);
+        // top right
+        arc.X = bounds.Right - diameter;
+        path.AddArc(arc, 270, 90);
+        // bottom right
+        arc.Y = bounds.Bottom - diameter;
+        path.AddArc(arc, 0, 90);
+        // bottom left
+        arc.X = bounds.Left;
+        path.AddArc(arc, 90, 90);
+        path.CloseFigure();
+        return path;
+    }    
     #endregion
 }

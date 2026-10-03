@@ -300,7 +300,7 @@ public sealed class AdvancedLabel : Label, IExceptionEventControl
     private Rectangle CreateAdjustmentRectangle()
     {
         return new Rectangle(
-            ClientRectangle.X - 5,
+            ClientRectangle.X - 3,
             ClientRectangle.Y - 4,
             ClientRectangle.Width + 10,
             ClientRectangle.Height + 5);

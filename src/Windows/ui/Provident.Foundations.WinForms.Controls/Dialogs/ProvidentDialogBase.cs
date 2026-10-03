@@ -530,7 +530,7 @@ public partial class ProvidentDialogBase : Form
 
         // ProvidentDialogBase
         AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
-        AutoScaleMode = AutoScaleMode.Font;
+        AutoScaleMode = AutoScaleMode.Dpi;
         ClientSize = new Size(800, 600);
         Name = "ProvidentDialogBase";
         DoubleBuffered = true;

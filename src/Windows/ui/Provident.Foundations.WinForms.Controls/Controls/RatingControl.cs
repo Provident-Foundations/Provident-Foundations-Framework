@@ -1,4 +1,5 @@
-﻿using System.ComponentModel;
+﻿using Provident.Foundations.WinForms.Controls.Inheritable;
+using System.ComponentModel;
 
 namespace Provident.Foundations.WinForms.Controls;
 

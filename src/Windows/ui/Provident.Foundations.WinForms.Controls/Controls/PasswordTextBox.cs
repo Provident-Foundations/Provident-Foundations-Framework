@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using Provident.Foundations.Constants;
+using Provident.Foundations.WinForms.Controls.Inheritable;
 
 namespace Provident.Foundations.WinForms.Controls;
 
@@ -19,7 +20,10 @@ public partial class PasswordTextBox : ProvidentControlBase
     public PasswordTextBox()
     {
         InitializeComponent();
+        VisualStylesMode = VisualStylesMode.Latest;
+        Height = PasswordText.Height + 2;
     }
+
     /// <summary> 
     /// Clean up any resources being used.
     /// </summary>
@@ -160,7 +164,6 @@ public partial class PasswordTextBox : ProvidentControlBase
         PasswordText.TextChanged += HandleTextChanged;
         PasswordText.KeyPress += HandleKeyPress;
 
-
         ViewHideButton.LostFocus += HandleLostFocus;
         PasswordText.LostFocus += HandleLostFocus;
     }
@@ -199,9 +202,12 @@ public partial class PasswordTextBox : ProvidentControlBase
     {
         if (IsHandleCreated)
         {
+            PasswordText.TextChanged -= HandleTextChanged;
             if (PasswordText.PasswordChar == '*')
             {
                 PasswordText.PasswordChar = CharacterConstants.NullChar;
+                PasswordText.Invalidate();
+                PasswordText.Refresh();
                 ViewHideButton.Image = Properties.Resources.HideItemIcon;
             }
             else
@@ -209,6 +215,7 @@ public partial class PasswordTextBox : ProvidentControlBase
                 PasswordText.PasswordChar = '*';
                 ViewHideButton.Image = Properties.Resources.ViewItemIcon;
             }
+            PasswordText.TextChanged += HandleTextChanged;
         }
     }
     /// <summary>

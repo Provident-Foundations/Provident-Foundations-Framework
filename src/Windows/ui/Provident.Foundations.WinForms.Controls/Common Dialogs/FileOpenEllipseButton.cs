@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.WinForms.Controls;
+﻿using Provident.Foundations.WinForms.Controls.Buttons;
 using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 

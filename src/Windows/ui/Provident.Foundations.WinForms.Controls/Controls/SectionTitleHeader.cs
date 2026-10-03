@@ -1,6 +1,7 @@
 ﻿using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Design;
+using Provident.Foundations.WinForms.Controls.Inheritable;
 
 namespace Provident.Foundations.WinForms.Controls;
 
@@ -27,7 +28,6 @@ public partial class SectionTitleHeader : ProvidentControlBase
     public SectionTitleHeader()
     {
         InitializeComponent();
-        TitleLabel.Text = DefaultText;
     }
     /// <summary>
     /// Clean up any resources being used.
@@ -54,16 +54,54 @@ public partial class SectionTitleHeader : ProvidentControlBase
     /// is the value of the <see cref="P:System.Windows.Forms.Control.DefaultFont" /> property.
     /// </returns>
     [Description("Gets or sets font settings applied to the control."),
+     Browsable(true),
      DesignerSerializationVisibility(DesignerSerializationVisibility.Visible),
      AllowNull(),
-     Category("Appearance")]
+     Category("Appearance"),
+     Localizable(true),
+     AmbientValue(null)]
     public override Font Font
     {
-        get => TitleLabel.Font;
+        get
+        {
+            return base.Font;
+        }
         set
         {
-            TitleLabel.Font = value;
-            Invalidate();
+            base.Font = value;
+            if (TitleLabel is not null)
+            {
+                TitleLabel.Font = value;
+                Invalidate();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Gets or sets the control's foreground color.
+    /// </summary>
+    /// <value>
+    /// A <see cref="Color"/> structure indicating the color.
+    /// </value>
+    [Description("Gets or sets the foreground color for the control."),
+     Browsable(true),
+     DesignerSerializationVisibility(DesignerSerializationVisibility.Visible),
+     AllowNull(),
+     DefaultValue(typeof(Color)),
+     Category("Appearance"),
+     Localizable(true),
+     AmbientValue(null)]
+    public override Color ForeColor 
+    { 
+        get => base.ForeColor;
+        set
+        {
+            base.ForeColor = value;
+            if (TitleLabel is not null)
+            {
+                TitleLabel.ForeColor = value;
+                DividerLine.ForeColor = value;
+            }
         }
     }
     /// <summary>
@@ -86,10 +124,41 @@ public partial class SectionTitleHeader : ProvidentControlBase
         get => TitleLabel.Text;
         set
         {
-            TitleLabel.Text = value;
-            OnTextChanged(EventArgs.Empty);
-            Invalidate();
+            if (TitleLabel is not null)
+            {
+                TitleLabel.Text = value;
+                OnTextChanged(EventArgs.Empty);
+                Invalidate();
+            }
         }
     }
+
+    /// <summary>
+    ///  Indicates whether the user can give the focus to this control using the TAB
+    ///  key. This property is read-only.
+    /// </summary>
+    [Category("Behavior")]
+    [DefaultValue(false)]
+    [Description("Indicates whether the user can give the focus to this control using the TAB key.")]
+    public new bool TabStop
+    {
+        get => false;
+        set
+        {
+            base.TabStop = false;
+        }
+    }
+
     #endregion
+
+    /// <summary>
+    /// 
+    /// </summary>
+    protected override void InitializeDataContent()
+    {
+        if (TitleLabel.Text.Length == 0)
+        {
+            TitleLabel.Text = DefaultText;
+        }
+    }
 }

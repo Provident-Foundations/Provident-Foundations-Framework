@@ -1,4 +1,6 @@
-﻿namespace Provident.Foundations.WinForms.Controls;
+﻿using Provident.Foundations.WinForms.Controls.Buttons;
+
+namespace Provident.Foundations.WinForms.Controls;
 
 partial class PasswordTextBox
 {
@@ -15,7 +17,7 @@ partial class PasswordTextBox
     /// </summary>
     private void InitializeComponent()
     {
-        ViewHideButton = new ();
+        ViewHideButton = new ProvidentButton();
         PasswordText = new TextBox();
         SuspendLayout();
         // 
@@ -24,6 +26,7 @@ partial class PasswordTextBox
         ViewHideButton.BorderWidth = 1;
         ViewHideButton.Checked = false;
         ViewHideButton.Dock = DockStyle.Right;
+        ViewHideButton.FlatStyle = FlatStyle.Popup;
         ViewHideButton.HoverBorderColor = Color.Gray;
         ViewHideButton.HoverDirection = System.Drawing.Drawing2D.LinearGradientMode.BackwardDiagonal;
         ViewHideButton.HoverEndColor = Color.FromArgb(224, 224, 224);
@@ -31,7 +34,7 @@ partial class PasswordTextBox
         ViewHideButton.HoverForeColor = Color.Black;
         ViewHideButton.HoverStartColor = Color.FromArgb(218, 194, 204);
         ViewHideButton.Image = Properties.Resources.ViewItemIcon;
-        ViewHideButton.Location = new Point(252, 0);
+        ViewHideButton.Location = new Point(495, 0);
         ViewHideButton.Name = "ViewHideButton";
         ViewHideButton.NormalBorderColor = Color.Gray;
         ViewHideButton.NormalDirection = System.Drawing.Drawing2D.LinearGradientMode.ForwardDiagonal;
@@ -45,7 +48,7 @@ partial class PasswordTextBox
         ViewHideButton.PressedFont = new Font("Segoe UI", 9.75F);
         ViewHideButton.PressedForeColor = Color.White;
         ViewHideButton.PressedStartColor = Color.Gray;
-        ViewHideButton.Size = new Size(32, 25);
+        ViewHideButton.Size = new Size(32, 31);
         ViewHideButton.TabIndex = 0;
         ViewHideButton.TabStop = false;
         ViewHideButton.UseVisualStyleBackColor = true;
@@ -57,7 +60,7 @@ partial class PasswordTextBox
         PasswordText.Name = "PasswordText";
         PasswordText.PasswordChar = '*';
         PasswordText.PlaceholderText = "(Password)";
-        PasswordText.Size = new Size(252, 25);
+        PasswordText.Size = new Size(495, 32);
         PasswordText.TabIndex = 1;
         // 
         // PasswordTextBox
@@ -66,8 +69,9 @@ partial class PasswordTextBox
         AutoScaleMode = AutoScaleMode.Dpi;
         Controls.Add(PasswordText);
         Controls.Add(ViewHideButton);
+        Font = new Font("Segoe UI", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
         Name = "PasswordTextBox";
-        Size = new Size(284, 25);
+        Size = new Size(527, 31);
         ResumeLayout(false);
         PerformLayout();
     }
