@@ -138,7 +138,7 @@ public static class CommonDialogProvider
             ShowHiddenFiles = profile.ShowHiddenFiles,
             ShowHelp = profile.ShowHelp,
             SupportMultiDottedExtensions = profile.SupportMultiDottedExtensions,
-            Title = profile.Title
+            Title = profile.Title,
         };
 
         DialogResult result = dialog.ShowDialog();

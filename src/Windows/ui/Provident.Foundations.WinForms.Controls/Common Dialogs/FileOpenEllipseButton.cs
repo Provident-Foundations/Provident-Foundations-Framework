@@ -13,6 +13,13 @@ namespace Provident.Foundations.WinForms.CommonDialogs;
 /// <seealso cref="OpenFileDialog" />
 public class FileOpenEllipseButton : ProvidentButton, IOpenFileProfile
 {
+    #region Public Events
+    /// <summary>
+    /// Occurs when a valid file name is selected by the user.
+    /// </summary>
+    public event EventHandler<string>? FileSelected;
+    #endregion
+
     #region Private Member Declarations
     /// <summary>
     /// The ellipsis / button text.
@@ -302,6 +309,19 @@ public class FileOpenEllipseButton : ProvidentButton, IOpenFileProfile
     }
     #endregion
 
+    #region Protected Event Methods
+    /// <summary>
+    /// Raises the <see cref="FileSelected"/> event.
+    /// </summary>
+    /// <param name="fileName">
+    /// A string containing the name of the file selected by the user in the Open File dialog.
+    /// </param>
+    protected virtual void OnFileSelected(string fileName)
+    {
+        FileSelected?.Invoke(this, fileName);
+    }
+    #endregion
+
     #region Protected Method Overrides
     /// <summary>
     /// Raises the <see cref="E:System.Windows.Forms.Control.Click" /> event,
@@ -314,7 +334,11 @@ public class FileOpenEllipseButton : ProvidentButton, IOpenFileProfile
     {
         if (_profile != null)
         {
-            CommonDialogProvider.GetFileToOpen(_profile);
+            string? fileName = CommonDialogProvider.GetFileToOpen(_profile);
+            if (!string.IsNullOrEmpty(fileName))
+            {
+                OnFileSelected(fileName);
+            }
         }
         base.OnClick(e);
     }

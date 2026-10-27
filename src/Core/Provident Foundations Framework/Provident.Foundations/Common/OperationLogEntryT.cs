@@ -1,0 +1,45 @@
+﻿using Microsoft.Extensions.Logging;
+using Provident.Foundations.Abstractions;
+using Provident.Foundations.Collections;
+
+namespace Provident.Foundations.Common
+{
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <typeparam name="T"></typeparam>
+    public class OperationLogEntry : DisposableObjectBase
+    {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="disposing"></param>
+        protected override void Dispose(bool disposing)
+        {
+            Exceptions?.Clear();
+            Message = null;
+            base.Dispose(disposing);
+        }
+
+        /// <summary>
+        /// Gets or sets the date and time the item was created.
+        /// </summary>
+        public DateTime LogDateTime { get; } = DateTime.Now;
+
+        /// <summary>
+        /// Gets or sets the level of the logging item.
+        /// </summary>
+        public LogLevel Level { get; set; }
+
+        /// <summary>
+        /// Gets or ets the text message to store for the log item.
+        /// 
+        /// </summary>
+        public string? Message { get; set; }
+
+        /// <summary>
+        /// Gets the reference to the list of exceptions.
+        /// </summary>
+        public ExceptionCollection Exceptions { get; } = [];
+    }
+}

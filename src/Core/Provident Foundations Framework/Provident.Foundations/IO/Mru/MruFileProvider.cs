@@ -158,7 +158,7 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
     {
         if (!IsDisposed)
         {
-            _entries ??= new MruFileEntryList();
+            _entries ??= [];
             if (entry is MruFileEntry fileEntry)
             {
                 _entries.Add(fileEntry);

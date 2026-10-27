@@ -19,6 +19,7 @@ public class OperationResult : DisposableObjectBase, IOperationResult
     public OperationResult()
     {
         Exceptions = [];
+        Messages = [];
     }
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult"/> class.
@@ -62,6 +63,7 @@ public class OperationResult : DisposableObjectBase, IOperationResult
         if (!IsDisposed && disposing)
         {
             Exceptions?.Clear();
+            Messages?.Clear();
         }
 
         Exceptions = null;
@@ -70,6 +72,7 @@ public class OperationResult : DisposableObjectBase, IOperationResult
     }
     #endregion
 
+    #region Public Properties
     /// <summary>
     /// Gets the reference to the list of exceptions encountered during the operation.
     /// </summary>
@@ -99,6 +102,15 @@ public class OperationResult : DisposableObjectBase, IOperationResult
     /// A string containing a user message.
     /// </value>
     public string? Message { get; set; }
+
+    /// <summary>
+    /// Gets the reference to the list of messages.
+    /// </summary>
+    /// <value>
+    /// A <see cref="List{T}"/> of <see cref="string"/> values containing informational or debug messages.
+    /// </value>
+    public List<string>? Messages { get; private set; } 
+
     /// <summary>
     /// Gets or sets a value indicating whether the related operation
     /// was successful.
@@ -107,6 +119,7 @@ public class OperationResult : DisposableObjectBase, IOperationResult
     ///   <c>true</c> if the related operation was successful; otherwise, <c>false</c>.
     /// </value>
     public bool Success { get; set; }
+    #endregion
 
     #region Public Methods / Functions        
     /// <summary>
@@ -138,6 +151,19 @@ public class OperationResult : DisposableObjectBase, IOperationResult
             Exceptions.AddRange(exceptions);
         }
     }
+
+    /// <summary>
+    /// Adds an informational or debug message to the messages list.
+    /// </summary>
+    /// <param name="message">
+    /// A string containg the message to be added.
+    /// </param>
+    public void AddMessage(string message)
+    {
+        Messages ??= [];
+        Messages.Add(message);
+    }
+
     /// <summary>
     /// Copies the data in the current instance to the provided instance.
     /// </summary>
