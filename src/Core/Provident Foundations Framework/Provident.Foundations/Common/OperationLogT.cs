@@ -27,6 +27,25 @@ namespace Provident.Foundations.Common
                 Message = message
             });
         }
+        /// <summary>
+        /// Adds a failure message to the log.
+        /// </summary>
+        /// <param name="message">
+        /// A string containing the text of the failure message.
+        /// </param>
+        /// <param name="file">
+        /// A string containing the name of the file.
+        /// </param>
+        public void AddFailure(string message, string file)
+        {
+            Entries.Add(new OperationLogEntry
+            {
+                Level = Microsoft.Extensions.Logging.LogLevel.Error,
+                Message = message,
+                File = file
+
+            });
+        }
 
         /// <summary>
         /// Adds an informational message to the log.

@@ -11,13 +11,14 @@ namespace Provident.Foundations.Common
     public class OperationLogEntry : DisposableObjectBase
     {
         /// <summary>
-        /// 
+        /// Rel
         /// </summary>
         /// <param name="disposing"></param>
         protected override void Dispose(bool disposing)
         {
             Exceptions?.Clear();
             Message = null;
+            File = null;
             base.Dispose(disposing);
         }
 
@@ -30,6 +31,11 @@ namespace Provident.Foundations.Common
         /// Gets or sets the level of the logging item.
         /// </summary>
         public LogLevel Level { get; set; }
+
+        /// <summary>
+        /// Gets or sets the name of the related file.
+        /// </summary>
+        public string? File { get; set; }
 
         /// <summary>
         /// Gets or ets the text message to store for the log item.
