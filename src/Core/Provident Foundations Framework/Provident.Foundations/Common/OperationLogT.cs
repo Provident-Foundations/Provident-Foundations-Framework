@@ -27,6 +27,7 @@ namespace Provident.Foundations.Common
                 Message = message
             });
         }
+        
         /// <summary>
         /// Adds a failure message to the log.
         /// </summary>

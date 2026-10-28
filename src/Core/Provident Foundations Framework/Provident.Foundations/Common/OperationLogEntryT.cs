@@ -38,10 +38,19 @@ namespace Provident.Foundations.Common
         public string? File { get; set; }
 
         /// <summary>
+        /// Gets or sets the line number in the related file.
+        /// </summary>
+        public int? LineNumber { get; set; }
+
+        /// <summary>
         /// Gets or ets the text message to store for the log item.
-        /// 
         /// </summary>
         public string? Message { get; set; }
+
+        /// <summary>
+        /// Gets or sets the description or name of a parent context.
+        /// </summary>
+        public string? ParentReference { get; set; }
 
         /// <summary>
         /// Gets the reference to the list of exceptions.
