@@ -5,13 +5,12 @@ using Provident.Foundations.Collections;
 namespace Provident.Foundations.Common
 {
     /// <summary>
-    /// 
+    /// Represents a single entry in the operation log.
     /// </summary>
-    /// <typeparam name="T"></typeparam>
     public class OperationLogEntry : DisposableObjectBase
     {
         /// <summary>
-        /// Rel
+        /// Cleans up any resources used by the object.
         /// </summary>
         /// <param name="disposing"></param>
         protected override void Dispose(bool disposing)

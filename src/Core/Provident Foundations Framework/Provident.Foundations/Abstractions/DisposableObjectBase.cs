@@ -55,6 +55,7 @@ public abstract class DisposableObjectBase : IDisposable
         Dispose(true);
         GC.SuppressFinalize(this);
     }
+
     /// <summary>
     /// Finalizes an instance of the <see cref="DisposableObjectBase"/> class.
     /// </summary>
