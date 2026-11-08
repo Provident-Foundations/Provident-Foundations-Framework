@@ -2,6 +2,7 @@
 	x:Class="Provident.Foundations.Wpf.Controls.SolutionExplorerControl"
 	xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+	xmlns:behave="clr-namespace:Provident.Foundations.Wpf.Controls.Behaviors"
 	xmlns:local="clr-namespace:Provident.Foundations.Wpf.Controls"
 	MinWidth="240"
 	Foreground="White">
@@ -75,6 +76,12 @@
 						</StackPanel>
 					</HierarchicalDataTemplate>
 				</TreeView.Resources>
+				<TreeView.ItemContainerStyle>
+					<Style TargetType="TreeViewItem">
+						<Setter Property="behave:MouseDoubleClickBehavior.Command" Value="{Binding DoubleClickCommand}" />
+						<Setter Property="behave:MouseDoubleClickBehavior.CommandParameter" Value="{Binding}" />
+					</Style>
+				</TreeView.ItemContainerStyle>
 			</TreeView>
 		</DockPanel>
 	</Border>
