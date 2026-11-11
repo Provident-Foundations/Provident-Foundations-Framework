@@ -1,5 +1,5 @@
-using CommunityToolkit.Mvvm.Input;
 using Provident.Foundations.VisualStudio.Model;
+using Provident.Foundations.Wpf.Controls.SolutionExplorer;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Windows;
@@ -12,20 +12,22 @@ namespace Provident.Foundations.Wpf.Controls;
 /// </summary>
 public partial class SolutionExplorerControl : UserControl
 {
+    #region Public Events
     /// <summary>
-    /// Identifies the <see cref="Solution"/> dependency property.
+    /// Occurs when an item in the tree is double-clicked.
     /// </summary>
-    public static readonly DependencyProperty SolutionProperty = DependencyProperty.Register(
-        nameof(Solution),
-        typeof(VsSolutionModel),
-        typeof(SolutionExplorerControl),
-        new PropertyMetadata(null, HandleSolutionChanged));
+    public event SolutionExplorerNodeEventHandler? NodeDoubleClicked;
 
     /// <summary>
     /// Occurs when the displayed solution is closed.
     /// </summary>
     public event EventHandler? SolutionClosed;
+    #endregion
 
+    #region Private Member Declarations
+    #endregion
+
+    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="SolutionExplorerControl"/> class.
     /// </summary>
@@ -35,25 +37,77 @@ public partial class SolutionExplorerControl : UserControl
     public SolutionExplorerControl()
     {
         InitializeComponent();
+
+        SolutionTree.MouseDoubleClick += HandleItemDoubleClicked;
+    }
+    #endregion
+
+    #region Public Dependency Properties
+    /// <summary>
+    /// Identifies the <see cref="SelectedProject"/> dependency property.
+    /// </summary>
+    private static readonly DependencyProperty SelectedProjectProperty = DependencyProperty.Register(
+        nameof(SelectedProject),
+        typeof(SolutionProjectModel),
+        typeof(SolutionExplorerControl),
+        new PropertyMetadata(null));
+
+    /// <summary>
+    /// Identifies the <see cref="Solution"/> dependency property.
+    /// </summary>
+    public static readonly DependencyProperty SolutionProperty = DependencyProperty.Register(
+        nameof(Solution),
+        typeof(VsSolutionModel),
+        typeof(SolutionExplorerControl),
+        new PropertyMetadata(null, HandleSolutionChanged));
+    #endregion
+
+    #region Public Properties
+    /// <summary>
+    /// Gets the reference to the currently selected project, when a project node is selected.
+    /// </summary>
+    /// <value>
+    /// The selected <see cref="SolutionProjectModel"/> instance, or <see langword="null"/>.
+    /// </value>
+    public SolutionProjectModel? SelectedProject
+    {
+        get => (SolutionProjectModel?)GetValue(SelectedProjectProperty);
+        private set => SetValue(SelectedProjectProperty, value);
     }
 
     /// <summary>
-    /// Gets or sets the solution displayed by the control.
+    /// Gets or sets the reference to the solution displayed by the control.
     /// </summary>
-    /// <value>The solution model, or <see langword="null"/>.</value>
+    /// <value>
+    /// The <see cref="VsSolutionModel"/> solution model instance, or <see langword="null"/>.
+    /// </value>
     public VsSolutionModel? Solution
     {
         get => (VsSolutionModel?)GetValue(SolutionProperty);
         set => SetValue(SolutionProperty, value);
     }
+    #endregion
+
+    #region Public Methods / Functions
+    /// <summary>
+    /// Releases the reference to the solution instance and raises the <see cref="SolutionClosed"/> event.
+    /// </summary>
+    public void CloseSolution()
+    {
+        Solution = null;
+        OnSolutionClosed(EventArgs.Empty);
+    }
 
     /// <summary>
     /// Selects and expands the first tree node representing the specified file.
     /// </summary>
-    /// <param name="fileName">The file name or path to locate.</param>
+    /// <param name="fileName">
+    /// A string containing the path and name of the file.
+    /// </param>
     public void GotoFile(string fileName)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(fileName);
+
         TreeViewItem? item = FindTreeItem(SolutionTree, fileName);
         if (item is null)
         {
@@ -64,21 +118,81 @@ public partial class SolutionExplorerControl : UserControl
         item.BringIntoView();
         item.Focus();
     }
+    #endregion
 
+    #region Private Event Methods
     /// <summary>
-    /// Clears the displayed solution and raises <see cref="SolutionClosed"/>.
+    /// Raises the <see cref="NodeDoubleClicked"/> event.
     /// </summary>
-    public void CloseSolution()
+    /// <param name="e">
+    /// A <see cref="SolutionExplorerNodeEventArgs"/> instance containing the event data.
+    /// </param>
+    private void OnNodeDoubleClicked(SolutionExplorerNodeEventArgs e)
     {
-        Solution = null;
-        SolutionClosed?.Invoke(this, EventArgs.Empty);
+        Dispatcher.Invoke(() =>
+        {
+            NodeDoubleClicked?.Invoke(this, e);
+        });
     }
 
+    /// <summary>
+    /// Raises the <see cref="SolutionClosed"/> event.
+    /// </summary>
+    /// <param name="e"></param>
+    private void OnSolutionClosed(EventArgs e)
+    {
+        Dispatcher.Invoke(() =>
+        {
+            SolutionClosed?.Invoke(this, e);
+        });
+    }
+    #endregion
+
+    #region Private Event Handlers
+    /// <summary>
+    /// Handles the event when the Solution object is changed.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
     private static void HandleSolutionChanged(DependencyObject sender, DependencyPropertyChangedEventArgs e)
     {
         ((SolutionExplorerControl)sender).RebuildTree();
     }
 
+    /// <summary>
+    /// Handles the event when an item in the tree is double-clicked.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void HandleItemDoubleClicked(object? sender, RoutedEventArgs e)
+    {
+        if (sender is not null)
+        {
+            SolutionExplorerNode? selectedNode = (SolutionExplorerNode)((TreeView)sender).SelectedItem;
+            
+            if (selectedNode is not null && selectedNode.File is not null)
+            {
+                OnNodeDoubleClicked(new SolutionExplorerNodeEventArgs(selectedNode));
+            }
+        }
+    }
+
+    /// <summary>
+    /// Handles the event when the selected item in the tree changes.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void HandleSelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
+    {
+        if (e.NewValue is SolutionExplorerNode node && node.Kind == "P")
+        {
+            SelectedProject = Solution?.Projects.FirstOrDefault(project =>
+                string.Equals(project.Name, node.Name, StringComparison.OrdinalIgnoreCase));
+        }
+    }
+    #endregion
+
+    #region Private Methods / Functions
     private void RebuildTree()
     {
         ObservableCollection<SolutionExplorerNode> roots = [];
@@ -156,34 +270,40 @@ public partial class SolutionExplorerControl : UserControl
 
     private static void AddFiles(SolutionExplorerNode projectNode, IEnumerable<ProjectItemModel> files)
     {
+        // List of folders.
         Dictionary<string, SolutionExplorerNode> folders = new(StringComparer.OrdinalIgnoreCase);
+
         foreach (ProjectItemModel file in files)
         {
             if (string.IsNullOrWhiteSpace(file.Include))
             {
                 continue;
             }
-
             string normalizedPath = file.Include.Replace('\\', '/');
             string[] parts = normalizedPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
-            SolutionExplorerNode parent = projectNode;
             string currentPath = string.Empty;
+
+            SolutionExplorerNode parent = projectNode;
             for (int index = 0; index < parts.Length - 1; index++)
             {
                 currentPath = string.IsNullOrEmpty(currentPath)
                     ? parts[index]
                     : $"{currentPath}/{parts[index]}";
+
                 if (!folders.TryGetValue(currentPath, out SolutionExplorerNode? folder))
                 {
                     folder = new SolutionExplorerNode(parts[index], "F", currentPath);
                     folders[currentPath] = folder;
+                    folder.File = file;
+                    System.Diagnostics.Debug.WriteLine(file.Include);
                     parent.Children.Add(folder);
                 }
-
                 parent = folder;
+                parent.Children.Add(new SolutionExplorerNode(
+                    parts[^1], 
+                    GetFileKind(parts[^1]), 
+                    file));
             }
-
-            parent.Children.Add(new SolutionExplorerNode(parts[^1], GetFileKind(parts[^1]), file.Include));
         }
     }
 
@@ -221,29 +341,5 @@ public partial class SolutionExplorerControl : UserControl
 
         return null;
     }
-
-    public void HandleSelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
-    {
-        if (e.NewValue is SolutionExplorerNode node && node.Kind == "P")
-        {
-            SelectedProject = Solution?.Projects.FirstOrDefault(project =>
-                string.Equals(project.Name, node.Name, StringComparison.OrdinalIgnoreCase));
-        }
-    }
-
-    private static readonly DependencyProperty SelectedProjectProperty = DependencyProperty.Register(
-        nameof(SelectedProject),
-        typeof(SolutionProjectModel),
-        typeof(SolutionExplorerControl),
-        new PropertyMetadata(null));
-
-    /// <summary>
-    /// Gets the currently selected project, when a project node is selected.
-    /// </summary>
-    /// <value>The selected project, or <see langword="null"/>.</value>
-    public SolutionProjectModel? SelectedProject
-    {
-        get => (SolutionProjectModel?)GetValue(SelectedProjectProperty);
-        private set => SetValue(SelectedProjectProperty, value);
-    }
+    #endregion
 }

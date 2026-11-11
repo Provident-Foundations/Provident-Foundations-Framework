@@ -982,7 +982,8 @@ public static class SafeIO
             FileStream? inStream = null;
             try
             {
-                inStream = new FileStream(pathAndFileName, FileMode.Open, FileAccess.Read);
+                inStream = new FileStream(pathAndFileName, FileMode.Open, FileAccess.Read,
+                    FileShare.None, 65536, FileOptions.Asynchronous);
             }
             catch (IOException ex)
             {

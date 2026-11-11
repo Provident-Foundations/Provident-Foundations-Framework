@@ -1,3 +1,5 @@
+using Provident.Foundations.Abstractions;
+using Provident.Foundations.VisualStudio.Model;
 using System.Collections.ObjectModel;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -7,8 +9,11 @@ namespace Provident.Foundations.Wpf.Controls;
 /// <summary>
 /// Represents one node displayed by the WPF solution explorer.
 /// </summary>
-public sealed class SolutionExplorerNode
+public sealed class SolutionExplorerNode : DisposableObjectBase
 {
+    #region Private Member Declaratons
+
+    #region Images
     private static readonly ImageSource SolutionIcon = CreateImageSource("Solution16.png");
     private static readonly ImageSource FolderIcon = CreateImageSource("Folder16.png");
     private static readonly ImageSource ProjectIcon = CreateImageSource("CSharp/CSProjectNode.png");
@@ -17,6 +22,10 @@ public sealed class SolutionExplorerNode
     private static readonly ImageSource ReferenceIcon = CreateImageSource("Reference.png");
     private static readonly ImageSource FileIcon = CreateImageSource("CSFile16.png");
     private static readonly ImageSource XamlIcon = CreateImageSource("XamlFile16.png");
+    #endregion
+    private ProjectItemModel? _projectFile;
+
+    #endregion
 
     /// <summary>
     /// Initializes a new instance of the <see cref="SolutionExplorerNode"/> class.
@@ -30,7 +39,43 @@ public sealed class SolutionExplorerNode
         Kind = kind;
         Path = path;
     }
+    /// <summary>
+    /// Initializes a new instance of the <see cref="SolutionExplorerNode"/> class.
+    /// </summary>
+    /// <param name="name">The text displayed for the node.</param>
+    /// <param name="kind">The semantic kind of the node.</param>
+    /// <param name="file">
+    /// The reference to the <see cref="ProjectItemModel"/> being represented.
+    /// </param>
+    public SolutionExplorerNode(string name, string kind, ProjectItemModel file)
+    {
+        Name = name;
+        Kind = kind;
+        Path = file.Include;
+        _projectFile = file;
+    }
 
+    protected override void Dispose(bool disposing)
+    {
+        _projectFile = null;
+        base.Dispose(disposing);
+    }
+    /// <summary>
+    /// Gets or sets the reference to the related project item file.
+    /// </summary>
+    public ProjectItemModel? File
+    {
+        get => _projectFile;
+        set
+        {
+            if (value is null)
+            {
+                System.Diagnostics.Debug.WriteLine("X");
+            }
+            _projectFile = value;
+        }
+
+    }
     /// <summary>
     /// Gets the text displayed for the node.
     /// </summary>
@@ -77,7 +122,7 @@ public sealed class SolutionExplorerNode
             _ => FileIcon,
         };
     }
-
+    
     private static ImageSource CreateImageSource(string resourceName)
     {
         string assemblyName = typeof(SolutionExplorerNode).Assembly.GetName().Name
