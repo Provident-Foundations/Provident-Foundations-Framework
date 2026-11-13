@@ -76,6 +76,9 @@ public sealed class SolutionExplorerNode : DisposableObjectBase
         }
 
     }
+    /// <summary>Gets or sets the project that owns this node.</summary>
+    public SolutionProjectModel? Project { get; set; }
+
     /// <summary>
     /// Gets the text displayed for the node.
     /// </summary>

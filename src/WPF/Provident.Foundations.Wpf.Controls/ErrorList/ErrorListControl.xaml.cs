@@ -154,15 +154,7 @@ public partial class ErrorListControl : UserControl, INotifyPropertyChanged
     /// </param>
     private void OnOpenFileRequest(ErrorEntryEventArgs e)
     {
-        // Protect from the user/implementor doing something silly.
-        try
-        {
-            OpenFileRequest?.Invoke(this, e);
-        }
-        catch
-        {
-
-        }
+        OpenFileRequest?.Invoke(this, e);
     }
 
     /// <summary>

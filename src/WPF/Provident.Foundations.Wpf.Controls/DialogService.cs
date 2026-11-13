@@ -50,7 +50,6 @@ public sealed class DialogService : DisposableObjectBase
     {
         string? fileName = null;
 
-        string tempInit = @"D:\Provident Foundations\Products\OCB-Office-Manager\";
         OpenFileDialog dialog = new OpenFileDialog
         {
             AddExtension = true,
@@ -59,7 +58,6 @@ public sealed class DialogService : DisposableObjectBase
             CheckPathExists = true,
             DefaultExt = "sln",
             Filter = "Solution Files (*.sln, *.slnx)|*.sln;*.slnx|All Files (*.*)|*.*",
-            InitialDirectory = tempInit,
             Multiselect = false,
             Title = "Open A Visual Studio Solution"
         };

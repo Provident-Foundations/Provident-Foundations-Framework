@@ -184,17 +184,14 @@ public partial class SolutionExplorerControl : UserControl
     /// <param name="e"></param>
     private void HandleSelectedItemChanged(object sender, RoutedPropertyChangedEventArgs<object> e)
     {
-        if (e.NewValue is SolutionExplorerNode node && node.Kind == "P")
-        {
-            SelectedProject = Solution?.Projects.FirstOrDefault(project =>
-                string.Equals(project.Name, node.Name, StringComparison.OrdinalIgnoreCase));
-        }
+        SelectedProject = (e.NewValue as SolutionExplorerNode)?.Project;
     }
     #endregion
 
     #region Private Methods / Functions
     private void RebuildTree()
     {
+        SelectedProject = null;
         ObservableCollection<SolutionExplorerNode> roots = [];
         if (Solution is not null)
         {
@@ -231,7 +228,7 @@ public partial class SolutionExplorerControl : UserControl
         SolutionExplorerNode projectNode = new(
             solutionProject.Name ?? project?.Name ?? "Project",
             "P",
-            project?.FilePath ?? solutionProject.RelativePath);
+            project?.FilePath ?? solutionProject.RelativePath) { Project = solutionProject };
 
         if (project is null)
         {
@@ -264,11 +261,11 @@ public partial class SolutionExplorerControl : UserControl
             projectNode.Children.Add(references);
         }
 
-        AddFiles(projectNode, project.CodeFiles.Cast<ProjectItemModel>().Concat(project.XamlFiles));
+        AddFiles(projectNode, solutionProject, project.CodeFiles.Cast<ProjectItemModel>().Concat(project.XamlFiles));
         return projectNode;
     }
 
-    private static void AddFiles(SolutionExplorerNode projectNode, IEnumerable<ProjectItemModel> files)
+    private static void AddFiles(SolutionExplorerNode projectNode, SolutionProjectModel project, IEnumerable<ProjectItemModel> files)
     {
         // List of folders.
         Dictionary<string, SolutionExplorerNode> folders = new(StringComparer.OrdinalIgnoreCase);
@@ -281,6 +278,8 @@ public partial class SolutionExplorerControl : UserControl
             }
             string normalizedPath = file.Include.Replace('\\', '/');
             string[] parts = normalizedPath.Split('/', StringSplitOptions.RemoveEmptyEntries);
+            if (parts.Length == 0)
+                continue;
             string currentPath = string.Empty;
 
             SolutionExplorerNode parent = projectNode;
@@ -292,18 +291,13 @@ public partial class SolutionExplorerControl : UserControl
 
                 if (!folders.TryGetValue(currentPath, out SolutionExplorerNode? folder))
                 {
-                    folder = new SolutionExplorerNode(parts[index], "F", currentPath);
+                    folder = new SolutionExplorerNode(parts[index], "F", currentPath) { Project = project };
                     folders[currentPath] = folder;
-                    folder.File = file;
-                    System.Diagnostics.Debug.WriteLine(file.Include);
                     parent.Children.Add(folder);
                 }
                 parent = folder;
-                parent.Children.Add(new SolutionExplorerNode(
-                    parts[^1], 
-                    GetFileKind(parts[^1]), 
-                    file));
             }
+            parent.Children.Add(new SolutionExplorerNode(parts[^1], GetFileKind(parts[^1]), file) { Project = project });
         }
     }
 

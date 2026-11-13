@@ -76,12 +76,6 @@
 						</StackPanel>
 					</HierarchicalDataTemplate>
 				</TreeView.Resources>
-				<TreeView.ItemContainerStyle>
-					<Style TargetType="TreeViewItem">
-						<Setter Property="behave:MouseDoubleClickBehavior.Command" Value="{Binding DoubleClickCommand}" />
-						<Setter Property="behave:MouseDoubleClickBehavior.CommandParameter" Value="{Binding}" />
-					</Style>
-				</TreeView.ItemContainerStyle>
 			</TreeView>
 		</DockPanel>
 	</Border>
