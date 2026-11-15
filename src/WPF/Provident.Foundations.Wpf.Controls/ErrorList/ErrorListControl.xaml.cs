@@ -130,7 +130,7 @@ public partial class ErrorListControl : UserControl, INotifyPropertyChanged
                 .Where(fileName => !string.IsNullOrWhiteSpace(fileName))
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .Count();
-            return $"{_filteredResults.Count} diagnostic(s), {fileCount} XAML file(s)";
+            return $"{_filteredResults.Count} diagnostic(s), {fileCount} file(s)";
         }
     }
     #endregion

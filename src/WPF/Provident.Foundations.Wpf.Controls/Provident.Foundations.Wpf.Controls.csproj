@@ -17,7 +17,7 @@
     <Product>Provident.Foundations.Wpf.Controls</Product>
     <Description>A small WPF controls library.</Description>
     <PackageIcon>Nuget Package Logo For Applications.png</PackageIcon>
-    <Copyright>Copyright (C) 2026 by Provider Foundations.  All rights reserved.</Copyright>
+    <Copyright>Copyright © 2026 by Provider Foundations.  All rights reserved.</Copyright>
     <Platforms>AnyCPU;x64</Platforms>
   </PropertyGroup>
 

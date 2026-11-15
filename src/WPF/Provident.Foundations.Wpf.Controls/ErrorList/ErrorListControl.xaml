@@ -4,15 +4,15 @@
 	xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
 	xmlns:error="clr-namespace:Provident.Foundations.Wpf.Controls.ErrorList;assembly=Provident.Foundations.Wpf.Controls"
 	MinHeight="120"
-	Foreground="White">
+	Foreground="{DynamicResource TextBrush}">
 	<Border
-		Background="#FF1C1C1C"
-		BorderBrush="#FF505050"
+		Background="{DynamicResource WindowBrush}"
+		BorderBrush="{DynamicResource BorderBrush}"
 		BorderThickness="1">
 		<DockPanel>
 			<Border
 				Padding="6,4"
-				Background="#FF252525"
+				Background="{DynamicResource SurfaceBrush}"
 				DockPanel.Dock="Top">
 				<DockPanel>
 					<TextBlock
@@ -41,7 +41,7 @@
 			<DataGrid
 				x:Name="ResultsGrid"
 				AutoGenerateColumns="False"
-				Background="#FF1C1C1C"
+				Background="{DynamicResource WindowBrush}"
 				BorderThickness="0"
 				CanUserAddRows="False"
 				CanUserDeleteRows="False"
@@ -54,41 +54,41 @@
 				SelectionMode="Single">
 				<DataGrid.Resources>
 					<Style TargetType="DataGridColumnHeader">
-						<Setter Property="Background" Value="#FF1C1C1C" />
-						<Setter Property="Foreground" Value="White" />
+						<Setter Property="Background" Value="{DynamicResource WindowBrush}" />
+						<Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
 						<Setter Property="FontFamily" Value="Segoe UI" />
 						<Setter Property="FontSize" Value="12" />
 						<Setter Property="HorizontalContentAlignment" Value="Left" />
 					</Style>
 					<Style TargetType="DataGridRow">
-						<Setter Property="Background" Value="#FF1C1C1C" />
-						<Setter Property="Foreground" Value="White" />
-						<Setter Property="BorderBrush" Value="#FF3A3A3A" />
+						<Setter Property="Background" Value="{DynamicResource WindowBrush}" />
+						<Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+						<Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
 						<Style.Triggers>
 							<Trigger Property="IsSelected" Value="True">
-								<Setter Property="Background" Value="#FF5A3D8A" />
+								<Setter Property="Background" Value="{DynamicResource SelectionBrush}" />
 							</Trigger>
 						</Style.Triggers>
 					</Style>
 					<Style TargetType="DataGridCell">
 						<Setter Property="BorderThickness" Value="0,0,0,1" />
 						<Setter Property="Padding" Value="5,2" />
-						<Setter Property="Foreground" Value="White" />
+						<Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
 					</Style>
 					<Style x:Key="SeverityGlyphStyle" TargetType="TextBlock">
 						<Setter Property="FontSize" Value="14" />
 						<Setter Property="HorizontalAlignment" Value="Center" />
 						<Setter Property="Text" Value="•" />
-						<Setter Property="Foreground" Value="#FFB5B5B5" />
+						<Setter Property="Foreground" Value="{DynamicResource SeverityNeutralBrush}" />
 						<Style.Triggers>
 							<DataTrigger Binding="{Binding Severity}" Value="1">
-								<Setter Property="Foreground" Value="#FFF14C4C" />
+								<Setter Property="Foreground" Value="{DynamicResource SeverityErrorBrush}" />
 							</DataTrigger>
 							<DataTrigger Binding="{Binding Severity}" Value="2">
-								<Setter Property="Foreground" Value="#FFFFC107" />
+								<Setter Property="Foreground" Value="{DynamicResource SeverityWarningBrush}" />
 							</DataTrigger>
 							<DataTrigger Binding="{Binding Severity}" Value="3">
-								<Setter Property="Foreground" Value="#FF4DA6FF" />
+								<Setter Property="Foreground" Value="{DynamicResource SeverityInformationBrush}" />
 							</DataTrigger>
 						</Style.Triggers>
 					</Style>

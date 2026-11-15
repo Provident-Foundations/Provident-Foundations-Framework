@@ -5,13 +5,13 @@
 	xmlns:behave="clr-namespace:Provident.Foundations.Wpf.Controls.Behaviors"
 	xmlns:local="clr-namespace:Provident.Foundations.Wpf.Controls"
 	MinWidth="240"
-	Foreground="White">
-	<Border Background="#FF1C1C1C" BorderThickness="0">
+	Foreground="{DynamicResource TextBrush}">
+	<Border Background="{DynamicResource WindowBrush}" BorderThickness="0">
 		<DockPanel>
 			<Border
 				MinHeight="16"
 				Padding="3,3,3,3"
-				Background="#FF1C1C1C"
+				Background="{DynamicResource WindowBrush}"
 				DockPanel.Dock="Top">
 				<DockPanel>
 					<TextBlock FontSize="11" Text="Solution Explorer" />
@@ -20,36 +20,23 @@
 						Width="16"
 						HorizontalAlignment="Right"
 						HorizontalContentAlignment="Center"
-						Background="#FF1C1C1C"
 						Command="{Binding CloseSolutionCommand}"
 						Content="&#xE106;"
 						DockPanel.Dock="Right"
 						FontFamily="Segoe MDL2 Assets"
 						FontSize="10"
-						FontWeight="Bold"
-						Foreground="White">
-						<Button.Triggers>
-							<EventTrigger RoutedEvent="Button.MouseLeave">
-								<BeginStoryboard>
-									<Storyboard>
-										<ColorAnimation
-											Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
-											To="#FF1C1C1C"
-											Duration="0:0:0.2" />
-									</Storyboard>
-								</BeginStoryboard>
-							</EventTrigger>
-							<EventTrigger RoutedEvent="Button.MouseEnter">
-								<BeginStoryboard>
-									<Storyboard>
-										<ColorAnimation
-											Storyboard.TargetProperty="(Button.Background).(SolidColorBrush.Color)"
-											To="#FF4C4C4C"
-											Duration="0:0:0.2" />
-									</Storyboard>
-								</BeginStoryboard>
-							</EventTrigger>
-						</Button.Triggers>
+						FontWeight="Bold">
+						<Button.Style>
+							<Style TargetType="Button">
+								<Setter Property="Background" Value="{DynamicResource WindowBrush}" />
+								<Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
+								<Style.Triggers>
+									<Trigger Property="IsMouseOver" Value="True">
+										<Setter Property="Background" Value="{DynamicResource HoverBrush}" />
+									</Trigger>
+								</Style.Triggers>
+							</Style>
+						</Button.Style>
 					</Button>
 				</DockPanel>
 			</Border>
@@ -58,7 +45,7 @@
 				Padding="4"
 				Background="Transparent"
 				BorderThickness="0"
-				Foreground="White"
+				Foreground="{DynamicResource TextBrush}"
 				SelectedItemChanged="HandleSelectedItemChanged">
 				<TreeView.Resources>
 					<HierarchicalDataTemplate DataType="{x:Type local:SolutionExplorerNode}" ItemsSource="{Binding Children}">
@@ -71,7 +58,7 @@
 							<TextBlock
 								FontFamily="Segoe UI"
 								FontSize="12"
-								Foreground="White"
+								Foreground="{DynamicResource TextBrush}"
 								Text="{Binding Name}" />
 						</StackPanel>
 					</HierarchicalDataTemplate>
