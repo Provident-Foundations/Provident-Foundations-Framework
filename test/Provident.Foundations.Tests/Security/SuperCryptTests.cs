@@ -48,7 +48,7 @@ public class SuperCryptTests
 
         // Act.
         byte[]? encryptedData = crypto.Encrypt(testString);
-        byte[]? decryptedData = crypto.Decrypt(encryptedData);
+        byte[]? decryptedData = crypto.Decrypt(encryptedData!);
         string decryptedString = System.Text.Encoding.UTF8.GetString(decryptedData!);
 
         // Assert 1.
@@ -73,7 +73,7 @@ public class SuperCryptTests
             string testString = RandomString(1024);
             // Act.
             byte[]? encryptedData = crypto.Encrypt(testString);
-            byte[]? decryptedData = crypto.Decrypt(encryptedData);
+            byte[]? decryptedData = crypto.Decrypt(encryptedData!);
             string decryptedString = System.Text.Encoding.UTF8.GetString(decryptedData!);
 
             // Assert 1.
@@ -103,7 +103,7 @@ public class SuperCryptTests
 
             // Act.
             byte[]? encryptedData = firstCrypto.Encrypt(testString);
-            byte[]? decryptedData = secondCrypto.Decrypt(encryptedData);
+            byte[]? decryptedData = secondCrypto.Decrypt(encryptedData!);
             string decryptedString = System.Text.Encoding.UTF8.GetString(decryptedData!);
 
             // Assert 1.

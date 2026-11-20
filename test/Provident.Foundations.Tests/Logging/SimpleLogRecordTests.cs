@@ -14,7 +14,7 @@ public class SimpleLogRecordTests
     /// </summary>
     public void FromJson_With_Null_Or_Whitespace_Returns_Null()
     {
-        Assert.Null(SimpleLogRecord.FromJson(null));
+        Assert.Null(SimpleLogRecord.FromJson(null!));
         Assert.Null(SimpleLogRecord.FromJson(string.Empty));
         Assert.Null(SimpleLogRecord.FromJson("   "));
     }
@@ -72,7 +72,7 @@ public class SimpleLogRecordTests
         };
 
         string? json = source.ToJson();
-        SimpleLogRecord? result = SimpleLogRecord.FromJson(json);
+        SimpleLogRecord? result = SimpleLogRecord.FromJson(json!);
 
         Assert.NotNull(result);
         Assert.NotNull(result.LogEvent);

@@ -89,9 +89,9 @@ public static class ArrayExtensions
                     {
                         var left = firstArray.GetValue(pos);
                         var right = secondArray.GetValue(pos);
-                        if (left is IComparable && left != null && right != null)
+                        if (left is IComparable comparable && left != null && right != null)
                         {
-                            var leftCompare = (IComparable)left;
+                            var leftCompare = comparable;
                             var rightCompare = (IComparable)right;
                             result = leftCompare.CompareTo(rightCompare);
                             if (result == 0)

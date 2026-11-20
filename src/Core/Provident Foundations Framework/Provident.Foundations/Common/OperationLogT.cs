@@ -4,8 +4,7 @@ namespace Provident.Foundations.Common
 {
     /// <summary>
     /// Provides a more comprehensive result variable with logging capability for complex processes.
-    /// </summary>-
-    /// <typeparam name="T"></typeparam>
+    /// </summary>
     public class OperationLog : OperationResult
     {
         /// <summary>

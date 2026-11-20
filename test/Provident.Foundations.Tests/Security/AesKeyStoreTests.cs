@@ -241,7 +241,7 @@ public class AesKeyStoreTests
         store.Key = GetRandomBytes(32);
         store.IV = GetRandomBytes(16);
 
-        byte[]? data = store.GetKeyIVData();
+        byte[]? data = store.ConcatenateKeyIVData();
         Assert.NotNull(data);
         Assert.Equal(48, data.Length);
         store.Dispose();

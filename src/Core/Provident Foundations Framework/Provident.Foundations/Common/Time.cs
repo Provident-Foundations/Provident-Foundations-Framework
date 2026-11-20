@@ -273,7 +273,7 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
         }
         else
         {
-            return obj is Time && _timeData == ((Time)obj).TotalSeconds;
+            return obj is Time time && _timeData == time.TotalSeconds;
         }
     }
     /// <summary>

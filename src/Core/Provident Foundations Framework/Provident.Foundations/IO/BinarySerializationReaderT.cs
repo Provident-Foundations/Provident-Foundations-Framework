@@ -101,7 +101,7 @@ public sealed class BinarySerializationReader<
 
         // Read the item count, and deserialize each instance.
         int length = _reader.ReadInt32();
-        List<T> list = new(length);
+        List<T> list = [with(length)];
 
         for (int count = 0; count < length; count++)
         {

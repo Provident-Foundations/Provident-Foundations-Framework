@@ -1,5 +1,5 @@
 using System.Reflection;
-using System.Runtime.Serialization;
+using System.Runtime.CompilerServices;
 
 namespace Provident.Foundations.Framework.Tests.Coverage;
 
@@ -63,11 +63,11 @@ public class UntestedClassesSmokeTests
 
         if (type.BaseType != typeof(MulticastDelegate))
         {
-            object? instance = TryCreateInstance(type) ?? FormatterServices.GetUninitializedObject(type);
+            object? instance = TryCreateInstance(type) ?? RuntimeHelpers.GetUninitializedObject(type);
             Assert.NotNull(instance);
             Assert.IsType(type, instance);
         }
-        
+
     }
 
     private static object? TryCreateInstance(Type type)

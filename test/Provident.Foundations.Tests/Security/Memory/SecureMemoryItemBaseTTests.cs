@@ -311,7 +311,7 @@ public class SecureMemoryItemBaseTTests
     #region Thread Safety Tests
 
     [Fact]
-    public void Value_ConcurrentReads_ShouldReturnConsistentValue()
+    public async Task Value_ConcurrentReads_ShouldReturnConsistentValue()
     {
         int testSize = 100;
 
@@ -328,17 +328,17 @@ public class SecureMemoryItemBaseTTests
             tasks[i] = Task.Run(() =>
             {
                 results[index] = item.Value;
-            });
+            }, TestContext.Current.CancellationToken);
         }
 
-        Task.WaitAll(tasks);
+        await Task.WhenAll(tasks);
 
         // Assert
         Assert.All(results, value => Assert.Equal(42, value));
     }
 
     [Fact]
-    public void Value_ConcurrentWrites_ShouldCompleteWithoutException()
+    public async Task Value_ConcurrentWrites_ShouldCompleteWithoutException()
     {
         // Arrange
         var item = new SecureMemoryItemBaseTMock();
@@ -348,11 +348,11 @@ public class SecureMemoryItemBaseTTests
         for (int i = 0; i < 50; i++)
         {
             var value = i;
-            tasks[i] = Task.Run(() => { item.Value = value; });
+            tasks[i] = Task.Run(() => { item.Value = value; }, TestContext.Current.CancellationToken);
         }
 
         // Assert
-        var exception = Record.Exception(() => Task.WaitAll(tasks));
+        var exception = await Record.ExceptionAsync(() => Task.WhenAll(tasks));
         Assert.Null(exception);
     }
 

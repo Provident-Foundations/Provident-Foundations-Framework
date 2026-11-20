@@ -21,7 +21,7 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
     /// </remarks>
     public FileTypeInfoCollection()
     {
-        _byExtension = new(StringComparer.OrdinalIgnoreCase);
+        _byExtension = [with(StringComparer.OrdinalIgnoreCase)];
     }
 
     /// <summary>
@@ -33,7 +33,7 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
     public FileTypeInfoCollection(List<FileTypeInfo> rawList)
     {
         AddRange(rawList);
-        _byExtension = new(StringComparer.OrdinalIgnoreCase);
+        _byExtension = [with(StringComparer.OrdinalIgnoreCase)];
         foreach (FileTypeInfo info in this)
         {
             _byExtension.TryAdd(info.Extension, info);
@@ -110,7 +110,7 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
             throw new PlatformNotSupportedException();
         }
 
-        return new FileTypeInfoCollection(fileTypeList);
+        return [with(fileTypeList)];
     }
     #endregion
 }

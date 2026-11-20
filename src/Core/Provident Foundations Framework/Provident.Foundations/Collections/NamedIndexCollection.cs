@@ -35,7 +35,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     protected NamedIndexCollection(int capacity)
         : base(capacity)
     {
-        _items = new Dictionary<string, T>(capacity);
+        _items = [with(capacity)];
     }
     #endregion
 

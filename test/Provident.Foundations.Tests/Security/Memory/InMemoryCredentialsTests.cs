@@ -14,6 +14,7 @@ public class InMemoryCredentialsTests
         Assert.NotNull(credentials);
         credentials.Dispose();
     }
+    [Fact]
     public void InMemoryCredentialsSetUserIdTest()
     {
         InMemoryCredentials credentials = new InMemoryCredentials();
@@ -29,6 +30,7 @@ public class InMemoryCredentialsTests
 
         credentials.Dispose();
     }
+    [Fact]
     public void InMemoryCredentialsSetPasswordTest()
     {
         InMemoryCredentials credentials = new InMemoryCredentials();
@@ -44,6 +46,7 @@ public class InMemoryCredentialsTests
 
         credentials.Dispose();
     }
+    [Fact]
     public void InMemoryCredentialsSetUserIDPasswordTest()
     {
         InMemoryCredentials credentials = new InMemoryCredentials();

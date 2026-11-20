@@ -40,7 +40,7 @@ public class AesKeyTableTests
         byte[] data = RandomNumberGenerator.GetBytes(keySize);
 
         // Act
-        ArgumentException expectedException = null;
+        ArgumentException? expectedException = null;
         try
         {
             table = new AesKeyTable(data);

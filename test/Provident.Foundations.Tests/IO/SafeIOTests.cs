@@ -189,7 +189,7 @@ public class SafeIOTests
             string outputFile = Path.Combine(tempDirectory, "output.txt");
             File.WriteAllText(outputFile, "existing-output");
 
-            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false);
+            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false, CancellationToken.None);
 
             Assert.False(result);
             Assert.True(File.Exists(outputFile));
@@ -219,7 +219,7 @@ public class SafeIOTests
             CreateGZipFile(inputFile, expectedText);
             File.WriteAllText(outputFile, "stale-output");
 
-            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, true);
+            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, true, CancellationToken.None);
 
             Assert.True(result);
             Assert.True(File.Exists(outputFile));
@@ -249,7 +249,7 @@ public class SafeIOTests
 
             CreateGZipFile(inputFile, expectedText);
 
-            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false);
+            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false, TestContext.Current.CancellationToken);
 
             Assert.True(result);
             Assert.True(File.Exists(outputFile));
@@ -279,7 +279,7 @@ public class SafeIOTests
             File.WriteAllText(inputFile, "not-a-gzip-payload");
             File.WriteAllText(outputFile, "old-output");
 
-            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false);
+            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false, CancellationToken.None);
 
             Assert.False(result);
             Assert.True(File.Exists(inputFile));
@@ -307,7 +307,7 @@ public class SafeIOTests
 
             CreateGZipFile(inputFile, "content");
 
-            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false);
+            bool result = await SafeIO.DecompressGZFileAsync(inputFile, outputFile, false, TestContext.Current.CancellationToken);
 
             Assert.False(result);
             Assert.True(File.Exists(inputFile));
@@ -1445,7 +1445,7 @@ public class SafeIOTests
     {
         string missingFilePath = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N"), "missing-with-result-async.bin");
 
-        OperationResult<byte[]> result = await SafeIO.ReadBytesFromFileWithResultAsync(missingFilePath);
+        OperationResult<byte[]> result = await SafeIO.ReadBytesFromFileWithResultAsync(missingFilePath, TestContext.Current.CancellationToken);
 
         Assert.False(result.Success);
         Assert.Equal($"The specified file {missingFilePath} does not exist;", result.Message);
@@ -1464,7 +1464,7 @@ public class SafeIOTests
             byte[] expected = [1, 3, 5, 7, 9];
             File.WriteAllBytes(filePath, expected);
 
-            OperationResult<byte[]> result = await SafeIO.ReadBytesFromFileWithResultAsync(filePath);
+            OperationResult<byte[]> result = await SafeIO.ReadBytesFromFileWithResultAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.True(result.Success);
             Assert.NotNull(result.DataContent);
@@ -1492,7 +1492,7 @@ public class SafeIOTests
 
             using FileStream lockStream = new(filePath, FileMode.Open, FileAccess.ReadWrite, FileShare.None);
 
-            OperationResult<byte[]> result = await SafeIO.ReadBytesFromFileWithResultAsync(filePath);
+            OperationResult<byte[]> result = await SafeIO.ReadBytesFromFileWithResultAsync(filePath, TestContext.Current.CancellationToken);
 
             Assert.False(result.Success);
             Assert.Null(result.DataContent);
@@ -1546,7 +1546,7 @@ public class SafeIOTests
     [Fact]
     public async Task ReadBytesFromStreamAsync_SourceStreamIsNull_ReturnsNull()
     {
-        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(null);
+        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(null, TestContext.Current.CancellationToken);
 
         Assert.Null(result);
     }
@@ -1557,7 +1557,7 @@ public class SafeIOTests
         Mock<Stream> streamMock = new();
         streamMock.SetupGet(x => x.CanRead).Returns(false);
 
-        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(streamMock.Object);
+        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(streamMock.Object, TestContext.Current.CancellationToken);
 
         Assert.Null(result);
     }
@@ -1568,7 +1568,7 @@ public class SafeIOTests
         byte[] expected = [1, 2, 3, 4, 5];
         using MemoryStream stream = new(expected);
 
-        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(stream);
+        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(stream, TestContext.Current.CancellationToken);
 
         Assert.NotNull(result);
         Assert.Equal(expected, result);
@@ -1581,7 +1581,7 @@ public class SafeIOTests
         streamMock.SetupGet(x => x.CanRead).Returns(true);
         streamMock.SetupGet(x => x.Length).Throws(new IOException("length failed"));
 
-        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(streamMock.Object);
+        byte[]? result = await SafeIO.ReadBytesFromStreamAsync(streamMock.Object, TestContext.Current.CancellationToken);
 
         Assert.Null(result);
     }
