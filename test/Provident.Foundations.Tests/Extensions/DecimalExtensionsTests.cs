@@ -1,6 +1,6 @@
 using Provident.Foundations.Extensions;
 
-namespace Provident.Foundations.Framework.Tests.Extensions;
+namespace Provident.Foundations.Tests.Extensions;
 
 /// <summary>
 /// Contains tests for <see cref="DecimalExtensions"/>.

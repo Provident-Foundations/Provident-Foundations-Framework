@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Extensions;
+namespace Provident.Foundations.Tests.Extensions;
 
 /// <summary>
 /// Gets the definition for ListExtensionsTests.

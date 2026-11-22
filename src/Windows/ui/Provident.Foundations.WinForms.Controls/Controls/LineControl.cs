@@ -16,6 +16,7 @@ namespace Provident.Foundations.WinForms.Controls
      ToolboxItemFilter("System.Windows.Forms"),
      ToolboxItem(true),
      ToolboxBitmap(typeof(LineControl), "LineControl")]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     public class LineControl : UserControl, IExceptionEventControl
     {
         #region Public Events

@@ -1,6 +1,6 @@
 using Provident.Foundations.Abstractions;
 
-namespace Provident.Foundations.Framework.Tests.Mocks;
+namespace Provident.Foundations.Tests.Mocks;
 
 /// <summary>
 /// Provides a mock implementation of the <see cref="SimpleLogBase"/> class for testing purposes.

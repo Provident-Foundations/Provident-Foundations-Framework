@@ -1,6 +1,6 @@
 using Provident.Foundations.Collections;
 
-namespace Provident.Foundations.Framework.Tests.Collections;
+namespace Provident.Foundations.Tests.Collections;
 
 /// <summary>
 /// Gets the definition for UniqueStringCollectionTests.

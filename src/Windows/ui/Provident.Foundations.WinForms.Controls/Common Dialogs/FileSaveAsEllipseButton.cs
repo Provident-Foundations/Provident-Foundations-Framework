@@ -11,6 +11,7 @@ namespace Provident.Foundations.WinForms.CommonDialogs;
 /// </summary>
 /// <seealso cref="ProvidentButton" />
 /// <seealso cref="OpenFileDialog" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class FileSaveAsEllipseButton : ProvidentButton
 {
     #region Private Member Declarations

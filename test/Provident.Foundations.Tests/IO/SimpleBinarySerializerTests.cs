@@ -5,7 +5,7 @@ using System.Xml.Schema;
 using System.Xml.Serialization;
 using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests.IO;
+namespace Provident.Foundations.Tests.IO;
 
 /// <summary>
 /// Provides tests for the <see cref="SimpleBinarySerializer"/> class.

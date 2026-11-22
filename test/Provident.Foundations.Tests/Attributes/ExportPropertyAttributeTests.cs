@@ -1,7 +1,7 @@
 using Provident.Foundations.Attributes;
 using System.Reflection;
 
-namespace Provident.Foundations.Framework.Tests.Attributes;
+namespace Provident.Foundations.Tests.Attributes;
 
 /// <summary>
 /// Gets the definition for ExportPropertyAttributeTests.

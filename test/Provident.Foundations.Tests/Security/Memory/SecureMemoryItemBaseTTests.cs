@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Security.Memory;
+namespace Provident.Foundations.Tests.Security.Memory;
 
 public class SecureMemoryItemBaseTTests
 {

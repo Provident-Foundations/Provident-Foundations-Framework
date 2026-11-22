@@ -11,6 +11,7 @@ namespace Provident.Foundations.WinForms.Controls
     /// <seealso cref="TextBox" />
     [DefaultBindingProperty("Value")]
     [Description("Provides a text editing feature for integer values.")]
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
     public sealed class IntegerTextBox : TextBox, IExceptionEventControl
     {
         #region Public Events

@@ -11,6 +11,7 @@ namespace Provident.Foundations.WinForms.Controls.Buttons;
 /// <summary>
 /// Provides the simple customizable button implementation.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class ProvidentButton : Button, IExceptionEventControl
 {
     #region Public Events

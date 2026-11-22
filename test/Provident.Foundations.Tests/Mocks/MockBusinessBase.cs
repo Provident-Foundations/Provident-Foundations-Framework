@@ -1,7 +1,7 @@
 using Provident.Foundations.Abstractions;
 using Provident.Foundations.Validation;
 
-namespace Provident.Foundations.Framework.Tests.Mocks;
+namespace Provident.Foundations.Tests.Mocks;
 
 /// <summary>
 /// Provides a testable wrapper for the <see cref="BusinessBase"/> abstract class.

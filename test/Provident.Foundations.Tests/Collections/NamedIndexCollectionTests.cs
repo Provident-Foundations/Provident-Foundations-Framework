@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Collections;
+namespace Provident.Foundations.Tests.Collections;
 
 /// <summary>
 /// Gets the definition for NamedIndexCollectionTests.

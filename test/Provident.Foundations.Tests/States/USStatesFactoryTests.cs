@@ -2,7 +2,7 @@
 using Provident.Foundations.States;
 using Xunit;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.States;
 
 public class USStatesFactoryTests
 {

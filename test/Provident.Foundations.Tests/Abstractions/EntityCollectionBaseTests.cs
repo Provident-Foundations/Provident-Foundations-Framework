@@ -1,8 +1,8 @@
 using Provident.Foundations.Abstractions;
-using Provident.Foundations.Framework.Tests.Mocks;
+using Provident.Foundations.Tests.Mocks;
 using System.Collections.Specialized;
 
-namespace Provident.Foundations.Framework.Tests.Abstractions;
+namespace Provident.Foundations.Tests.Abstractions;
 
 /// <summary>
 /// Provides the tests for the <see cref="EntityCollectionBase{T, TIdType}"/> abstract class.

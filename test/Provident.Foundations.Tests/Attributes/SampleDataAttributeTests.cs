@@ -1,6 +1,6 @@
 using Provident.Foundations.Attributes;
 
-namespace Provident.Foundations.Framework.Tests.Attributes;
+namespace Provident.Foundations.Tests.Attributes;
 
 /// <summary>
 /// Gets the definition for SampleDataAttributeTests.

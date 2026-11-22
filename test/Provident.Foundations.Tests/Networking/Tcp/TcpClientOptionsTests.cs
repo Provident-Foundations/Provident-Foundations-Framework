@@ -1,6 +1,6 @@
 ﻿using Provident.Foundations.Networking.Tcp;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.Networking.Tcp;
 
 /// <summary>
 /// Provides tests for <see cref="TcpClientOptions"/>.

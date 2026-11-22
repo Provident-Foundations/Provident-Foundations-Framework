@@ -1,7 +1,7 @@
 using Provident.Foundations.Abstractions.Logging;
 using Microsoft.Extensions.Logging;
 
-namespace Provident.Foundations.Framework.Tests.Mocks;
+namespace Provident.Foundations.Tests.Mocks;
 
 /// <summary>
 /// Provides a testable wrapper for the <see cref="LoggableBase"/> abstract class.

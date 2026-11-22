@@ -8,6 +8,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// Provides a simple gauge-style control for displaying numbers.
 /// </summary>
 /// <seealso cref="UserControl" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class SimpleGaugeControl : ProvidentControlBase
 {
     #region Public Events

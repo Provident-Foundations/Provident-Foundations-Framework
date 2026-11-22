@@ -7,6 +7,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// Provides an override of <see cref="Control"/> that captures the ID of the main UI thread.
 /// </summary>
 /// <seealso cref="Control" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class ThreadAwareControl : Control, IExceptionEventControl
 {
     /// <summary>

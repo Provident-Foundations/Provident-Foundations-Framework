@@ -7,6 +7,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <summary>
 /// Provides a UI control for displaying the status of a data drive.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class DriveItemControl : ProvidentControlBase
 {
     #region Public Events

@@ -1,6 +1,6 @@
 using Provident.Foundations.Abstractions;
 
-namespace Provident.Foundations.Framework.Tests.Mocks;
+namespace Provident.Foundations.Tests.Mocks;
 
 /// <summary>
 /// Provides a testable wrapper for the <see cref="DisposableObjectBase"/> abstract class.

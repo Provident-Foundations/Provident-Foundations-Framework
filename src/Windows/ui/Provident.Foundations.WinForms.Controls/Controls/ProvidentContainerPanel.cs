@@ -11,6 +11,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <summary>
 /// Provides the standard base control definition for container/panel Controls in UI applications.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class ProvidentContainerPanel : ContainerControl, IExceptionEventControl
 {
     #region Public Events

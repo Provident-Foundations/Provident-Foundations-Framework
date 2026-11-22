@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests.IO;
+namespace Provident.Foundations.Tests.IO;
 
 /// <summary>
 /// Provides the tests for the static <see cref="FileUtility"/> class.

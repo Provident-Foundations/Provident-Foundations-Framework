@@ -1,14 +1,14 @@
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace Provident.Foundations.Framework.Tests.Coverage;
+namespace Provident.Foundations.Tests.Extensions;
 
 /// <summary>
 /// Provides baseline smoke coverage for production classes that do not have a dedicated test class.
 /// </summary>
 public class UntestedClassesSmokeTests
 {
-    private static readonly Assembly ProductAssembly = typeof(Provident.Foundations.Extensions.ListExtensions).Assembly;
+    private static readonly Assembly ProductAssembly = typeof(Foundations.Extensions.ListExtensions).Assembly;
     private static readonly Assembly TestAssembly = typeof(UntestedClassesSmokeTests).Assembly;
 
     public static IEnumerable<object[]> UntestedClassTypes()

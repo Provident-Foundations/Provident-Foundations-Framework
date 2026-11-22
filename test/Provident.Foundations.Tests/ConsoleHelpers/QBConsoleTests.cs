@@ -2,7 +2,7 @@ using Provident.Foundations.ConsoleHelpers;
 using System.Reflection;
 using System.Runtime.CompilerServices;
 
-namespace Provident.Foundations.Framework.Tests.ConsoleHelpers;
+namespace Provident.Foundations.Tests.ConsoleHelpers;
 
 /// <summary>
 /// Gets the definition for QBConsoleTests.

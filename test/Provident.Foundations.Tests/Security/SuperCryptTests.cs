@@ -1,7 +1,7 @@
 ﻿using Provident.Foundations.Security;
 using System.Security.Cryptography;
 
-namespace Provident.Foundations.Framework.Tests.Security;
+namespace Provident.Foundations.Tests.Security;
 
 public class SuperCryptTests
 {

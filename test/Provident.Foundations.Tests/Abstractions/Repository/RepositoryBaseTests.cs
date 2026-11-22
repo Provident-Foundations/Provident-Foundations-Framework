@@ -1,7 +1,7 @@
-using Provident.Foundations.Framework.Tests.Mocks;
 using Microsoft.Extensions.Logging;
+using Provident.Foundations.Tests.Mocks;
 
-namespace Provident.Foundations.Framework.Tests.Abstractions.Repository;
+namespace Provident.Foundations.Tests.Abstractions.Repository;
 
 /// <summary>
 /// Provides tests for the <see cref="Intelligence.Abstractions.Repository.RepositoryBase"/> abstract class.

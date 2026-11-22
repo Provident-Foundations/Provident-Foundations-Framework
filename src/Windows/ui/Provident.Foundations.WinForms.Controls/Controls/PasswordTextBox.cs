@@ -8,6 +8,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <summary>
 /// Provides a text box for entering a password while allowing the user to hide or view the password.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public partial class PasswordTextBox : ProvidentControlBase
 {
     #region Constructor / Dispose Methods        

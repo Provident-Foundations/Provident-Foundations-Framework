@@ -1,8 +1,7 @@
 ﻿using System.Reflection;
-
 using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests.IO;
+namespace Provident.Foundations.Tests.IO;
 
 public class BinarySerializationWriterTTests
 {
@@ -14,7 +13,7 @@ public class BinarySerializationWriterTTests
         _ = new TestItem();
 
         // Act
-        Action action = () => _ = new BinarySerializationWriter<TestItem>(destinationStream!);
+        void action() => _ = new BinarySerializationWriter<TestItem>(destinationStream!);
 
         // Assert
         ArgumentNullException exception = Assert.Throws<ArgumentNullException>(action);
@@ -46,7 +45,7 @@ public class BinarySerializationWriterTTests
         writer.Close();
 
         // Act
-        Action action = () => writer.WriteList(list);
+        void action() => writer.WriteList(list);
 
         // Assert
         InvalidOperationException exception = Assert.Throws<InvalidOperationException>(action);
@@ -62,7 +61,7 @@ public class BinarySerializationWriterTTests
         List<TestItem>? list = null;
 
         // Act
-        Action action = () => writer.WriteList(list!);
+        void action() => writer.WriteList(list!);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);

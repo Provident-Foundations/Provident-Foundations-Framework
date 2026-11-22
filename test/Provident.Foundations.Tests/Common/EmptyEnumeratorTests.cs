@@ -1,7 +1,7 @@
 using Provident.Foundations.Common;
 using System.Collections;
 
-namespace Provident.Foundations.Framework.Tests.Common;
+namespace Provident.Foundations.Tests.Common;
 
 /// <summary>
 /// Gets the definition for EmptyEnumeratorTests.

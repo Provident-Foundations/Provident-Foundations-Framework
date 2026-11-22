@@ -4,6 +4,7 @@
 /// Provides the syntax editor specifically for JSON text.
 /// </summary>
 /// <seealso cref="SyntaxEditor" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class JsonSyntaxEditor : SyntaxEditor
 {
     /// <summary>

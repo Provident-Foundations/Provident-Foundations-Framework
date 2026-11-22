@@ -4,7 +4,7 @@ using Provident.Foundations.IO;
 using Provident.Foundations.IO.Mru;
 using Moq;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.IO.Mru;
 
 public class MruEntryListTTests
 {

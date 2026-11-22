@@ -1,7 +1,7 @@
 using Provident.Foundations.Abstractions;
 using System.Collections.Specialized;
 
-namespace Provident.Foundations.Framework.Tests.Abstractions;
+namespace Provident.Foundations.Tests.Abstractions;
 
 /// <summary>
 /// Provides the tests for the <see cref="ProvidenceCollectionBase{T}"/> class.

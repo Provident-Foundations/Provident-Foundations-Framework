@@ -1,6 +1,6 @@
 ﻿using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.IO;
 
 /// <summary>
 /// Provides unit tests for the <see cref="TextFile"/> class.

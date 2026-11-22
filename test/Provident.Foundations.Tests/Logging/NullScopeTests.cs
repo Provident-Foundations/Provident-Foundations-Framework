@@ -1,6 +1,6 @@
 using Provident.Foundations.Logging;
 
-namespace Provident.Foundations.Framework.Tests.Logging;
+namespace Provident.Foundations.Tests.Logging;
 
 /// <summary>
 /// Provides tests for the <see cref="NullScope"/> class.

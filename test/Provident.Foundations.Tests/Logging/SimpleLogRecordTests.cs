@@ -1,7 +1,7 @@
 using Provident.Foundations.Logging;
 using Microsoft.Extensions.Logging;
 
-namespace Provident.Foundations.Framework.Tests.Logging;
+namespace Provident.Foundations.Tests.Logging;
 
 /// <summary>
 /// Provides tests for the <see cref="SimpleLogRecord"/> class.

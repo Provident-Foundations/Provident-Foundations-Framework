@@ -1,7 +1,7 @@
 ﻿using Provident.Foundations.IO;
 using Provident.Foundations.IO.Mru;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.IO.Mru;
 
 public class MruFileProviderTests
 {

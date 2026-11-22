@@ -2,7 +2,7 @@ using Provident.Foundations.Constants;
 using Provident.Foundations.Converters;
 using Provident.Foundations.Enumerations;
 
-namespace Provident.Foundations.Framework.Tests.Converters;
+namespace Provident.Foundations.Tests.Converters;
 
 /// <summary>
 /// Gets the definition for FileFormatConverterTests.

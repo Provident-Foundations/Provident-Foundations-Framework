@@ -1,6 +1,6 @@
 ﻿using Provident.Foundations.Networking.Events;
 
-namespace Provident.Foundations.Framework.Tests.Networking.Events;
+namespace Provident.Foundations.Tests.Networking.Events;
 
 /// <summary>
 /// Provides tests for the <see cref="DataReceivedEventArgs"/> class.

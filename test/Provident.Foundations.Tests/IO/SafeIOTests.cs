@@ -5,12 +5,11 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Moq;
-
 using Provident.Foundations.Common;
 using Provident.Foundations.Enumerations;
 using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.IO;
 
 public class SafeIOTests
 {

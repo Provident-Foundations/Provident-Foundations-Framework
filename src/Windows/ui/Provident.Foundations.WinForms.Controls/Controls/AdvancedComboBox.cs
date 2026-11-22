@@ -1,6 +1,7 @@
 ﻿using Provident.Foundations.Events.Arguments;
 using Provident.Foundations.Events.Delegates;
 using System.ComponentModel;
+using System.Runtime.Versioning;
 
 namespace Provident.Foundations.WinForms.Controls;
 
@@ -10,6 +11,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// objects.
 /// </summary>
 [ToolboxItem(true),
+ SupportedOSPlatform("windows"),
  Description("Implements a list selector for business objects.")]
 public class AdvancedComboBox : ComboBox, IExceptionEventControl
 {
@@ -33,6 +35,7 @@ public class AdvancedComboBox : ComboBox, IExceptionEventControl
     /// <remarks>
     /// This is the default constructor.
     /// </remarks>
+    [SupportedOSPlatform("windows")]
     public AdvancedComboBox() : base()
     {
     }

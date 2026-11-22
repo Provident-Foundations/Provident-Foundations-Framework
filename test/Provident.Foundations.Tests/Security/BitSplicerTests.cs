@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Security;
+namespace Provident.Foundations.Tests.Security;
 
 public class BitSplicerTests
 {

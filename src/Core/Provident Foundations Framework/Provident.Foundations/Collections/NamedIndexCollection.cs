@@ -53,7 +53,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <param name="name">
     /// The name value used as the key to locate the instance.
     /// </param>
-    public T? this[string name]
+    public virtual T? this[string name]
     {
         get => !string.IsNullOrEmpty(name) && _items.TryGetValue(name, out T? returnValue) ? returnValue : null;
         set
@@ -84,6 +84,34 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// The name / key value of the specified instance.
     /// </returns>
     protected abstract string GetName(T item);
+
+    /// <summary>
+    /// Rebuilds the name index from the current list contents.
+    /// </summary>
+    /// <exception cref="InvalidOperationException">The list contains an invalid or duplicate key.</exception>
+    protected void RebuildNameIndex()
+    {
+        Dictionary<string, T> rebuilt = new(_items.Comparer);
+        foreach (T item in this)
+        {
+            string name = GetName(item);
+            if (string.IsNullOrEmpty(name) || !rebuilt.TryAdd(name, item))
+                throw new InvalidOperationException("The collection contains an invalid or duplicate name key.");
+        }
+
+        _items.Clear();
+        foreach (KeyValuePair<string, T> pair in rebuilt)
+            _items.Add(pair.Key, pair.Value);
+    }
+
+    /// <summary>
+    /// Removes an item from the underlying list without changing the name index.
+    /// </summary>
+    /// <param name="index">The list index to remove.</param>
+    protected void RemoveAtFromList(int index)
+    {
+        base.RemoveAt(index);
+    }
     #endregion
 
     #region Public Methods / Functions
@@ -93,7 +121,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <param name="item">
     /// The object to be added to the end of the <see cref="NamedIndexCollection{T}" />.
     /// </param>
-    public new void Add(T item)
+    public new virtual void Add(T item)
     {
         string name = GetName(item);
         if (!string.IsNullOrEmpty(name) && !_items.ContainsKey(name))
@@ -108,7 +136,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <param name="collection">
     /// The collection whose elements should be added to the end of the <see cref="NamedIndexCollection{T}"/>.
     /// </param>
-    public new void AddRange(IEnumerable<T> collection)
+    public new virtual void AddRange(IEnumerable<T> collection)
     {
         foreach (T item in collection)
         {
@@ -124,14 +152,14 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <returns>
     /// <b>true</b> if an instance with the specified key is present in the collection; otherwise, returns <b>false</b>.
     /// </returns>
-    public bool Contains(string name)
+    public virtual bool Contains(string name)
     {
         return !string.IsNullOrEmpty(name) && _items.ContainsKey(name);
     }
     /// <summary>
     /// Removes all elements from the <see cref="NamedIndexCollection{T}" />.
     /// </summary>
-    public new void Clear()
+    public new virtual void Clear()
     {
         base.Clear();
         _items.Clear();
@@ -141,7 +169,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// </summary>
     /// <param name="index">The zero-based index at which <paramref name="item" /> should be inserted.</param>
     /// <param name="item">The object to insert. The value can be null for reference types.</param>
-    public new void Insert(int index, T item)
+    public new virtual void Insert(int index, T item)
     {
         string name = GetName(item);
         if (!string.IsNullOrEmpty(name) && !_items.ContainsKey(name))
@@ -157,7 +185,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <param name="item">
     /// A reference to the instance to be removed.
     /// </param>
-    public new void Remove(T? item)
+    public new virtual void Remove(T? item)
     {
         if (item != null)
         {
@@ -171,7 +199,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <param name="name">
     /// The name / key value used to identify the instance.
     /// </param>
-    public void Remove(string name)
+    public virtual void Remove(string name)
     {
         if (!string.IsNullOrEmpty(name) && _items.TryGetValue(name, out T? value))
         {
@@ -183,7 +211,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// Removes the element at the specified index of the <see cref="NamedIndexCollection{T}" />.
     /// </summary>
     /// <param name="index">The zero-based index of the element to remove.</param>
-    public new void RemoveAt(int index)
+    public new virtual void RemoveAt(int index)
     {
         if ((index >= 0) && (index < Count))
         {

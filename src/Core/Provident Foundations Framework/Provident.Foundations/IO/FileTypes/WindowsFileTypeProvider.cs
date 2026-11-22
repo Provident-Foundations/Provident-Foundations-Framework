@@ -151,16 +151,14 @@ public class WindowsFileTypeProvider : IFileTypeProvider
     [SupportedOSPlatform("windows")]
     private static void SetShellInfo(FileTypeInfo info, RegistryKey extKey)
     {
-        using (RegistryKey? shellEx = extKey.OpenSubKey("ShellEx"))
+        using RegistryKey? shellEx = extKey.OpenSubKey("ShellEx");
+        if (shellEx is not null)
         {
-            if (shellEx is not null)
+            foreach (string handler in shellEx.GetSubKeyNames())
             {
-                foreach (string handler in shellEx.GetSubKeyNames())
-                {
-                    using RegistryKey? h = shellEx.OpenSubKey(handler);
-                    if (h?.GetValue(string.Empty) is string clsid)
-                        info.ShellHandlers[handler] = clsid;
-                }
+                using RegistryKey? h = shellEx.OpenSubKey(handler);
+                if (h?.GetValue(string.Empty) is string clsid)
+                    info.ShellHandlers[handler] = clsid;
             }
         }
     }
@@ -168,11 +166,9 @@ public class WindowsFileTypeProvider : IFileTypeProvider
     [SupportedOSPlatform("windows")]
     private static void SetOpenWithProgIds(FileTypeInfo info, RegistryKey extKey)
     {
-        using (RegistryKey? owp = extKey.OpenSubKey("OpenWithProgids"))
-        {
-            if (owp is not null)
-                info.OpenWithProgIds.AddRange(owp.GetValueNames().Where(n => n.Length > 0));
-        }
+        using RegistryKey? owp = extKey.OpenSubKey("OpenWithProgids");
+        if (owp is not null)
+            info.OpenWithProgIds.AddRange(owp.GetValueNames().Where(n => n.Length > 0));
     }
     #endregion
 }

@@ -1,13 +1,14 @@
-﻿using System.Collections.Specialized;
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Design;
+using System.Runtime.Versioning;
 
 namespace Provident.Foundations.WinForms.Controls;
 
 /// <summary>
 /// Provides a panel will collapsible content,
 /// </summary>
+[SupportedOSPlatform("windows")]
 public partial class CollapsiblePanel : ProvidentContainerPanel
 {
     #region Private Member Declarations

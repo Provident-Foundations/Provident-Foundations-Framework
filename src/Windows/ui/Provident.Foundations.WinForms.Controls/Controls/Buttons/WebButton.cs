@@ -7,6 +7,7 @@ namespace Provident.Foundations.WinForms.Controls.Buttons;
 /// <summary>
 /// Provides a website-like button control.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class WebButton : Button
 {
     #region Public Events
@@ -198,7 +199,7 @@ public class WebButton : Button
         get => _cornerRadius;
         set
         {
-            _cornerRadius = Math.Max(0, value);
+            _cornerRadius = System.Math.Max(0, value);
             Invalidate();
         }
     }
@@ -547,12 +548,12 @@ public class WebButton : Button
         }
         return color;
     }
-    private GraphicsPath CalculateRoundedRect(Rectangle bounds, int radius)
+    private static GraphicsPath CalculateRoundedRect(Rectangle bounds, int radius)
     {
         int diameter = radius * 2;
-        Size size = new Size(diameter, diameter);
-        Rectangle arc = new Rectangle(bounds.Location, size);
-        GraphicsPath path = new GraphicsPath();
+        Size size = new(diameter, diameter);
+        Rectangle arc = new(bounds.Location, size);
+        GraphicsPath path = new();
 
         // top left
         path.AddArc(arc, 180, 90);

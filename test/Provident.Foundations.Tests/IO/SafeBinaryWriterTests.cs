@@ -1,9 +1,8 @@
 ﻿using System.IO;
 using System.Security.Cryptography;
-
 using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests.IO;
+namespace Provident.Foundations.Tests.IO;
 
 public class SafeBinaryWriterTests
 {

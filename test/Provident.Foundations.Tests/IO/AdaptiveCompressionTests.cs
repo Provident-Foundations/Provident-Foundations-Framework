@@ -1,11 +1,7 @@
-﻿using System;
-using System.IO;
+﻿using Provident.Foundations.IO;
 using System.Text;
-using System.Threading.Tasks;
-using Provident.Foundations.IO;
-using Xunit;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.IO;
 
 public class FoundationCompressionTests
 {
@@ -16,7 +12,7 @@ public class FoundationCompressionTests
         string sourceContent = null!;
 
         // Act
-        Action action = () => FoundationCompression.Compress(sourceContent);
+        void action() => FoundationCompression.Compress(sourceContent);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);
@@ -43,7 +39,7 @@ public class FoundationCompressionTests
         MemoryStream sourceStream = null!;
 
         // Act
-        Action action = () => FoundationCompression.Compress(sourceStream);
+        void action() => FoundationCompression.Compress(sourceStream);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);
@@ -57,7 +53,7 @@ public class FoundationCompressionTests
         sourceStream.Dispose();
 
         // Act
-        Action action = () => FoundationCompression.Compress(sourceStream);
+        void action() => FoundationCompression.Compress(sourceStream);
 
         // Assert
         ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(action);
@@ -86,7 +82,7 @@ public class FoundationCompressionTests
         byte[] sourceContent = null!;
 
         // Act
-        Action action = () => FoundationCompression.Compress(sourceContent);
+        void action() => FoundationCompression.Compress(sourceContent);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);
@@ -235,7 +231,7 @@ public class FoundationCompressionTests
         MemoryStream sourceContent = null!;
 
         // Act
-        Action action = () => FoundationCompression.Decompress(sourceContent);
+        void action() => FoundationCompression.Decompress(sourceContent);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);
@@ -249,7 +245,7 @@ public class FoundationCompressionTests
         sourceContent.Dispose();
 
         // Act
-        Action action = () => FoundationCompression.Decompress(sourceContent);
+        void action() => FoundationCompression.Decompress(sourceContent);
 
         // Assert
         ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(action);
@@ -279,7 +275,7 @@ public class FoundationCompressionTests
         byte[] sourceContent = null!;
 
         // Act
-        Action action = () => FoundationCompression.Decompress(sourceContent);
+        void action() => FoundationCompression.Decompress(sourceContent);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);
@@ -306,7 +302,7 @@ public class FoundationCompressionTests
         using MemoryStream destinationStream = new();
 
         // Act
-        Action action = () => FoundationCompression.Decompress(sourceContent, destinationStream);
+        void action() => FoundationCompression.Decompress(sourceContent, destinationStream);
 
         // Assert
         Assert.Throws<ArgumentNullException>(action);
@@ -321,7 +317,7 @@ public class FoundationCompressionTests
         using MemoryStream destinationStream = new();
 
         // Act
-        Action action = () => FoundationCompression.Decompress(compressed, destinationStream);
+        void action() => FoundationCompression.Decompress(compressed, destinationStream);
 
         // Assert
         Assert.Throws<ObjectDisposedException>(action);
@@ -337,7 +333,7 @@ public class FoundationCompressionTests
         using MemoryStream destinationStream = new();
 
         // Act
-        Action action = () => FoundationCompression.Decompress(sourceStream, destinationStream);
+        void action() => FoundationCompression.Decompress(sourceStream, destinationStream);
 
         // Assert
         ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(action);
@@ -355,7 +351,7 @@ public class FoundationCompressionTests
         destinationStream.Dispose();
 
         // Act
-        Action action = () => FoundationCompression.Decompress(sourceStream, destinationStream);
+        void action() => FoundationCompression.Decompress(sourceStream, destinationStream);
 
         // Assert
         ArgumentOutOfRangeException exception = Assert.Throws<ArgumentOutOfRangeException>(action);
@@ -388,7 +384,7 @@ public class FoundationCompressionTests
         using MemoryStream destinationStream = new();
 
         // Act
-        Func<Task> action = () => FoundationCompression.DecompressAsync(sourceStream, destinationStream);
+        Task action() => FoundationCompression.DecompressAsync(sourceStream, destinationStream);
 
         // Assert
         ArgumentOutOfRangeException exception = await Assert.ThrowsAsync<ArgumentOutOfRangeException>(action);
@@ -406,7 +402,7 @@ public class FoundationCompressionTests
         destinationStream.Dispose();
 
         // Act
-        Func<Task> action = () => FoundationCompression.DecompressAsync(sourceStream, destinationStream);
+        Task action() => FoundationCompression.DecompressAsync(sourceStream, destinationStream);
 
         // Assert
         ArgumentOutOfRangeException exception = await Assert.ThrowsAsync<ArgumentOutOfRangeException>(action);

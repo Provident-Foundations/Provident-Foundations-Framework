@@ -2,7 +2,7 @@ using Provident.Foundations.Abstractions.Logging;
 using Provident.Foundations.Logging;
 using Microsoft.Extensions.Logging;
 
-namespace Provident.Foundations.Framework.Tests.Logging;
+namespace Provident.Foundations.Tests.Logging;
 
 /// <summary>
 /// Gets the definition for StructuredLogRecordCollectionTests.

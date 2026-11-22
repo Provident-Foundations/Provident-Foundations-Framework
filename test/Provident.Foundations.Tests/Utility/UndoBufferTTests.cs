@@ -1,6 +1,6 @@
 ﻿using Provident.Foundations.Utility;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.Utility;
 
 public class UndoBufferTTests
 {

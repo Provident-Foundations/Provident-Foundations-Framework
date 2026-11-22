@@ -2,7 +2,7 @@
 using Provident.Foundations.IO;
 using Xunit;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.IO;
 
 /// <summary>
 /// Provides tests for the <see cref="SafeBinaryReader"/> class.

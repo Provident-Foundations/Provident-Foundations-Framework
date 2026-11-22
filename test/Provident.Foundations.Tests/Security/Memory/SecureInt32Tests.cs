@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Security.Memory;
+namespace Provident.Foundations.Tests.Security.Memory;
 
 /// <summary>
 /// Unit Tests for the <see cref="SecureInt32"/> class.

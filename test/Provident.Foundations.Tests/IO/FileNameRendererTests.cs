@@ -2,7 +2,7 @@
 using System.Runtime.InteropServices;
 using Provident.Foundations.IO;
 
-namespace Provident.Foundations.Framework.Tests.IO;
+namespace Provident.Foundations.Tests.IO;
 
 /// <summary>
 /// Provides tests for the <see cref="FileNameRenderer"/> class.

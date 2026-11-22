@@ -11,6 +11,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <seealso cref="Label" />
 [ToolboxItem(true),
  Description("Provides a label for displaying vertical text.")]
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public sealed class VerticalLabel : Label, IExceptionEventControl
 {
     #region Public Events

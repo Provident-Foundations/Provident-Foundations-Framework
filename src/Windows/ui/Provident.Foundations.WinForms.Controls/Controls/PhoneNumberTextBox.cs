@@ -9,6 +9,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// Provides a text box implementation for entering US phone number values.
 /// </summary>
 /// <seealso cref="TextBox" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class PhoneNumberTextBox : TextBox, IExceptionEventControl
 {
     #region Public Event Declarations

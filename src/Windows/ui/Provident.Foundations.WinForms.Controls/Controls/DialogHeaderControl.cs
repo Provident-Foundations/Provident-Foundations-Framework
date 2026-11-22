@@ -8,6 +8,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <summary>
 /// Provides a UI element for displaying a header on the top of application dialogs.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class DialogHeaderControl : Panel, IExceptionEventControl
 {
     #region Public Events

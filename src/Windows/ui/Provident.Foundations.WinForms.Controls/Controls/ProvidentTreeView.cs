@@ -7,6 +7,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// Provides an implementation of the Windows Forms Tree View.
 /// </summary>
 /// <seealso cref="TreeView" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class ProvidentTreeView : TreeView, IExceptionEventControl
 {
     #region Public Events

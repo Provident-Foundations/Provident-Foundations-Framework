@@ -9,6 +9,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// Provides a simple control to use as a title or section header.
 /// </summary>
 /// <seealso cref="UserControl" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public partial class SectionTitleHeader : ProvidentControlBase
 {
     #region Private Constants		

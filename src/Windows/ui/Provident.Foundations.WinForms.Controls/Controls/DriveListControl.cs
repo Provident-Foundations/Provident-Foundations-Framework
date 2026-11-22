@@ -6,6 +6,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <summary>
 /// Provides a control for selecting from a list of data drives.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class DriveListControl : ProvidentControlBase
 {
     #region Public Events

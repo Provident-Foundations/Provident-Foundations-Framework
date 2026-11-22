@@ -1,6 +1,6 @@
 using Provident.Foundations.Converters;
 
-namespace Provident.Foundations.Framework.Tests.Converters;
+namespace Provident.Foundations.Tests.Converters;
 
 /// <summary>
 /// Gets the definition for SafeConverterTests.

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 using Provident.Foundations.Validation;
 
-namespace Provident.Foundations.Framework.Tests.Validation;
+namespace Provident.Foundations.Tests.Validation;
 
 /// <summary>
 /// Gets the definition for ValidationMessageTests.

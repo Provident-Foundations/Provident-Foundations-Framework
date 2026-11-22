@@ -1,7 +1,7 @@
 using Provident.Foundations.Logging;
 using Microsoft.Extensions.Logging;
 
-namespace Provident.Foundations.Framework.Tests.Logging;
+namespace Provident.Foundations.Tests.Logging;
 
 /// <summary>
 /// Provides the tests for the <see cref="TextFileLog"/> class.

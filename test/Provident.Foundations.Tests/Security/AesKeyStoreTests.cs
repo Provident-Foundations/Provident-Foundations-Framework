@@ -1,16 +1,13 @@
 ﻿using Provident.Foundations.Security;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Security;
+namespace Provident.Foundations.Tests.Security;
 
 public class AesKeyStoreTests
 {
     [Fact]
     public void CreateTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
         store.Dispose();
     }
     [Fact]
@@ -19,7 +16,7 @@ public class AesKeyStoreTests
         byte[] key = GetRandomBytes(32);
         byte[] iv = GetRandomBytes(16);
 
-        AesKeyStore? store = new AesKeyStore(key, iv);
+        AesKeyStore? store = new(key, iv);
         Assert.NotNull(store);
 
         Assert.Equal(key, store.Key);
@@ -37,7 +34,7 @@ public class AesKeyStoreTests
         Array.Copy(key, 0, combined, 0, 32);
         Array.Copy(iv, 0, combined, 32, 16);
 
-        AesKeyStore? store = new AesKeyStore(combined);
+        AesKeyStore? store = new(combined);
         Assert.NotNull(store);
 
         Assert.Equal(key, store.Key);
@@ -48,7 +45,7 @@ public class AesKeyStoreTests
     [Fact]
     public void DisposeSafetyTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
         store.Dispose();
         store.Dispose();
         store.Dispose();
@@ -63,7 +60,7 @@ public class AesKeyStoreTests
     [Fact]
     public void SetIVTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
 
         byte[] iv = GetRandomBytes(16);
         store.IV = iv;
@@ -73,7 +70,7 @@ public class AesKeyStoreTests
     [Fact]
     public void SetIVBadDataMinTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
 
         byte[] iv = GetRandomBytes(15);
         store.IV = iv;
@@ -86,7 +83,7 @@ public class AesKeyStoreTests
     [Fact]
     public void SetIVBadDataMaxTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
 
         byte[] iv = GetRandomBytes(17);
         store.IV = iv;
@@ -99,9 +96,10 @@ public class AesKeyStoreTests
     [Fact]
     public void SetKeyNullTest()
     {
-        AesKeyStore store = new AesKeyStore();
-
-        store.Key = null;
+        AesKeyStore store = new()
+        {
+            Key = null
+        };
 
         store.Dispose();
     }
@@ -110,7 +108,7 @@ public class AesKeyStoreTests
     [Fact]
     public void SetKeyTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
 
         byte[] key = GetRandomBytes(32);
         store.Key = key;
@@ -120,7 +118,7 @@ public class AesKeyStoreTests
     [Fact]
     public void SetKeyBadDataMinTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
 
         byte[] key = GetRandomBytes(15);
         store.IV = key;
@@ -133,7 +131,7 @@ public class AesKeyStoreTests
     [Fact]
     public void SetKeyBadDataMaxTest()
     {
-        AesKeyStore store = new AesKeyStore();
+        AesKeyStore store = new();
 
         byte[] key = GetRandomBytes(17);
         store.IV = key;
@@ -146,9 +144,10 @@ public class AesKeyStoreTests
     [Fact]
     public void SetIVNullTest()
     {
-        AesKeyStore store = new AesKeyStore();
-
-        store.IV = null;
+        AesKeyStore store = new()
+        {
+            IV = null
+        };
 
         store.Dispose();
     }
@@ -156,8 +155,10 @@ public class AesKeyStoreTests
     [Fact]
     public void GetIVTest()
     {
-        AesKeyStore store = new AesKeyStore();
-        store.IV = GetRandomBytes(16);
+        AesKeyStore store = new()
+        {
+            IV = GetRandomBytes(16)
+        };
 
         byte[]? iv = store.IV;
 
@@ -169,8 +170,10 @@ public class AesKeyStoreTests
     [Fact]
     public void GetKeyTest()
     {
-        AesKeyStore store = new AesKeyStore();
-        store.Key = GetRandomBytes(32);
+        AesKeyStore store = new()
+        {
+            Key = GetRandomBytes(32)
+        };
 
         byte[]? key = store.Key;
 
@@ -181,8 +184,10 @@ public class AesKeyStoreTests
     [Fact]
     public void GetKeyNullTest()
     {
-        AesKeyStore store = new AesKeyStore();
-        store.Key = null;
+        AesKeyStore store = new()
+        {
+            Key = null
+        };
 
         byte[]? key = store.Key;
 
@@ -192,8 +197,10 @@ public class AesKeyStoreTests
     [Fact]
     public void GetIVNullTest()
     {
-        AesKeyStore store = new AesKeyStore();
-        store.IV = null;
+        AesKeyStore store = new()
+        {
+            IV = null
+        };
 
         byte[]? iv = store.IV;
 
@@ -206,7 +213,7 @@ public class AesKeyStoreTests
     {
         byte[] key = GetRandomBytes(32);
         byte[] iv = GetRandomBytes(16);
-        AesKeyStore? storeA = new AesKeyStore(key, iv);
+        AesKeyStore? storeA = new(key, iv);
 
         AesKeyStore? storeB = storeA.Clone();
         Assert.NotNull(storeB);
@@ -223,7 +230,7 @@ public class AesKeyStoreTests
     [Fact]
     public void CloneTestNoKeyData()
     {
-        AesKeyStore? storeA = new AesKeyStore();
+        AesKeyStore? storeA = new();
         AesKeyStore? storeB = storeA.Clone();
         Assert.NotNull(storeB);
 
@@ -237,9 +244,11 @@ public class AesKeyStoreTests
     [Fact]
     public void GetKeyDataTest()
     {
-        AesKeyStore? store = new AesKeyStore();
-        store.Key = GetRandomBytes(32);
-        store.IV = GetRandomBytes(16);
+        AesKeyStore? store = new()
+        {
+            Key = GetRandomBytes(32),
+            IV = GetRandomBytes(16)
+        };
 
         byte[]? data = store.ConcatenateKeyIVData();
         Assert.NotNull(data);

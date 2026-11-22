@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Provident.Foundations.Framework.Tests.Security.Password;
+namespace Provident.Foundations.Tests.Security.Password;
 
 /// <summary>
 /// Unit Tests for the <see cref="PasswordAnalyzer"/> class.

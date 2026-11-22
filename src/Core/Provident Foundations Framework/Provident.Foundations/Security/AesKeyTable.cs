@@ -103,7 +103,7 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
         }
 
         // Create the storage list.
-        _keyData = new List<AesKeyStore>(ListLength);
+        _keyData = [with(ListLength)];
         for (var pos = 0; pos < SixKeySize; pos += 48)
         {
             // Extract each section of 48 bytes ( a 32 byte key and 16 byte IV pair. )

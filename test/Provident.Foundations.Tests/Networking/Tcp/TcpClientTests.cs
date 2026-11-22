@@ -4,7 +4,7 @@ using System.Net.Sockets;
 using System.Text;
 using TcpSocketClient = Provident.Foundations.Networking.Tcp.TcpClient;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.Networking.Tcp;
 
 /// <summary>
 /// Provides tests for the <see cref="TcpClient"/> class constructors.

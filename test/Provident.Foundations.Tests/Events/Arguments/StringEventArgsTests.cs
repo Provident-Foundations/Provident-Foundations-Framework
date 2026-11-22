@@ -1,6 +1,6 @@
 using Provident.Foundations.Events.Arguments;
 
-namespace Provident.Foundations.Framework.Tests.Events.Arguments;
+namespace Provident.Foundations.Tests.Events.Arguments;
 
 /// <summary>
 /// Provides tests for the <see cref="StringEventArgs"/> class.

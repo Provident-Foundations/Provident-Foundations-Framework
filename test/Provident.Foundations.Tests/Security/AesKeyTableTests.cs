@@ -1,9 +1,9 @@
-﻿using Provident.Foundations.Security;
+﻿using Provident.Foundations.Extensions;
+using Provident.Foundations.Security;
 using Provident.Foundations.Utility;
-using Provident.Foundations.Extensions;
 using System.Security.Cryptography;
 
-namespace Provident.Foundations.Framework.Tests.Security;
+namespace Provident.Foundations.Tests.Security;
 
 public class AesKeyTableTests
 {
@@ -14,7 +14,7 @@ public class AesKeyTableTests
         byte[] data = RandomNumberGenerator.GetBytes(288);
 
         // Act
-        AesKeyTable table = new AesKeyTable(data);
+        AesKeyTable table = new(data);
 
         // Assert 
         Assert.NotNull(table);
@@ -67,7 +67,7 @@ public class AesKeyTableTests
         byte[] senary = RandomNumberGenerator.GetBytes(48);
 
         // Act.
-        AesKeyTable table = new AesKeyTable(primary, secondary, tertiary, quarternary, quinary, senary);
+        AesKeyTable table = new(primary, secondary, tertiary, quarternary, quinary, senary);
 
         // Assert.
         Assert.NotNull(table);
@@ -230,7 +230,7 @@ public class AesKeyTableTests
         byte[] data = RandomNumberGenerator.GetBytes(288);
 
         // Act & Assert
-        using (AesKeyTable table = new AesKeyTable(data))
+        using (AesKeyTable table = new(data))
         {
             Assert.NotNull(table.Primary);
         }

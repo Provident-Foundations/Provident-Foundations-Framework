@@ -1,7 +1,7 @@
 using Provident.Foundations.Common;
 using System.Reflection;
 
-namespace Provident.Foundations.Framework.Tests.Common;
+namespace Provident.Foundations.Tests.Common;
 
 /// <summary>
 /// Gets the definition for ITestInterface.

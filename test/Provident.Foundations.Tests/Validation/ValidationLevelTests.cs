@@ -1,6 +1,6 @@
 using Provident.Foundations.Validation;
 
-namespace Provident.Foundations.Framework.Tests.Validation;
+namespace Provident.Foundations.Tests.Validation;
 
 /// <summary>
 /// Provides tests for the <see cref="ValidationLevel"/> enum.

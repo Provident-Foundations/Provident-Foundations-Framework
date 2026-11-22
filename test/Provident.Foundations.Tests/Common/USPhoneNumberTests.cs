@@ -1,6 +1,6 @@
 ﻿using Provident.Foundations.Common;
 
-namespace Provident.Foundations.Framework.Tests;
+namespace Provident.Foundations.Tests.Common;
 
 /// <summary>
 /// Tests for the <see cref="USPhoneNumber"/> class.

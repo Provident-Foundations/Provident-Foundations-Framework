@@ -6,6 +6,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <summary>
 /// Provides a list view control whose contents may be sorted by clicking on the column header.
 /// </summary>
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public class ColumnSortListView : ListView, IExceptionEventControl
 {
     #region Public Events

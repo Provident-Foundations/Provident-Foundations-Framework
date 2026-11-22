@@ -1,7 +1,7 @@
 using Provident.Foundations.Abstractions.Repository;
 using Microsoft.Extensions.Logging;
 
-namespace Provident.Foundations.Framework.Tests.Mocks;
+namespace Provident.Foundations.Tests.Mocks;
 
 /// <summary>
 /// Provides a testable wrapper for <see cref="RepositoryBase"/> protected members.

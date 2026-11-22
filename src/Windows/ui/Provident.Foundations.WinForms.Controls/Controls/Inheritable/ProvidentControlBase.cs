@@ -142,7 +142,7 @@ public partial class ProvidentControlBase : UserControl, IExceptionEventControl
     /// <remarks>
     /// This is the default constructor.
     /// </remarks>
-    public ProvidentControlBase(ILogger logger) : base()
+    public ProvidentControlBase(ILogger? logger) : base()
     {
         LogStart();
 

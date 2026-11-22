@@ -3,7 +3,7 @@ using Provident.Foundations.Logging;
 using Microsoft.Extensions.Logging;
 using System.Reflection;
 
-namespace Provident.Foundations.Framework.Tests.Logging;
+namespace Provident.Foundations.Tests.Logging;
 
 /// <summary>
 /// Provides tests for the <see cref="SimpleStructuredLog"/> class.

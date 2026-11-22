@@ -1,6 +1,6 @@
 using Provident.Foundations.Validation;
 
-namespace Provident.Foundations.Framework.Tests.Validation;
+namespace Provident.Foundations.Tests.Validation;
 
 /// <summary>
 /// Gets the definition for ValidationMessageCollectionTests.

@@ -1,6 +1,6 @@
-using Provident.Foundations.Framework.Tests.Mocks;
+using Provident.Foundations.Tests.Mocks;
 
-namespace Provident.Foundations.Framework.Tests.Abstractions.Repository;
+namespace Provident.Foundations.Tests.Abstractions.Repository;
 
 /// <summary>
 /// Provides tests for the <see cref="Intelligence.Abstractions.Repository.RepositoryBase{TIdType, TEntityType}"/> abstract class.

@@ -1,6 +1,6 @@
 using Provident.Foundations.Abstractions;
 
-namespace Provident.Foundations.Framework.Tests.Mocks;
+namespace Provident.Foundations.Tests.Mocks;
 
 /// <summary>
 /// Provides a concrete test wrapper for the <see cref="EntityCollectionBase{T, TIdType}"/> abstract class.

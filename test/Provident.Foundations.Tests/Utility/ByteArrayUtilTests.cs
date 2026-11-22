@@ -1,6 +1,6 @@
 using Provident.Foundations.Utility;
 
-namespace Provident.Foundations.Framework.Tests.Utility;
+namespace Provident.Foundations.Tests.Utility;
 
 /// <summary>
 /// Gets the definition for ByteArrayUtilTests.

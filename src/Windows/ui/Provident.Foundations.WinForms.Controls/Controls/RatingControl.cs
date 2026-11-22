@@ -7,6 +7,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// Provides a simple control for displaying a rating with "star" icons.
 /// </summary>
 /// <seealso cref="ProvidentControlBase" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public partial class RatingControl : ProvidentControlBase
 {
     #region Private Member Declarations		

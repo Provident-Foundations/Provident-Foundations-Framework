@@ -7,7 +7,7 @@ using System.Security.Cryptography;
 using System.Text;
 
 
-namespace Provident.Foundations.Framework.Tests.Utility;
+namespace Provident.Foundations.Tests.Utility;
 
 /// <summary>
 /// Contains unit tests for <see cref="GeneralUtils"/>.

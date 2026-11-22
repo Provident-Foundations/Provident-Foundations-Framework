@@ -1,5 +1,7 @@
 ﻿using Provident.Foundations.WinForms.Controls;
+using Provident.Foundations.WinForms.Controls.Inheritable;
 using System.ComponentModel;
+using System.Runtime.Versioning;
 
 namespace Provident.Foundations.WinForms;
 
@@ -77,6 +79,7 @@ public static class UiConstants
     /// <returns>
     /// A <see cref="Font"/> instance using the default font name and size.
     /// </returns>
+    [SupportedOSPlatform("windows")]
     public static Font CreateStandardFont()
     {
         return new Font(StandardFontName, StandardFontSize);
@@ -92,6 +95,7 @@ public static class UiConstants
     /// <b>true</b> if the current executing process is the Visual Studio IDE; otherwise,
     /// returns <b>false</b>.
     /// </returns>
+    [SupportedOSPlatform("windows")]
     public static bool InDesignMode()
     {
         if (LicenseManager.UsageMode == LicenseUsageMode.Designtime)

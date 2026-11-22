@@ -5,6 +5,7 @@ using System.Diagnostics.CodeAnalysis;
 using System.Drawing.Design;
 using System.Drawing.Drawing2D;
 using System.Drawing.Text;
+using System.Runtime.Versioning;
 
 namespace Provident.Foundations.WinForms.Controls;
 
@@ -14,6 +15,7 @@ namespace Provident.Foundations.WinForms.Controls;
 /// <seealso cref="UserControl" />
 [DefaultBindingProperty("Text"),
  DefaultProperty("Text"),
+ SupportedOSPlatform("windows"),
  Description("Provides an advanced label class for Desktop applications.")]
 public sealed class AdvancedLabel : Label, IExceptionEventControl
 {

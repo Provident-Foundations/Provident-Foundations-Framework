@@ -8,6 +8,7 @@ namespace Provident.Foundations.WinForms.Controls.SyntaxEditors;
 /// Extends the rich text editor control for displaying and very basic editing of syntax-based text content.
 /// </summary>
 /// <seealso cref="RichTextBox" />
+[System.Runtime.Versioning.SupportedOSPlatform("windows")]
 public partial class SyntaxEditor : RichTextBox
 {
     #region Public Events

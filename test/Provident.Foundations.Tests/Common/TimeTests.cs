@@ -1,6 +1,6 @@
 using Provident.Foundations.Common;
 
-namespace Provident.Foundations.Framework.Tests.Common;
+namespace Provident.Foundations.Tests.Common;
 
 /// <summary>
 /// Gets the definition for TimeTests.

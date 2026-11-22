@@ -1,7 +1,7 @@
 ﻿using Provident.Foundations.Networking.Tcp;
 using System.Net;
 
-namespace Provident.Foundations.Framework.Tests.Networking.Tcp;
+namespace Provident.Foundations.Tests.Networking.Tcp;
 
 public class TcpServerTests
 {
