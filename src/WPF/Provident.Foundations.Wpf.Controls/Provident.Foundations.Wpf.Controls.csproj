@@ -347,9 +347,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\..\..\Provident Visual Studio Framework\Provident Visual Studio Framework.csproj" />
     <ProjectReference Include="..\..\Core\Provident Foundations Framework\Provident.Foundations\Provident.Foundations.csproj" />
-    <ProjectReference Include="..\..\Visual Studio\Provident Visual Studio Framework\Provident Visual Studio Framework.csproj" />
+    <ProjectReference Include="..\..\SQL\Provident-Foundations-Sql-Framework\Provident Foundation SQL Framework\Provident Foundation SQL Framework.csproj" />
+    <ProjectReference Include="..\..\SQL\Provident-Visual-Studio-Framework\Provident Visual Studio Framework.csproj" />
   </ItemGroup>
 
   <ItemGroup>
