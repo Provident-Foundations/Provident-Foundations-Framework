@@ -196,7 +196,7 @@ public partial class SolutionExplorerControl : UserControl
         if (Solution is not null)
         {
             SolutionExplorerNode root = new($"Solution: {Solution.Name ?? "No Solution"}", "S");
-            foreach (SolutionFolderModel folder in Solution.Folders)
+            foreach (VisualStudio.Model.SolutionFolderModel folder in Solution.Folders)
             {
                 SolutionExplorerNode folderNode = new(folder.Name ?? "Folder", "F", folder.RelativePath);
                 foreach (string child in folder.Children)
