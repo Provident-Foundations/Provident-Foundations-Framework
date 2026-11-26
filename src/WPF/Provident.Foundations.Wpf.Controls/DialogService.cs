@@ -40,11 +40,44 @@ public sealed class DialogService : DisposableObjectBase
     #endregion
 
     #region Public Methods / Functions
+
+    /// <summary>
+    /// Displays a dialog to allow the user to select a Visual Studio project to be opened.
+    /// </summary>
+    /// <returns>
+    /// A stirng containing the fully-qualified path and name of the file, or <b>null</b> if the user cancels the dialog.
+    /// </returns>
+    public string? ShowOpenProjectDialog()
+    {
+        string? fileName = null;
+
+        OpenFileDialog dialog = new OpenFileDialog
+        {
+            AddExtension = true,
+            AddToRecent = true,
+            CheckFileExists = true,
+            CheckPathExists = true,
+            DefaultExt = "sln",
+            Filter = "Project Files (*.csproj, *.vbproj)|*.csproj;*.vbproj|All Files (*.*)|*.*",
+            Multiselect = false,
+            Title = "Open A Visual Studio Project"
+        };
+
+        bool? result = dialog.ShowDialog(_caller);
+        if (result == true)
+        {
+            fileName = dialog.FileName;
+        }
+
+        return fileName;
+
+    }
+
     /// <summary>
     /// Displays a dialog to allow the user to select a solution to be opened.
     /// </summary>
     /// <returns>
-    /// A stirng containing he fully-qualified path and name of the file, or <b>null</b> if the user cancels the dialog.
+    /// A stirng containing the fully-qualified path and name of the file, or <b>null</b> if the user cancels the dialog.
     /// </returns>
     public string? ShowOpenSolutionDialog()
     {

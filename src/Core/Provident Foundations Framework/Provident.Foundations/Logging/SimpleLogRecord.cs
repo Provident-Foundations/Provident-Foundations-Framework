@@ -1,6 +1,5 @@
 using Provident.Foundations.Abstractions.Logging;
 using System.Text.Json;
-using System.Text.Json.Serialization;
 
 namespace Provident.Foundations.Logging;
 
@@ -69,6 +68,3 @@ public record SimpleLogRecord : StructuredLogRecordBase
         return logData;
     }
 }
-
-[JsonSerializable(typeof(SimpleLogRecord))]
-internal partial class SimpleLogRecordJsonContext : JsonSerializerContext { }

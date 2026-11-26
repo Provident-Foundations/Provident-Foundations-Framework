@@ -81,20 +81,39 @@ public class ProvidentWindowBase : Window, IDisposable
     #endregion
 
     #region Protected Method Overrides
+    /// <summary>
+    /// Raises the <see cref="Activated"/> event.
+    /// </summary>
+    /// <param name="e"></param>
     protected override void OnActivated(EventArgs e)
     {
         AssignEventHandlers();
         base.OnActivated(e);
     }
+
+    /// <summary>
+    /// Raises the <see cref="Closed"/> event.
+    /// </summary>
+    /// <param name="e"></param>
     protected override void OnClosed(EventArgs e)
     {
         base.OnClosed(e);
     }
+
+    /// <summary>
+    /// Raises the <see cref="Deactivated"/> event.
+    /// </summary>
+    /// <param name="e"></param>
     protected override void OnDeactivated(EventArgs e)
     {
         RemoveEventHandlers();
         base.OnDeactivated(e);
     }
+
+    /// <summary>
+    /// Initializes the window and its components.
+    /// </summary>
+    /// <param name="e"></param>
     protected override void OnInitialized(EventArgs e)
     {
         base.OnInitialized(e);
