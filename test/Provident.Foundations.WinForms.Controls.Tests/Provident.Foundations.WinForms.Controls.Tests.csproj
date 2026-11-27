@@ -22,7 +22,6 @@
 
 	<ItemGroup>
     <ProjectReference Include="..\..\src\Core\Provident Foundations Framework\Provident.Foundations\Provident.Foundations.csproj" />
-    <ProjectReference Include="..\..\src\Windows\ui\Provident.Foundations.WinForms.Controls\Provident.Foundations.WinForms.Controls.csproj" />
   </ItemGroup>
 
   <ItemGroup>

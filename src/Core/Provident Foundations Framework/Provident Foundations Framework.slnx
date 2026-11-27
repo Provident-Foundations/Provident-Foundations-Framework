@@ -6,12 +6,6 @@
   <Project Path="../../../test/Provident.Foundations.Tests/Provident.Foundations.Tests.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
-  <Project Path="../../../test/Provident.Foundations.WinForms.Controls.Tests/Provident.Foundations.WinForms.Controls.Tests.csproj" Id="6616021a-a333-4a6c-9eb7-6dbe373c833d">
-    <Platform Solution="Debug|x64" Project="x64" />
-  </Project>
-  <Project Path="../../Windows/ui/Provident.Foundations.WinForms.Controls/Provident.Foundations.WinForms.Controls.csproj" Id="1a49436e-5c69-4d76-8b15-4884a9607c0e">
-    <Platform Solution="Debug|x64" Project="x64" />
-  </Project>
   <Project Path="Provident.Foundations/Provident.Foundations.csproj">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|Any CPU" Project="x64" />

@@ -19,9 +19,9 @@
 	  <PackageLicenseFile>License.txt</PackageLicenseFile>
 	  <PackageId>Provident.Foundations</PackageId>
 	  <Title>Provident.Foundations Framework</Title>
-	  <Version>0.91.1.0</Version>
-	  <FileVersion>11.91.1.0</FileVersion>
-	  <AssemblyVersion>11.91.1.0</AssemblyVersion>
+	  <Version>11.98.3.0</Version>
+	  <FileVersion>11.98.3.0</FileVersion>
+	  <AssemblyVersion>11.98.3.0</AssemblyVersion>
 	  <Authors>Sam Jones</Authors>
 	  <Product>Provident Foundations Framework</Product>
 	  <Description>A general-purpose, portable .NET class library for application development on .NET 11</Description>
