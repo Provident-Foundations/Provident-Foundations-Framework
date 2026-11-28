@@ -1,7 +1,0 @@
-﻿Oxford Navy = #FF001A46
-
-Deep Charcoal = #FF36454F
-
-Silver/Pewter = #FF8E8E8E
-
-Antique Gold = #FFC28840
