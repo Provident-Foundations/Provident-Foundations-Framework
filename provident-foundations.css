@@ -1,0 +1,169 @@
+/* Provident Foundations Brand Styles */
+
+/* ---------- Color Palette ---------- */
+:root {
+  --pf-oxford-navy: #0b1b33;
+  --pf-deep-charcoal: #22252b;
+  --pf-silver-pewter: #c0c4cc;
+  --pf-antique-gold: #c89b3c;
+
+  --pf-bg: var(--pf-oxford-navy);
+  --pf-text-main: #f5f7fa;
+  --pf-text-muted: #c7ccd6;
+  --pf-border-soft: #3a4250;
+}
+
+/* ---------- Base ---------- */
+body {
+  margin: 0;
+  background-color: var(--pf-bg);
+  color: var(--pf-text-main);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* ---------- Page Container ---------- */
+.pf-page {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem;
+}
+
+/* ---------- Typography ---------- */
+h1, h2, h3, h4 {
+  font-family: "Cinzel", serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-top: 0;
+}
+
+h1 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+h2 { font-size: 1.75rem; margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+p, li {
+  font-family: "Source Serif 4", serif;
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.pf-muted { color: var(--pf-text-muted); }
+
+/* ---------- Links ---------- */
+a {
+  color: var(--pf-antique-gold);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Buttons ---------- */
+.pf-button {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--pf-antique-gold);
+  background-color: transparent;
+  color: var(--pf-antique-gold);
+  font-family: "Cinzel", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pf-button:hover {
+  background-color: var(--pf-antique-gold);
+  color: var(--pf-deep-charcoal);
+}
+
+/* ---------- Cards ---------- */
+.pf-card {
+  background-color: #111827;
+  border-radius: 0.75rem;
+  border: 1px solid var(--pf-border-soft);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.pf-card-title {
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+/* ---------- Hero Section ---------- */
+.pf-hero {
+  padding: 3rem 2rem;
+  border-radius: 1rem;
+  background: radial-gradient(circle at top left, #1f2937 0%, #020617 60%);
+  border: 1px solid var(--pf-border-soft);
+  margin-bottom: 2rem;
+}
+
+.pf-hero-tagline {
+  font-family: "Cinzel", serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--pf-antique-gold);
+  margin-bottom: 0.75rem;
+}
+
+.pf-hero-title {
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+}
+
+.pf-hero-subtitle {
+  font-size: 1rem;
+  color: var(--pf-text-muted);
+  max-width: 640px;
+}
+
+/* ---------- Lists ---------- */
+.pf-values-list,
+.pf-mission-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+}
+
+.pf-values-list li,
+.pf-mission-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.pf-values-list li::before,
+.pf-mission-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--pf-antique-gold), var(--pf-silver-pewter));
+}
+
+.pf-justify
+{
+	text-align: justify;
+}
+
+/* ---------- Footer ---------- */
+.pf-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--pf-border-soft);
+  font-size: 0.85rem;
+  color: var(--pf-text-muted);
+}
