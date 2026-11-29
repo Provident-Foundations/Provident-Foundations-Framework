@@ -21,7 +21,9 @@ public static class SafeIO
     /// An <see cref="IntPtr"/> containing the specified handle.
     /// </param>
     [DllImport("kernel32.dll", SetLastError = true)]
+#pragma warning disable SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     private static extern void CloseHandle(IntPtr handle);
+#pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
 
     /// <summary>
     /// Creates the file.
@@ -36,7 +38,9 @@ public static class SafeIO
     /// <param name="templateFile">The template file.</param>
     /// <returns></returns>
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+#pragma warning disable SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     private static extern IntPtr CreateFile(string fileName, FileAccess access, FileShare share, IntPtr securityAttributes, FileMode creationDisposition, FileAttributes flagsAndAttributes, IntPtr templateFile);
+#pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
 
     /// <summary>
     /// Gets the file size ex.
@@ -45,7 +49,9 @@ public static class SafeIO
     /// <param name="fileSize">Size of the file.</param>
     /// <returns></returns>
     [DllImport("kernel32.dll", SetLastError = true)]
+#pragma warning disable SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     private static extern long GetFileSizeEx(IntPtr fileHandle, out long fileSize);
+#pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     #endregion
 
     #region Public Static Methods / Functions		

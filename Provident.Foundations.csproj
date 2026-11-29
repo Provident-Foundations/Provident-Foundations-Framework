@@ -49,10 +49,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="demo\**" />
     <Compile Remove="Mvvm\**" />
     <Compile Remove="Resources\**" />
+    <EmbeddedResource Remove="demo\**" />
     <EmbeddedResource Remove="Mvvm\**" />
     <EmbeddedResource Remove="Resources\**" />
+    <None Remove="demo\**" />
     <None Remove="Mvvm\**" />
     <None Remove="Resources\**" />
   </ItemGroup>
