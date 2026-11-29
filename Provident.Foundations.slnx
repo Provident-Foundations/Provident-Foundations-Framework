@@ -3,6 +3,9 @@
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
   </Configurations>
+  <Project Path="../../../demo/Core/Provident Foundations Framework Demo Application/Provident Foundations Framework Demo Application.csproj" Id="ff2a2ded-e4c8-4a48-8a32-2503e9308a7d">
+    <Platform Solution="Debug|x64" Project="x64" />
+  </Project>
   <Project Path="Provident.Foundations.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>

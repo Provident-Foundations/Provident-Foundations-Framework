@@ -353,7 +353,7 @@ public static class FoundationDebug
     {
         lock (_syncRoot)
         {
-            ProvidentDebugLogRecord log = new ProvidentDebugLogRecord
+            ProvidentDebugLogRecord log = new()
             {
                 DateTime = RenderDate(),
                 ElapsedTime = RenderElapsedTime(),
@@ -427,7 +427,7 @@ public static class FoundationDebug
     /// </param>
     private static string RenderLogRecord(ProvidentDebugLogRecord record)
     {
-        StringBuilder builder = new StringBuilder(100);
+        StringBuilder builder = new(100);
 
         builder.Append(record.DateTime);
         builder.Append(CharacterConstants.TabChar);

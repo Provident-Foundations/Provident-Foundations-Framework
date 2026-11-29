@@ -237,7 +237,7 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
         if (sourceStream != null)
         {
             _entries?.Clear();
-            _entries = new MruFileEntryList(sourceStream);
+            _entries = [with(sourceStream)];
 
             sourceStream.Close();
             sourceStream.Dispose();

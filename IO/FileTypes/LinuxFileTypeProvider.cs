@@ -79,7 +79,7 @@ public class LinuxFileTypeProvider : IFileTypeProvider
 
     #region Private Methods / Functions
     [SupportedOSPlatform("linux")]
-    private List<string> GetMimeDirectories()
+    private static List<string> GetMimeDirectories()
     {
         List<string> directoryList = [];
 

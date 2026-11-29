@@ -91,7 +91,7 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     /// <exception cref="InvalidOperationException">The list contains an invalid or duplicate key.</exception>
     protected void RebuildNameIndex()
     {
-        Dictionary<string, T> rebuilt = new(_items.Comparer);
+        Dictionary<string, T> rebuilt = [with(_items.Comparer)];
         foreach (T item in this)
         {
             string name = GetName(item);
