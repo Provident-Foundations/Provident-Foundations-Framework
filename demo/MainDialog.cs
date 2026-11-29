@@ -227,6 +227,7 @@ public partial class MainDialog : Form
             {
                 MdiParent = this
             };
+            dialog.Show();
             dialog.LoadFile(fileName);
             dialog.Show();
         }

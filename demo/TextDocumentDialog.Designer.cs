@@ -145,6 +145,7 @@
             TextEditMenuFind.Enabled = false;
             TextEditMenuFind.Image = Properties.Resources.FindInFile;
             TextEditMenuFind.Name = "TextEditMenuFind";
+            TextEditMenuFind.ShortcutKeys = Keys.Control | Keys.F;
             TextEditMenuFind.Size = new Size(196, 22);
             TextEditMenuFind.Text = "&Find";
             // 
@@ -260,7 +261,7 @@
             // TextMainToolbar
             // 
             TextMainToolbar.Items.AddRange(new ToolStripItem[] { UndoButton, UndoSeperator, CutButton, CopyButton, PasteButton, DeleteButton, ClipboardSeperator, FindButton, InsertDateButton, FontSeperator, ToolbarFontLabel, FontList, FontSizeList });
-            TextMainToolbar.Location = new Point(0, 0);
+            TextMainToolbar.Location = new Point(0, 24);
             TextMainToolbar.Name = "TextMainToolbar";
             TextMainToolbar.RenderMode = ToolStripRenderMode.Professional;
             TextMainToolbar.Size = new Size(1040, 25);
@@ -330,7 +331,7 @@
             FindButton.ImageTransparentColor = Color.Magenta;
             FindButton.Name = "FindButton";
             FindButton.Size = new Size(23, 22);
-            FindButton.Text = "toolStripButton6";
+            FindButton.ToolTipText = "Find Text";
             // 
             // InsertDateButton
             // 
@@ -339,7 +340,7 @@
             InsertDateButton.ImageTransparentColor = Color.Magenta;
             InsertDateButton.Name = "InsertDateButton";
             InsertDateButton.Size = new Size(23, 22);
-            InsertDateButton.Text = "toolStripButton7";
+            InsertDateButton.ToolTipText = "Insert Date";
             // 
             // FontSeperator
             // 
@@ -436,11 +437,12 @@
             // 
             MainText.BorderStyle = BorderStyle.None;
             MainText.Dock = DockStyle.Fill;
-            MainText.Location = new Point(0, 25);
+            MainText.HideSelection = false;
+            MainText.Location = new Point(0, 49);
             MainText.Multiline = true;
             MainText.Name = "MainText";
             MainText.ScrollBars = ScrollBars.Both;
-            MainText.Size = new Size(1040, 691);
+            MainText.Size = new Size(1040, 667);
             MainText.TabIndex = 3;
             MainText.VisualStylesMode = VisualStylesMode.Latest;
             // 

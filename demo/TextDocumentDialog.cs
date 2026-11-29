@@ -35,9 +35,12 @@ namespace Provident.Foundations.Demo.UI
         private string? _fileName;
 
         /// <summary>
-        /// The last value that was searched for.
+        /// The last value that was searched for and search options.
         /// </summary>
         private string? _lastSearch;
+        private bool _lastSearchDown = true;
+        private bool _lastMatchCase;
+        private int _lastSearchIndex;
         #endregion
 
         #region Constructor / Dispose Methods
@@ -246,6 +249,11 @@ namespace Provident.Foundations.Demo.UI
             // Font Selection.
             FontList.SelectedIndexChanged += HandleFontSpecChanged;
             FontSizeList.SelectedIndexChanged += HandleFontSpecChanged;
+
+            // Find Text Menu Items / Buttons
+            TextEditMenuFind.Click += HandleFindButtonClick;
+            FindButton.Click += HandleFindButtonClick;
+
         }
 
         /// <summary>
@@ -263,6 +271,11 @@ namespace Provident.Foundations.Demo.UI
             // Font Selection.
             FontList.SelectedIndexChanged -= HandleFontSpecChanged;
             FontSizeList.SelectedIndexChanged -= HandleFontSpecChanged;
+
+            // Find Text Menu Items / Buttons
+            TextEditMenuFind.Click += HandleFindButtonClick;
+            FindButton.Click += HandleFindButtonClick;
+
         }
 
         /// <summary>
@@ -283,6 +296,12 @@ namespace Provident.Foundations.Demo.UI
             TextEditMenuCopy.Enabled = hasSelection;
             TextEditMenuDelete.Enabled = hasSelection;
             TextEditMenuFind.Enabled = canSearch;
+
+            CutButton.Enabled = hasSelection;
+            CopyButton.Enabled = hasSelection;
+            PasteButton.Enabled = canPaste;
+            DeleteButton.Enabled = hasSelection;
+            FindButton.Enabled = canSearch;
 
             UpdateDocumentStatDisplay();
 
@@ -322,13 +341,28 @@ namespace Provident.Foundations.Demo.UI
         /// <summary>
         /// Handles the event when one of several change events occur for the main text box.
         /// </summary>
-        /// <param name="sender"></param>
-        /// <param name="e"></param>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
         private void HandleGenericChangeEvent(object? sender, EventArgs e)
         {
             _saved = false;
             SetState();
         }
+
+        /// <summary>
+        /// Handles the event when one of several change events occur for the main text box without changing
+        /// the "is saved" flag.
+        /// </summary>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
         private void HandleGenericNoTextChangeEvent(object? sender, EventArgs e)
         {
             SetState();
@@ -357,6 +391,35 @@ namespace Provident.Foundations.Demo.UI
                 // Create and assign the new font.
                 MainText.Font = new Font(fontName, fontSize);
             }
+        }
+
+        /// <summary>
+        /// Handles the event when the Find button or menu item is clicked.
+        /// </summary>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
+        private void HandleFindButtonClick(object? sender, EventArgs e)
+        {
+            SetPreloadState();
+            FindTextDialog dialog = new FindTextDialog();
+            dialog.SearchValue = _lastSearch ?? string.Empty;
+            dialog.SearchDown = _lastSearchDown;
+            dialog.MatchCase = _lastMatchCase;
+            DialogResult result = dialog.ShowDialog();
+            if (result == DialogResult.OK)
+            {
+                _lastSearch = dialog.SearchValue;
+                _lastSearchDown = dialog.SearchDown;
+                _lastMatchCase = dialog.MatchCase;
+
+                FindText();
+            }
+            SetPostloadState();
+            SetState();
         }
         #endregion
 
@@ -392,6 +455,8 @@ namespace Provident.Foundations.Demo.UI
         private void LoadFontList()
         {
             FontList.Items.Clear();
+            FontList.BeginUpdate();
+            FontSizeList.BeginUpdate();
             foreach(var font in ApplicationFontCache.Fonts)
             {
                 FontList.Items.Add(font.Name);
@@ -412,6 +477,8 @@ namespace Provident.Foundations.Demo.UI
             {
                 FontSizeList.SelectedIndex = index;
             }
+            FontList.EndUpdate();
+            FontSizeList.EndUpdate();
         }
 
         private bool DetermineIfCanClose()
@@ -497,6 +564,52 @@ namespace Provident.Foundations.Demo.UI
             }
 
             return windowText;
+        }
+
+        /// <summary>
+        /// Performs the search for the text.
+        /// </summary>
+        private void FindText()
+        {
+            int currentIndex = MainText.SelectionStart;
+            if (_lastSearchDown)
+            {
+                if (_lastMatchCase)
+                {
+                    _lastSearchIndex = MainText.Text.IndexOf(_lastSearch ?? string.Empty, currentIndex + 1);
+
+                }
+                else
+                {
+                    _lastSearchIndex = MainText.Text.IndexOf(_lastSearch ?? string.Empty, currentIndex + 1, StringComparison.OrdinalIgnoreCase);
+                }
+            }
+            else
+            {
+                if (_lastMatchCase)
+                {
+                    _lastSearchIndex = MainText.Text.LastIndexOf(_lastSearch ?? string.Empty, currentIndex - 1);
+                }
+                else
+                {
+                    _lastSearchIndex = MainText.Text.LastIndexOf(_lastSearch ?? string.Empty, currentIndex - 1, StringComparison.OrdinalIgnoreCase);
+                }
+            }
+            if (_lastSearchIndex == -1)
+            {
+                MessageBox.Show("There are no more results past this point.", "Text Not Found",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+            }
+            else
+            {
+                int len = _lastSearch?.Length ?? 0;
+                MainText.SelectionStart = _lastSearchIndex + len;
+                MainText.ScrollToCaret();
+                MainText.SelectionStart = _lastSearchIndex;
+                MainText.SelectionLength = _lastSearch?.Length ?? 0;
+                MainText.ScrollToCaret();
+                Invalidate();
+            }
         }
         #endregion
     }
