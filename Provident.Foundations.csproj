@@ -51,10 +51,15 @@
   <ItemGroup>
     <Compile Remove="Mvvm\**" />
     <Compile Remove="Resources\**" />
+    <Compile Remove="demo\**" />
     <EmbeddedResource Remove="Mvvm\**" />
     <EmbeddedResource Remove="Resources\**" />
     <None Remove="Mvvm\**" />
     <None Remove="Resources\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Isopoh.Cryptography.Argon2" Version="2.0.0" />
   </ItemGroup>
 
   <ItemGroup>
