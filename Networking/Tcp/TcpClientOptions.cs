@@ -20,7 +20,7 @@ public sealed class TcpClientOptions : DisposableObjectBase
     private const int MaxPort = 65536;
     private const int MinPort = 0;
 
-    private short _port;
+    private int _port;
 
     #endregion
 
@@ -65,12 +65,12 @@ public sealed class TcpClientOptions : DisposableObjectBase
     /// </value>
     public int Port
     {
-        get => (int)_port;
+        get => _port;
         set
         {
             if (value is >= MinPort and < MaxPort)
             {
-                _port = (short)value;
+                _port = value;
             }
         }
     }

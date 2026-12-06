@@ -6,4 +6,5 @@
   <Project Path="Provident.Foundations.csproj">
     <Platform Solution="*|x64" Project="x64" />
   </Project>
+  <Project Path="Tests/Provident.Foundations.Tests/Provident.Foundations.Tests.csproj" />
 </Solution>
