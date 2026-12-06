@@ -3,12 +3,11 @@
     <Platform Name="Any CPU" />
     <Platform Name="x64" />
   </Configurations>
-  <Project Path="demo/Provident Foundations Framework Demo Application.csproj">
-    <Platform Solution="*|x64" Project="x64" />
-    <Platform Solution="Debug|Any CPU" Project="x64" />
-  </Project>
   <Project Path="Provident.Foundations.csproj">
     <Platform Solution="*|x64" Project="x64" />
     <Platform Solution="Debug|Any CPU" Project="x64" />
+  </Project>
+  <Project Path="Tests/Provident.Foundations.Tests/Provident.Foundations.Tests.csproj">
+    <Platform Solution="Debug|x64" Project="x64" />
   </Project>
 </Solution>

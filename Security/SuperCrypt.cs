@@ -6,12 +6,14 @@ using System.Text;
 namespace Provident.Foundations.Security;
 
 /// <summary>
-/// Performs advanced cryptographic operations on data using user-provided code phrase, password, and PIN data.
+/// Performs legacy cryptographic operations on data using user-provided code phrase, password, and PIN data.
 /// </summary>
-/// <seealso cref="ExceptionTrackingBase" />
 /// <remarks>
+/// This class uses unauthenticated AES-CBC and fixed-salt password derivation. It is retained for reading or
+/// maintaining existing data only. Use <see cref="PasswordEncryptor"/> for new encrypted data.
 /// Initializes a new instance of the <see cref="SuperCrypt"/> class.
 /// </remarks>
+/// <seealso cref="ExceptionTrackingBase" />
 /// <param name="codePhrase">
 /// A string containing the code phrase value.
 /// </param>
@@ -21,6 +23,7 @@ namespace Provident.Foundations.Security;
 /// <param name="pin">
 /// An integer specifying the pin value.
 /// </param>
+[Obsolete("Uses unauthenticated AES-CBC and fixed-salt key derivation. Use PasswordEncryptor for new encrypted data.")]
 public sealed class SuperCrypt(string codePhrase, string password, int pin) : ExceptionTrackingBase
 {
     #region Private Member Declarations		
