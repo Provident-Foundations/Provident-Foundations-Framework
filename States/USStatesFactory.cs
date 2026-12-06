@@ -57,6 +57,7 @@ public static class USStatesFactory
     private const string StateNamePennsylvania = "Pennsylvania";
     private const string StateNameRhodeIsland = "Rhode Island";
     private const string StateNameSouthCarolina = "South Carolina";
+    private const string StateNameSouthDakota = "South Dakota";
     private const string StateNameTennessee = "Tennessee";
     private const string StateNameTexas = "Texas";
     private const string StateNameUSVirginIslands = "the Territory of the US Virgin Islands";
@@ -113,6 +114,7 @@ public static class USStatesFactory
     private const string StateAbbrevPennsylvania = "PA";
     private const string StateAbbrevRhodeIsland = "RI";
     private const string StateAbbrevSouthCarolina = "SC";
+    private const string StateAbbrevSouthDakota = "SD";
     private const string StateAbbrevTennessee = "TN";
     private const string StateAbbrevTexas = "TX";
     private const string StateAbbrevUSVirginIslands = "VI";
@@ -173,6 +175,7 @@ public static class USStatesFactory
             StateNamePennsylvania,
             StateNameRhodeIsland ,
             StateNameSouthCarolina,
+            StateNameSouthDakota,
             StateNameTennessee ,
             StateNameTexas ,
             StateNameUSVirginIslands ,
@@ -232,6 +235,7 @@ public static class USStatesFactory
             StateAbbrevPennsylvania,
             StateAbbrevRhodeIsland ,
             StateAbbrevSouthCarolina,
+            StateAbbrevSouthDakota,
             StateAbbrevTennessee ,
             StateAbbrevTexas ,
             StateAbbrevUSVirginIslands ,
@@ -291,6 +295,7 @@ public static class USStatesFactory
             USStates.Pennsylvania,
             USStates.RhodeIsland ,
             USStates.SouthCarolina,
+            USStates.SouthDakota,
             USStates.Tennessee ,
             USStates.Texas ,
             USStates.USVirginIslands ,

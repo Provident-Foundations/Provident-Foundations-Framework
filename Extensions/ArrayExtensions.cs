@@ -121,27 +121,12 @@ public static class ArrayExtensions
 		/// </returns>
     public static int FindTrailingWhitespace(this string[] array)
     {
-        var whitespaceStart = -1;
-        var length = array.Length;
-        if (array.Length > 0)
+        int whitespaceStart = array.Length;
+        while (whitespaceStart > 0 && string.IsNullOrWhiteSpace(array[whitespaceStart - 1]))
         {
-            var pos = length - 1;
-            var done = false;
-            do
-            {
-                if (!string.IsNullOrWhiteSpace(array[pos]))
-                {
-                    whitespaceStart = pos + 1;
-                    if (whitespaceStart >= length)
-                    {
-                        whitespaceStart = -1;
-                    }
-
-                    done = true;
-                }
-                pos--;
-            } while (pos > 0 && !done);
+            whitespaceStart--;
         }
-        return whitespaceStart;
+
+        return whitespaceStart == array.Length ? -1 : whitespaceStart;
     }
 }

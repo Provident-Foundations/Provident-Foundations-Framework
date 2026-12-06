@@ -52,10 +52,14 @@
     <Compile Remove="Mvvm\**" />
     <Compile Remove="Resources\**" />
     <Compile Remove="demo\**" />
+    <Compile Remove="Tests\**" />
     <EmbeddedResource Remove="Mvvm\**" />
     <EmbeddedResource Remove="Resources\**" />
+    <EmbeddedResource Remove="Tests\**" />
+    <Content Remove="Tests\**" />
     <None Remove="Mvvm\**" />
     <None Remove="Resources\**" />
+    <None Remove="Tests\**" />
   </ItemGroup>
 
   <ItemGroup>
@@ -73,5 +77,6 @@
     </None>
 	<None Include="License.txt" Pack="true" PackagePath="\" />
 	<None Include="README.md" Pack="true" PackagePath="\" />
+	<None Include="session-state\SecurityUpgradeSmoke.csproj" />
   </ItemGroup>
 </Project>

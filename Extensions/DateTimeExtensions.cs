@@ -21,7 +21,7 @@ public static class DateTimeExtensions
     /// </returns>
     public static DateTime FirstDayOfPreviousMonth(this DateTime originalValue)
     {
-        return originalValue.AddMonths(-2).AddDays(1);
+        return new DateTime(originalValue.Year, originalValue.Month, 1).AddMonths(-1);
     }
     /// <summary>
     /// Determines whether the specified date/time specifies a point in time that is 
