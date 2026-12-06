@@ -225,6 +225,10 @@ internal sealed class FramedBitSplicer : IBitShuffler
     {
         ArgumentNullException.ThrowIfNull(input);
         ArgumentNullException.ThrowIfNull(output);
+        if (ReferenceEquals(input, output))
+        {
+            throw new ArgumentException("The input and output streams must be different instances.", nameof(output));
+        }
         if (!input.CanRead)
         {
             throw new ArgumentException("The input stream is not readable.", nameof(input));
