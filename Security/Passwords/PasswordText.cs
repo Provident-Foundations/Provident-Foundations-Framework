@@ -49,6 +49,23 @@ internal static class PasswordText
     public static int CountCharacters(ReadOnlySpan<char> password)
     {
         Validate(password);
+        if (password.IsNormalized(NormalizationForm.FormC))
+        {
+            return CountCodePoints(password);
+        }
+
+        var normalizedLength = password.GetNormalizedLength(NormalizationForm.FormC);
+        using var normalized = new SecretBuffer(normalizedLength * sizeof(char));
+        var chars = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, char>(normalized.Span);
+        if (!password.TryNormalize(chars, out var written, NormalizationForm.FormC))
+        {
+            throw new ArgumentException("The password could not be normalized.", nameof(password));
+        }
+        return CountCodePoints(chars[..written]);
+    }
+
+    private static int CountCodePoints(ReadOnlySpan<char> password)
+    {
         var count = 0;
         foreach (var _ in password.EnumerateRunes())
         {

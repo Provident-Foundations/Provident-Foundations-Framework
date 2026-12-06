@@ -50,9 +50,11 @@ public sealed record PasswordEncryptionOptions
         {
             throw new ArgumentException("The minimum password length must be at least 1.");
         }
-        if (KeyDerivationQueueTimeout <= TimeSpan.Zero && KeyDerivationQueueTimeout != Timeout.InfiniteTimeSpan)
+        if ((KeyDerivationQueueTimeout <= TimeSpan.Zero && KeyDerivationQueueTimeout != Timeout.InfiniteTimeSpan) ||
+            KeyDerivationQueueTimeout > TimeSpan.FromMilliseconds(int.MaxValue))
         {
-            throw new ArgumentException("The key derivation queue timeout must be positive or infinite.");
+            throw new ArgumentException(
+                "The key derivation queue timeout must be positive or infinite, and finite values cannot exceed Int32.MaxValue milliseconds.");
         }
     }
 }

@@ -100,7 +100,8 @@ internal sealed class Argon2idKeyDerivation : IPasswordKeyDerivation
         };
 
         using var argon2 = new Argon2(config);
-        argon2.Hash().CopyTo(output);
+        using var hash = argon2.Hash();
+        hash.Buffer.AsSpan(0, output.Length).CopyTo(output);
     }
 
     private static bool IsOutOfMemory(Exception ex) => ex switch
