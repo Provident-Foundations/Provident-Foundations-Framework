@@ -1,89 +1,119 @@
-﻿using System.Collections;
+﻿using System.Buffers.Binary;
+using System.Collections;
+using System.Security.Cryptography;
+using Provident.Foundations.Security.Obfuscation;
 
 namespace Provident.Foundations.Security;
 
 /// <summary>
-/// Provides static methods / functions for performing bit manipulation for byte arrays.
+/// Provides reversible bit shuffling for byte arrays and streams. Bit shuffling is obfuscation, not encryption.
 /// </summary>
+/// <remarks>
+/// Use the keyed framed overloads for integrity checking. The legacy simple format is retained for
+/// compatibility and does not provide authentication or confidentiality.
+/// </remarks>
 public static class BitSplicer
 {
+    /// <summary>The version byte written at the start of the framed format.</summary>
+    public const byte FORMAT_VERSION = FramedBitSplicer.FORMAT_VERSION;
+
+    /// <summary>The minimum key length, in bytes, when a key is supplied.</summary>
+    public const int MIN_KEY_SIZE = FramedBitSplicer.MIN_KEY_SIZE;
+
+    /// <summary>The number of data bytes in each full frame.</summary>
+    public const int CHUNK_SIZE = FramedBitSplicer.CHUNK_SIZE;
+
+    #region Framed Format
+    /// <summary>Shuffles <paramref name="data"/> into the framed format.</summary>
+    /// <param name="data">The data to shuffle. May be empty.</param>
+    /// <param name="key">Empty for a public shuffle, or at least <see cref="MIN_KEY_SIZE"/> bytes of secret key material.</param>
+    /// <returns>The framed, shuffled data.</returns>
+    public static byte[] Splice(ReadOnlySpan<byte> data, ReadOnlySpan<byte> key = default) =>
+        FramedBitSplicer.Instance.Shuffle(data, key);
+
+    /// <summary>Restores data produced by <see cref="Splice(ReadOnlySpan{byte}, ReadOnlySpan{byte})"/>.</summary>
+    /// <param name="splicedData">The framed, shuffled data.</param>
+    /// <param name="key">The key used to splice the data (empty if none was used).</param>
+    /// <returns>The original data.</returns>
+    public static byte[] UnSplice(ReadOnlySpan<byte> splicedData, ReadOnlySpan<byte> key = default) =>
+        FramedBitSplicer.Instance.Unshuffle(splicedData, key);
+
+    /// <summary>Shuffles everything remaining in <paramref name="input"/> into <paramref name="output"/>.</summary>
+    /// <param name="input">The readable stream to shuffle.</param>
+    /// <param name="output">The writable stream to receive the shuffled data.</param>
+    /// <param name="key">Empty for a public shuffle, or at least <see cref="MIN_KEY_SIZE"/> bytes of secret key material.</param>
+    public static void Splice(Stream input, Stream output, ReadOnlySpan<byte> key = default) =>
+        FramedBitSplicer.Instance.Shuffle(input, output, key);
+
+    /// <summary>Restores framed data from <paramref name="input"/> into <paramref name="output"/>.</summary>
+    /// <param name="input">The readable stream containing framed data.</param>
+    /// <param name="output">The writable stream to receive the restored data.</param>
+    /// <param name="key">The key used to splice the data (empty if none was used).</param>
+    public static void UnSplice(Stream input, Stream output, ReadOnlySpan<byte> key = default) =>
+        FramedBitSplicer.Instance.Unshuffle(input, output, key);
+
+    #endregion
+
     #region Public Static Methods / Functions
-    /// <summary>
-    /// Splices the bits in the byte array.
-    /// </summary>
-    /// <remarks>
-    /// This works to move the values of the odd-numbered bits (1,3,5,7) to the first half of the
-    /// byte array, and the even-numbered bits (2,4,6,8) to the second half of the byte array.
-    /// </remarks>
-    /// <param name="original">
-    /// The byte array to be obfuscated.
-    /// </param>
-    /// <returns>
-    /// A byte array containing the obfuscated data, or <b>null</b> if the <i>original</i>
-    /// value is <b>null</b>.
-    /// </returns>
-    public static byte[]? SpliceBits(byte[]? original)
+    /// <summary>Splices the bits using the simple, length-prefixed compatibility format.</summary>
+    /// <param name="original">The data to obfuscate.</param>
+    /// <returns>The spliced data, or <see langword="null"/> if <paramref name="original"/> is null.</returns>
+    public static byte[]? SpliceBits(byte[]? original) => original is null ? null : SpliceBits(original.AsSpan());
+
+    /// <summary>Splices the bits using the simple, length-prefixed compatibility format.</summary>
+    /// <param name="original">The data to obfuscate. May be empty.</param>
+    /// <returns>The spliced data.</returns>
+    public static byte[] SpliceBits(ReadOnlySpan<byte> original)
     {
-        byte[]? splicedData = null;
+        var paddedLength = checked(sizeof(int) + original.Length + (original.Length & 1));
+        var buffer = new byte[paddedLength];
+        BinaryPrimitives.WriteInt32LittleEndian(buffer, original.Length);
+        original.CopyTo(buffer.AsSpan(sizeof(int)));
 
-        if ((original != null) && (original.Length > 0))
+        try
         {
-            // Ensure the original array is even in length.
-            var evenByteArray = CreateEvenLengthByteArray(original);
-
-            // Create the bit arrays.
-            if (evenByteArray != null)
-            {
-                var originalLength = evenByteArray.Length;
-                var halfLength = evenByteArray.Length / 2;
-                var bitArraySize = halfLength * 8;
-
-                var originalBitList = new BitArray(evenByteArray);
-                var leftBitList = new BitArray(bitArraySize);
-                var rightBitList = new BitArray(bitArraySize);
-
-                SplitBits(originalBitList, leftBitList, rightBitList);
-
-                splicedData = RecombineBitArrays(leftBitList, rightBitList, originalLength);
-            }
+            var result = new byte[paddedLength];
+            EvenOddBits.Split(buffer, result);
+            return result;
         }
-
-        return splicedData;
+        finally
+        {
+            CryptographicOperations.ZeroMemory(buffer);
+        }
     }
-    /// <summary>
-    /// Un-splices the bits in the byte array.
-    /// </summary>
-    /// <remarks>
-    /// This works in the inverse of the <see cref="SpliceBits"/> method to restore the
-    /// original data.
-    /// </remarks>
-    /// <param name="splicedData">
-    /// The obfuscated byte array to be restored.
-    /// </param>
-    /// <returns>
-    /// A byte array containing the obfuscated data, or <b>null</b> if the <i>original</i>
-    /// value is <b>null</b> or an error occurs in processing.
-    /// </returns>
-    public static byte[]? UnSpliceBits(byte[]? splicedData)
+    /// <summary>Restores data produced by the simple-format splice.</summary>
+    /// <param name="splicedData">The simple-format spliced data.</param>
+    /// <returns>The original data, or <see langword="null"/> if <paramref name="splicedData"/> is null.</returns>
+    /// <exception cref="InvalidDataException">The data is truncated or its embedded length is invalid.</exception>
+    public static byte[]? UnSpliceBits(byte[]? splicedData) =>
+        splicedData is null ? null : UnSpliceBits(splicedData.AsSpan());
+
+    /// <summary>Restores data produced by the simple-format splice.</summary>
+    /// <param name="splicedData">The simple-format spliced data.</param>
+    /// <returns>The original data.</returns>
+    /// <exception cref="InvalidDataException">The data is truncated or its embedded length is invalid.</exception>
+    public static byte[] UnSpliceBits(ReadOnlySpan<byte> splicedData)
     {
-        if ((splicedData != null) && (splicedData.Length > 1))
+        if (splicedData.Length < sizeof(int) || (splicedData.Length & 1) != 0)
         {
-            var originalLength = splicedData.Length;
-            var halfLength = originalLength / 2;
-
-            // Create the bit arrays.
-            BitArray leftBitArray = GetBits(splicedData, 0, halfLength);
-            BitArray rightBitArray = GetBits(splicedData, halfLength, halfLength);
-            BitArray? combinedArray = MergeBits(leftBitArray, rightBitArray);
-
-            // Translate to byte array.
-            var combined = new byte[originalLength];
-            combinedArray?.CopyTo(combined, 0);
-
-            // Get original content.
-            return ReadOriginalArray(combined);
+            throw new InvalidDataException("Spliced data has an invalid length.");
         }
-        return null;
+
+        var buffer = new byte[splicedData.Length];
+        try
+        {
+            EvenOddBits.Merge(splicedData, buffer);
+            var length = BinaryPrimitives.ReadInt32LittleEndian(buffer);
+            if (length < 0 || (long)sizeof(int) + length + (length & 1) != buffer.Length)
+            {
+                throw new InvalidDataException("Spliced data length does not match its size.");
+            }
+            return buffer.AsSpan(sizeof(int), length).ToArray();
+        }
+        finally
+        {
+            CryptographicOperations.ZeroMemory(buffer);
+        }
     }
     #endregion
 
@@ -147,19 +177,14 @@ public static class BitSplicer
             using var stream = new MemoryStream(source);
             using var reader = new BinaryReader(stream);
 
-            // Read the length.
-            try
+            // Validate the embedded length against the actual size before allocating for it.
+            var length = reader.ReadInt32();
+            if (length < 0 || (long)sizeof(int) + length + (length & 1) != source.Length)
             {
-
-                var length = reader.ReadInt32();
-
-                // Read the original array.
-                returnArray = reader.ReadBytes(length);
+                throw new InvalidDataException("Spliced data length does not match its size.");
             }
-            catch
-            {
-                returnArray = null;
-            }
+
+            returnArray = source.AsSpan(sizeof(int), length).ToArray();
         }
         return returnArray;
     }
