@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Constants;
+using Provident.Foundations.Constants;
 using System.Collections.Frozen;
 using Provident.Foundations.Abstractions;
 using Provident.Foundations.Enumerations;
@@ -13,7 +13,6 @@ namespace Provident.Foundations.Converters;
 /// <seealso cref="IValueConverter{F, T}" />
 public sealed class FileFormatConverter : IValueConverter<FileFormats, string>
 {
-    #region Private Member Declarations
     /// <summary>
     /// The conversion lookup table.
     /// </summary>
@@ -22,9 +21,6 @@ public sealed class FileFormatConverter : IValueConverter<FileFormats, string>
     /// The re-conversion lookup table.
     /// </summary>
     private static readonly FrozenDictionary<string, FileFormats> _reConvertTable;
-    #endregion
-
-    #region Static Constructor 
     /// <summary>
     /// Performs static data initialization for the <see cref="FileFormatConverter"/> class.
     /// </summary>
@@ -36,9 +32,6 @@ public sealed class FileFormatConverter : IValueConverter<FileFormats, string>
         _convertTable = CreateConversionTable();
         _reConvertTable = CreateReconversionTable();
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Converts the original enumerated file format value to its equivalent file extension string.
     /// </summary>
@@ -82,9 +75,6 @@ public sealed class FileFormatConverter : IValueConverter<FileFormats, string>
 
         return value;
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     /// <summary>
     /// Creates the static look up table for the data conversion.
     /// </summary>
@@ -295,5 +285,4 @@ public sealed class FileFormatConverter : IValueConverter<FileFormats, string>
 
         return dictionary.ToFrozenDictionary();
     }
-    #endregion
 }

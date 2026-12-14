@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Security;
+namespace Provident.Foundations.Security;
 
 /// <summary>
 /// Provides the signature definition for classes that implement a symmetric key store,
@@ -8,7 +8,6 @@
 /// <seealso cref="IDisposable" />
 public interface ISymmetricKeyStore : IDisposable, ICloneable
 {
-    #region Public Properties
     /// <summary>
     /// Gets or sets the initialization vector data, if needed for the algorithm.
     /// </summary>
@@ -59,10 +58,6 @@ public interface ISymmetricKeyStore : IDisposable, ICloneable
     /// if needed for the algorithm; otherwise, zero (0).
     /// </value>
     int SecondaryKeySize { get; }
-
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Clears the internal storage of the key data, and releases any resources used to store the key data.
     /// </summary>
@@ -140,5 +135,4 @@ public interface ISymmetricKeyStore : IDisposable, ICloneable
     /// otherwise, returns <b>false</b>.
     /// </returns>
     bool VerifySecondaryKeySize(byte[]? cryptographicData);
-    #endregion
 }

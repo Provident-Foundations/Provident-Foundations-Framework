@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 
 namespace Provident.Foundations.Abstractions;
 
@@ -7,7 +7,6 @@ namespace Provident.Foundations.Abstractions;
 /// </summary>
 public interface IBusiness : INotifyPropertyChanged
 {
-    #region Properties
     /// <summary>
     /// Gets a value indicating whether the underlying instance has any unsaved changes.
     /// </summary>
@@ -17,9 +16,6 @@ public interface IBusiness : INotifyPropertyChanged
     /// Gets a value indicating whether the underlying instance's property values are valid.
     /// </summary>
     bool IsValid { get; }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Gets the list of validation messages when <see cref="IsValid"/> is false.
     /// </summary>
@@ -57,5 +53,4 @@ public interface IBusiness : INotifyPropertyChanged
     /// <b>true</b> if the validation is successful; otherwise, returns <b>false</b>.
     /// </returns>
     bool Validate(List<string> messageList);
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿using System.Buffers.Binary;
+using System.Buffers.Binary;
 using System.Collections;
 using System.Security.Cryptography;
 using Provident.Foundations.Security.Obfuscation;
@@ -22,8 +22,6 @@ public static class BitSplicer
 
     /// <summary>The number of data bytes in each full frame.</summary>
     public const int CHUNK_SIZE = FramedBitSplicer.CHUNK_SIZE;
-
-    #region Framed Format
     /// <summary>Shuffles <paramref name="data"/> into the framed format.</summary>
     /// <param name="data">The data to shuffle. May be empty.</param>
     /// <param name="key">Empty for a public shuffle, or at least <see cref="MIN_KEY_SIZE"/> bytes of secret key material.</param>
@@ -51,10 +49,6 @@ public static class BitSplicer
     /// <param name="key">The key used to splice the data (empty if none was used).</param>
     public static void UnSplice(Stream input, Stream output, ReadOnlySpan<byte> key = default) =>
         FramedBitSplicer.Instance.Unshuffle(input, output, key);
-
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>Splices the bits using the simple, length-prefixed compatibility format.</summary>
     /// <param name="original">The data to obfuscate.</param>
     /// <returns>The spliced data, or <see langword="null"/> if <paramref name="original"/> is null.</returns>
@@ -115,9 +109,6 @@ public static class BitSplicer
             CryptographicOperations.ZeroMemory(buffer);
         }
     }
-    #endregion
-
-    #region Private Static Methods / Functions
 
     /// <summary>
     /// Creates an even length byte array from the original array.
@@ -290,5 +281,4 @@ public static class BitSplicer
 
         return new BitArray(subBytes);
     }
-    #endregion
 }

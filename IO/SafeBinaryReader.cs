@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.IO;
 
 namespace Provident.Foundations.IO;
@@ -10,7 +10,6 @@ namespace Provident.Foundations.IO;
 /// <seealso cref="ISafeBinaryReader" />
 public sealed class SafeBinaryReader : ExceptionTrackingBase, ISafeBinaryReader
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The underlying reader instance.
     /// </summary>
@@ -23,9 +22,6 @@ public sealed class SafeBinaryReader : ExceptionTrackingBase, ISafeBinaryReader
     /// The reference to the stream to be read from.
     /// </summary>
     private Stream? _sourceStream;
-    #endregion
-
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Initializes a new instance of the <see cref="SafeBinaryReader"/> class.
     /// </summary>
@@ -77,9 +73,6 @@ public sealed class SafeBinaryReader : ExceptionTrackingBase, ISafeBinaryReader
         await Task.Yield();
         Dispose(true);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Returns the stream associated with the reader. 
     /// </summary>
@@ -102,9 +95,6 @@ public sealed class SafeBinaryReader : ExceptionTrackingBase, ISafeBinaryReader
     /// The <see cref="BinaryReader" /> instance being used to do the reading.
     /// </value>
     public BinaryReader? Reader => _reader;
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Closes this reader and releases any system resources associated with the
     /// reader. Following a call to Close, any operations on the reader
@@ -749,5 +739,4 @@ public sealed class SafeBinaryReader : ExceptionTrackingBase, ISafeBinaryReader
         }
         return returns;
     }
-    #endregion
 }

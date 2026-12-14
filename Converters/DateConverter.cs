@@ -9,7 +9,6 @@ namespace Provident.Foundations.Converters;
 /// </summary>
 public sealed class DateConverter : IValueConverter<string, DateTime>
 {
-    #region Private Member Declarations
     /// <summary>
     /// Gets the definition for MinYear.
     /// </summary>
@@ -23,9 +22,6 @@ public sealed class DateConverter : IValueConverter<string, DateTime>
     /// The indexes of months with 31 days.
     /// </summary>
     private static readonly int[] MonthsWith31Days = [1, 3, 5, 7, 8, 10, 12];
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Converts the original value to another value.
     /// </summary>
@@ -98,9 +94,6 @@ public sealed class DateConverter : IValueConverter<string, DateTime>
     {
         return new DateOnly(original.Year, original.Month, original.Day);
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Processes the date string that contains dash or slash characters.
     /// </summary>
@@ -303,5 +296,4 @@ public sealed class DateConverter : IValueConverter<string, DateTime>
         }
         return isValid;
     }
-    #endregion
 }

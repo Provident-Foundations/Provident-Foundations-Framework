@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Security.Memory;
+namespace Provident.Foundations.Security.Memory;
 
 /// <summary>
 /// Provides the implementation for securely storing a 32-bit integer in memory.
@@ -6,7 +6,6 @@
 /// <seealso cref="SecureMemoryItemBase{T}" />
 public sealed class SecureInt32 : SecureMemoryItemBase<int>
 {
-    #region Constructors		
     /// <summary>
     /// Initializes a new instance of the <see cref="SecureInt32"/> class.
     /// </summary>
@@ -37,9 +36,6 @@ public sealed class SecureInt32 : SecureMemoryItemBase<int>
     public SecureInt32(int iterations, int value) : base(iterations, value)
     {
     }
-    #endregion
-
-    #region Protected Method Overrides		
     /// <summary>
     /// Translates provided the byte array into a 32-bit integer.
     /// </summary>
@@ -73,5 +69,4 @@ public sealed class SecureInt32 : SecureMemoryItemBase<int>
     {
         return BitConverter.GetBytes(value);
     }
-    #endregion
 }

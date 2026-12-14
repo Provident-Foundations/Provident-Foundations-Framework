@@ -1,4 +1,4 @@
-﻿using System.Xml.Serialization;
+using System.Xml.Serialization;
 using System.Diagnostics.CodeAnalysis;
 
 namespace Provident.Foundations.IO;

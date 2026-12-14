@@ -9,7 +9,6 @@ namespace Provident.Foundations.Logging;
 /// </remarks>
 public static class FoundationDebug
 {
-    #region Public Static Properties
     /// <summary>
     /// Gets or sets the date format for the output.
     /// </summary>
@@ -66,9 +65,6 @@ public static class FoundationDebug
     /// <b>true</b> to track the elapsed time; otherwise, <b>false</b>.
     /// </value>
     public static bool UseElapsedTime { get; set; }
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>
     /// Signals a break point to an attached debugger.
     /// </summary>
@@ -143,6 +139,5 @@ public static class FoundationDebug
     {
         return;
     }
-    #endregion
 }
 #endif

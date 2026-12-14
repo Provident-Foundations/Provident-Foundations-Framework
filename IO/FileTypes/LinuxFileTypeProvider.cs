@@ -1,4 +1,4 @@
-﻿using System.Runtime.Versioning;
+using System.Runtime.Versioning;
 
 namespace Provident.Foundations.IO.FileTypes;
 
@@ -7,16 +7,12 @@ namespace Provident.Foundations.IO.FileTypes;
 /// </summary>
 public class LinuxFileTypeProvider : IFileTypeProvider
 {
-    #region Private Member Declarations
     private const string DirectoryMime = "mime";
     private const string DirectoryDefaultShare = "/usr/local/share:/usr/share";
     private const string EnvironmentVarXdg = "XDG_DATA_DIRS";
     private const char Delimiter = ':';
     private const char FileDelimiter = '#';
     private const string Globs = "globs2";
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Gets the list of file types from the operating system.
     /// </summary>
@@ -75,9 +71,6 @@ public class LinuxFileTypeProvider : IFileTypeProvider
 
         return [.. list.Values];
     }
-    #endregion
-
-    #region Private Methods / Functions
     [SupportedOSPlatform("linux")]
     private static List<string> GetMimeDirectories()
     {
@@ -99,5 +92,4 @@ public class LinuxFileTypeProvider : IFileTypeProvider
 
         return directoryList;
     }
-    #endregion
 }

@@ -9,7 +9,6 @@ namespace Provident.Foundations.Common;
 /// </summary>
 public class OperationResult : DisposableObjectBase, IOperationResult
 {
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult" /> class.
     /// </summary>
@@ -70,9 +69,6 @@ public class OperationResult : DisposableObjectBase, IOperationResult
         Message = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the reference to the list of exceptions encountered during the operation.
     /// </summary>
@@ -109,7 +105,7 @@ public class OperationResult : DisposableObjectBase, IOperationResult
     /// <value>
     /// A <see cref="List{T}"/> of <see cref="string"/> values containing informational or debug messages.
     /// </value>
-    public List<string>? Messages { get; private set; } 
+    public List<string>? Messages { get; private set; }
 
     /// <summary>
     /// Gets or sets a value indicating whether the related operation
@@ -119,9 +115,6 @@ public class OperationResult : DisposableObjectBase, IOperationResult
     ///   <c>true</c> if the related operation was successful; otherwise, <c>false</c>.
     /// </value>
     public bool Success { get; set; }
-    #endregion
-
-    #region Public Methods / Functions        
     /// <summary>
     /// Adds exception instance to the current instance's list of exceptions.
     /// </summary>
@@ -194,5 +187,4 @@ public class OperationResult : DisposableObjectBase, IOperationResult
         Success = false;
         Message = message;
     }
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Abstractions.IO;
+namespace Provident.Foundations.Abstractions.IO;
 
 /// <summary>
 /// Provides the signature definition for binary writer instances that safely track their own exceptions.
@@ -8,7 +8,6 @@
 /// <seealso cref="IExceptionTracking" />
 public interface ISafeBinaryWriter : IDisposable, IAsyncDisposable, IExceptionTracking
 {
-    #region Properties
     /// <summary>
     /// Returns the stream associated with the writer. It flushes all pending 
     /// writes before returning. All subclasses should override Flush to
@@ -34,9 +33,6 @@ public interface ISafeBinaryWriter : IDisposable, IAsyncDisposable, IExceptionTr
     /// The <see cref="BinaryWriter"/> instance being used to do the writing.
     /// </value>
     BinaryWriter? Writer { get; }
-    #endregion
-
-    #region Methods / Functions
     /// <summary>
     /// Closes this writer and releases any system resources associated with the
     /// writer. Following a call to Close, any operations on the writer
@@ -246,5 +242,4 @@ public interface ISafeBinaryWriter : IDisposable, IAsyncDisposable, IExceptionTr
     /// The <see cref="long"/> containing the data to be written.
     /// </param>
     void Write7BitEncodedInt64(long value);
-    #endregion
 }

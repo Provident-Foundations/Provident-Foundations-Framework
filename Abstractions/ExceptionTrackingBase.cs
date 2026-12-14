@@ -9,14 +9,10 @@ namespace Provident.Foundations.Abstractions;
 /// <seealso cref="DisposableObjectBase" />
 public abstract class ExceptionTrackingBase : DisposableObjectBase, IExceptionTracking
 {
-    #region Private Member Declarations
     /// <summary>
     /// The exception list.
     /// </summary>
     private ExceptionCollection? _exceptionList;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="ExceptionTrackingBase"/> class.
     /// </summary>
@@ -42,9 +38,6 @@ public abstract class ExceptionTrackingBase : DisposableObjectBase, IExceptionTr
         _exceptionList = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the reference to the list of exceptions that have been caught.
     /// </summary>
@@ -110,9 +103,6 @@ public abstract class ExceptionTrackingBase : DisposableObjectBase, IExceptionTr
     ///   <c>true</c> if exceptions have been caught; otherwise, <c>false</c>.
     /// </value>
     public bool HasExceptions => _exceptionList != null && _exceptionList.Count > 0;
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds the exception to the list.
     /// </summary>
@@ -154,5 +144,4 @@ public abstract class ExceptionTrackingBase : DisposableObjectBase, IExceptionTr
             }
         }
     }
-    #endregion
 }

@@ -13,7 +13,6 @@ public abstract class EntityCollectionBase<T, TIdType> : ProvidenceCollectionBas
     where T : EntityBase<TIdType>
     where TIdType : struct
 {
-    #region Constructor / Destructor Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="EntityCollectionBase{T, TIdType}"/> class.
     /// </summary>
@@ -48,6 +47,5 @@ public abstract class EntityCollectionBase<T, TIdType> : ProvidenceCollectionBas
             AddRange(sourceList);
         }
     }
-    #endregion
 
 }

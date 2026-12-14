@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions.Logging;
+using Provident.Foundations.Abstractions.Logging;
 using System.Security.Cryptography;
 
 namespace Provident.Foundations.Security;
@@ -11,7 +11,6 @@ namespace Provident.Foundations.Security;
 /// <seealso cref="RSAParameters"/>
 public sealed class RsaProvider : LoggableBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The RSA provider instance to use.
     /// </summary>
@@ -26,9 +25,6 @@ public sealed class RsaProvider : LoggableBase
     /// RSA Key size.
     /// </summary>
     private readonly int _keySize = 3072;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="RsaProvider"/> class.
     /// </summary>
@@ -72,9 +68,6 @@ public sealed class RsaProvider : LoggableBase
         _provider = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Cryptographic Methods / Functions
     /// <summary>
     /// Attempts to decrypt the provided data.
     /// </summary>
@@ -181,9 +174,6 @@ public sealed class RsaProvider : LoggableBase
 
         return result;
     }
-    #endregion
-
-    #region Public Key-Related Methods / Functions
     /// <summary>
     /// Gets the RSA public key value for exporting to another client or consumer.
     /// </summary>
@@ -395,9 +385,6 @@ public sealed class RsaProvider : LoggableBase
             LogError(ex, nameof(SetPrivateKey));
         }
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Clears the arrays in the encryption key parameter container.
     /// </summary>
@@ -446,5 +433,4 @@ public sealed class RsaProvider : LoggableBase
             }
         }
     }
-    #endregion
 }

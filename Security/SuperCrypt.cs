@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Utility;
 using Provident.Foundations.Security.Memory;
 using System.Text;
@@ -26,7 +26,6 @@ namespace Provident.Foundations.Security;
 [Obsolete("Uses unauthenticated AES-CBC and fixed-salt key derivation. Use PasswordEncryptor for new encrypted data.")]
 public sealed class SuperCrypt(string codePhrase, string password, int pin) : ExceptionTrackingBase
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The code phrase value.
     /// </summary>
@@ -39,9 +38,6 @@ public sealed class SuperCrypt(string codePhrase, string password, int pin) : Ex
     /// The pin value.
     /// </summary>
     private int? _pin = pin;
-
-    #endregion
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -62,9 +58,6 @@ public sealed class SuperCrypt(string codePhrase, string password, int pin) : Ex
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Decrypts the provided data.
     /// </summary>
@@ -241,5 +234,4 @@ public sealed class SuperCrypt(string codePhrase, string password, int pin) : Ex
     {
         return Encrypt(Encoding.ASCII.GetBytes(originalData));
     }
-    #endregion
 }

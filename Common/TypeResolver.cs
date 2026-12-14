@@ -10,14 +10,10 @@ namespace Provident.Foundations.Common;
 /// </summary>
 public static class TypeResolver
 {
-    #region Private Static Declarations        
     /// <summary>
     /// The type map.
     /// </summary>
     private static readonly ConcurrentDictionary<Type, Type> _typeMap = new();
-    #endregion
-
-    #region Public Static Methods / Functions        
     /// <summary>
     /// Attempts to determine which concrete class to instantiate from the provided interface.
     /// </summary>
@@ -49,9 +45,6 @@ public static class TypeResolver
 
         return typeToReturn;
     }
-    #endregion
-
-    #region Private Static Methods / Functions        
     /// <summary>
     /// Performs the type search.
     /// </summary>
@@ -205,6 +198,5 @@ public static class TypeResolver
 
         return matchedType;
     }
-    #endregion
 
 }

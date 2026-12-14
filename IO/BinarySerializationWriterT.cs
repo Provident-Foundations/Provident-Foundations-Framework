@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Constants;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -14,7 +14,6 @@ namespace Provident.Foundations.IO;
 /// </typeparam>
 public sealed class BinarySerializationWriter<T> : DisposableObjectBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The writer instance.
     /// </summary>
@@ -29,9 +28,6 @@ public sealed class BinarySerializationWriter<T> : DisposableObjectBase
     private PropertyInfo[]? _propList;
     [DynamicallyAccessedMembers(DynamicallyAccessedMemberTypes.PublicProperties)]
     private Type? _itemType;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="BinarySerializationWriter{T}"/> class.
     /// </summary>
@@ -74,9 +70,6 @@ public sealed class BinarySerializationWriter<T> : DisposableObjectBase
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Closes this instance, but does not close the underlying stream.
     /// </summary>
@@ -111,9 +104,6 @@ public sealed class BinarySerializationWriter<T> : DisposableObjectBase
         _writer.Flush();
 
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Writes the property list to the start of the stream.
     /// </summary>
@@ -415,5 +405,4 @@ public sealed class BinarySerializationWriter<T> : DisposableObjectBase
             }
         }
     }
-    #endregion
 }

@@ -1,18 +1,14 @@
-﻿namespace Provident.Foundations.IO.FileTypes;
+namespace Provident.Foundations.IO.FileTypes;
 
 /// <summary>
 /// Contains a list of the known file types on the operating system.
 /// </summary>
 public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
 {
-    #region Private Member Declarations
     /// <summary>
     /// The list of entries keyed by file extension.
     /// </summary>
     private Dictionary<string, FileTypeInfo>? _byExtension;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="FileTypeInfoCollection"/> class.
     /// </summary>
@@ -51,9 +47,6 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
         _byExtension = null;
         GC.SuppressFinalize(this);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the file type information for the specified extension.
     /// </summary>
@@ -76,9 +69,6 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
             return Find(f => string.Equals(f.Extension, extension, StringComparison.OrdinalIgnoreCase));
         }
     }
-    #endregion
-
-    #region Public Static Factory Methods / Functions
     /// <summary>
     /// Loads the list of known file types and returns the list.
     /// </summary>
@@ -112,6 +102,5 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
 
         return [with(fileTypeList)];
     }
-    #endregion
 }
 

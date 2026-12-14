@@ -201,7 +201,7 @@ partial class MainDialog
         Margin = new Padding(4);
         Name = "MainDialog";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Provident Foundations Framework Demo";
+        Text = "Provident Framework Showcase";
         VisualStylesMode = VisualStylesMode.Latest;
         MainMenu.ResumeLayout(false);
         MainMenu.PerformLayout();

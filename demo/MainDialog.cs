@@ -13,6 +13,7 @@ public partial class MainDialog : Form
     /// The most-recently-used file list provider.
     /// </summary>
     private MruFileProvider? _mruProvider;
+    private ShowcaseDialog? _showcaseDialog;
     #endregion
 
     #region Constructor / Dispose Methods
@@ -57,6 +58,7 @@ public partial class MainDialog : Form
     {
         AssignEventHandlers();
         SetState();
+        OpenShowcase("Dashboard");
         base.OnLoad(e);
     }
 
@@ -107,6 +109,20 @@ public partial class MainDialog : Form
         SaveButton.Click += HandleSaveClicked;
         SaveAllButton.Click += HandleSaveAsClicked;
 
+        var showcaseMenu = new ToolStripMenuItem("&Showcase");
+        string[] showcasePages =
+        [
+            "Dashboard", "Components", "Theme Studio", "Forms & Validation", "Customers", "Work Orders",
+            "Invoices", "Payments", "Reports", "Services", "Logging", "Diagnostics", "Data Explorer",
+            "Architecture", "App Builder"
+        ];
+        foreach (string page in showcasePages)
+        {
+            var menuItem = new ToolStripMenuItem(page);
+            menuItem.Click += (_, _) => OpenShowcase(page);
+            showcaseMenu.DropDownItems.Add(menuItem);
+        }
+        MainMenu.Items.Add(showcaseMenu);
     }
 
     /// <summary>
@@ -134,7 +150,7 @@ public partial class MainDialog : Form
     /// </summary>
     private void SetDisplayState()
     {
-        bool docsOpen = MdiChildren.Length > 0;
+        bool docsOpen = MdiChildren.OfType<TextDocumentDialog>().Any();
 
         FileMenuClosefile.Visible = docsOpen;
         FileMenuSave.Visible = docsOpen;
@@ -339,10 +355,13 @@ public partial class MainDialog : Form
     private bool DetermineIfCanClose()
     {
         bool canClose = true;
-        foreach(TextDocumentDialog dialog in this.MdiChildren)
+        foreach (Form child in MdiChildren)
         {
-            bool saved = dialog.Save();
-            canClose = canClose && saved;
+            if (child is TextDocumentDialog dialog)
+            {
+                bool saved = dialog.Save();
+                canClose = canClose && saved;
+            }
         }
         return canClose;
     }
@@ -368,6 +387,18 @@ public partial class MainDialog : Form
             dialog.WindowMaximized += HandleMdiChildMaximized;
             dialog.WindowNotMaximized += HandleMdiChildNotMaximized;
         }
+    }
+
+    private void OpenShowcase(string page)
+    {
+        if (_showcaseDialog is null || _showcaseDialog.IsDisposed)
+        {
+            _showcaseDialog = new ShowcaseDialog { MdiParent = this };
+            _showcaseDialog.FormClosed += (_, _) => _showcaseDialog = null;
+            _showcaseDialog.Show();
+        }
+        _showcaseDialog.NavigateTo(page);
+        _showcaseDialog.Activate();
     }
     #endregion
 }

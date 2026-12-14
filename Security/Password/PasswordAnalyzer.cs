@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 
 namespace Provident.Foundations.Security.Password;
 
@@ -8,7 +8,6 @@ namespace Provident.Foundations.Security.Password;
 /// </summary>
 public static class PasswordAnalyzer
 {
-    #region Private Member Declarations
     /// <summary>
     /// The minimum password length rule.
     /// </summary>
@@ -107,10 +106,6 @@ public static class PasswordAnalyzer
         "flower",
         "babygirl"
     ];
-
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>
     /// Verifies the specified password is valid due to basic password rules, and if so,
     /// calculates the strength of the password value.
@@ -174,9 +169,6 @@ public static class PasswordAnalyzer
 
         return result;
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     /// <summary>
     /// Analyzes the provided password value...
     /// </summary>
@@ -518,8 +510,6 @@ public static class PasswordAnalyzer
             CalcSequentialNumberCountBonus(sequentialNumberCount) +
             CalcSequentialSymbolCountBonus(sequentialSymbolCount);
     }
-
-    #region Positive Score Functions
     private static int CalcLengthBonus(int passwordLength)
     {
         // +(n * 3)
@@ -550,9 +540,6 @@ public static class PasswordAnalyzer
         // +(n*2)
         return middleItemsCount * 2;
     }
-    #endregion
-
-    #region Negative Score Functions
     private static int RepeatingCharacterCountBonus(int repeatingCharCount)
     {
         // -n
@@ -583,7 +570,6 @@ public static class PasswordAnalyzer
         // -(n * 3)
         return sequentialSymbolCount * -3;
     }
-    #endregion
 
     /// <summary>
     /// Gets the score category base on the integer value.
@@ -622,7 +608,6 @@ public static class PasswordAnalyzer
         }
         return range;
     }
-    #endregion
 }
 
 

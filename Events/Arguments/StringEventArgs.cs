@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Events.Arguments;
+namespace Provident.Foundations.Events.Arguments;
 
 /// <summary>
 /// Provides an event arguments definition for handing string values.

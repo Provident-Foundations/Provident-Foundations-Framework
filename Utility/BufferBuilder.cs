@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using System.Text;
 
 namespace Provident.Foundations.Utility;
@@ -11,14 +11,10 @@ namespace Provident.Foundations.Utility;
 /// </remarks>
 public class BufferBuilder : DisposableObjectBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The storage stream.
     /// </summary>
     private MemoryStream? _stream;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="BufferBuilder"/> class.
     /// </summary>
@@ -43,9 +39,6 @@ public class BufferBuilder : DisposableObjectBase
         _stream = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Appends the byte array to the buffer.
     /// </summary>
@@ -100,5 +93,4 @@ public class BufferBuilder : DisposableObjectBase
     {
         return _stream?.ToArray();
     }
-    #endregion
 }

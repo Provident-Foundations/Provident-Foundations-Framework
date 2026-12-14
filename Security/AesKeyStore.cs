@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Security.Memory;
 
 namespace Provident.Foundations.Security;
@@ -10,7 +10,6 @@ namespace Provident.Foundations.Security;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
 {
-    #region Private Member Declarations
 
     /// <summary>
     /// The AES key length.
@@ -41,9 +40,6 @@ public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
     /// The 16-byte initialization vector.
     /// </summary>
     private SecureByteArray? _iv;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="AesKeyStore"/> class.
     /// </summary>
@@ -95,9 +91,6 @@ public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
         ClearKeyMemory();
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the AES initialization vector data.
     /// </summary>
@@ -220,9 +213,6 @@ public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
     /// if needed for the algorithm; otherwise, zero (0).
     /// </value>
     public int SecondaryKeySize => 0;
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Clears the byte arrays, erasing the key data memory content.
     /// </summary>
@@ -430,5 +420,4 @@ public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
     {
         return cryptographicData == null || cryptographicData.Length == 0;
     }
-    #endregion
 }

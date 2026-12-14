@@ -1,4 +1,4 @@
-﻿using System.Collections.Specialized;
+using System.Collections.Specialized;
 
 namespace Provident.Foundations.Abstractions;
 
@@ -11,14 +11,10 @@ namespace Provident.Foundations.Abstractions;
 /// <seealso cref="List{T}"/>
 public class ProvidenceCollectionBase<T> : List<T>, INotifyCollectionChanged
 {
-    #region Public Events
     /// <summary>
     /// Occurs when the collection changes.
     /// </summary>
     public event NotifyCollectionChangedEventHandler? CollectionChanged;
-    #endregion
-
-    #region Constructor / Destructor Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="ProvidenceCollectionBase{T}"/> class.
     /// </summary>
@@ -53,9 +49,6 @@ public class ProvidenceCollectionBase<T> : List<T>, INotifyCollectionChanged
             AddRange(sourceList);
         }
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds an object to the end of the <see cref="ProvidenceCollectionBase{T}"/> collection.
     /// </summary>
@@ -192,10 +185,6 @@ public class ProvidenceCollectionBase<T> : List<T>, INotifyCollectionChanged
         base.Sort(index, count, comparer);
         OnCollectionChanged(NotifyCollectionChangedAction.Move);
     }
-
-    #endregion
-
-    #region Event Methods
     /// <summary>
     /// Raises the <see cref="CollectionChanged"/> event.
     /// </summary>
@@ -215,6 +204,5 @@ public class ProvidenceCollectionBase<T> : List<T>, INotifyCollectionChanged
                 new NotifyCollectionChangedEventArgs(action, this));
         }
     }
-    #endregion
 
 }

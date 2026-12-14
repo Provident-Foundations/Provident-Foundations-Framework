@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using System.Net.Sockets;
 using System.Text;
 
@@ -23,14 +23,10 @@ namespace Provident.Foundations.IO;
 /// </param>
 public sealed class NetworkStreamReader(NetworkStream? stream) : DisposableObjectBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The source stream to read from.
     /// </summary>
     private NetworkStream? _source = stream;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -43,9 +39,6 @@ public sealed class NetworkStreamReader(NetworkStream? stream) : DisposableObjec
         _source = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Attempts to read the next line of text from the network stream.w
     /// </summary>
@@ -134,5 +127,4 @@ public sealed class NetworkStreamReader(NetworkStream? stream) : DisposableObjec
         string? returnValue = ReadLine();
         return returnValue;
     }
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Converters;
 using Provident.Foundations.Utility;
 
@@ -11,16 +11,12 @@ namespace Provident.Foundations.Financial;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class BINRule : DisposableObjectBase
 {
-    #region Private Member Declarations
     private string? _bankOrIssuerName;
     private int _cardNumberMaxLength;
     private int _cardNumberMinLength;
     private byte[]? _imageData;
     private string? _prefixMax;
     private string? _prefixMin;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -42,9 +38,6 @@ public sealed class BINRule : DisposableObjectBase
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the name of the bank or issuer.
     /// </summary>
@@ -124,9 +117,6 @@ public sealed class BINRule : DisposableObjectBase
         get => _prefixMin;
         set => _prefixMin = value;
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Determines if the specified card number matches this rule.
     /// </summary>
@@ -166,5 +156,4 @@ public sealed class BINRule : DisposableObjectBase
 
         return matches;
     }
-    #endregion
 }

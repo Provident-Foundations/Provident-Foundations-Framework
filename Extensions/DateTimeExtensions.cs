@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Common;
+using Provident.Foundations.Common;
 using Provident.Foundations.Constants;
 using Provident.Foundations.Enumerations;
 using System.Globalization;

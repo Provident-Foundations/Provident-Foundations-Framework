@@ -15,25 +15,16 @@ namespace Provident.Foundations.Abstractions;
 /// <seealso cref="IValidatableObject"/>
 public abstract class BusinessBase : LoggableBase, IValidatableObject
 {
-    #region Public Events
 
     /// <summary>
     /// Occurs when a property's validation state changes.
     /// </summary>
     public event PropertyChangedEventHandler? PropertyValidationChanged;
 
-    #endregion
-
-    #region Private Member Declarations
-
     /// <summary>
     /// The validation messages list.
     /// </summary>
     private ValidationMessageCollection? _validationMessages;
-
-    #endregion
-
-    #region Constructor / Dispose Methods
 
     /// <summary>
     /// Initializes a new instance of the <see cref="BusinessBase"/> class.
@@ -62,9 +53,6 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
         _validationMessages = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets a value indicating whether the data on the business object is valid data.
     /// </summary>
@@ -90,10 +78,6 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
     /// </value>
     [JsonIgnore()]
     public ValidationMessageCollection? ValidationMessages => _validationMessages;
-
-    #endregion
-
-    #region Abstract / Protected Methods
     /// <summary>
     /// When overridden in a derived class, performs the operation to delete the current instance.
     /// </summary>
@@ -202,10 +186,6 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
         }
     }
 
-    #endregion
-
-    #region Protected Event Methods
-
     /// <summary>
     /// Raises the <see cref="PropertyValidationChanged" /> event.
     /// </summary>
@@ -226,10 +206,6 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
         PropertyValidationChanged?.Invoke(this, e);
     }
 
-    #endregion
-
-    #region Protected Event Handlers
-
     /// <summary>
     /// Handles the event when a property value on a registered child object changes.
     /// </summary>
@@ -249,10 +225,6 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
     {
         OnPropertyValidationChanged(RenderChildPropertyName(sender, e));
     }
-
-    #endregion
-
-    #region Public Methods / Functions
 
     /// <summary>
     /// Performs the operation to delete the current instance.
@@ -448,10 +420,6 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
         return _validationMessages;
     }
 
-    #endregion
-
-    #region Private Methods / Functions
-
     /// <summary>
     /// Renders the child object's property name.
     /// </summary>
@@ -464,6 +432,4 @@ public abstract class BusinessBase : LoggableBase, IValidatableObject
     {
         return sender != null ? $"{sender.GetType().Name}.{e.PropertyName}" : e.PropertyName ?? string.Empty;
     }
-
-    #endregion
 }

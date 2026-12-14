@@ -9,14 +9,10 @@ namespace Provident.Foundations.Attributes;
 [AttributeUsage(AttributeTargets.Property)]
 public sealed class SampleDataAttribute : ExportPropertyAttribute
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The sample data text to be displayed.
     /// </summary>
     private readonly string? _data;
-    #endregion
-
-    #region Constructors
     /// <summary>
     /// Initializes a new instance of the <see cref="SampleDataAttribute"/> class.
     /// </summary>
@@ -36,9 +32,6 @@ public sealed class SampleDataAttribute : ExportPropertyAttribute
     {
         _data = sampleDataText;
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the sample data text.
     /// </summary>
@@ -46,5 +39,4 @@ public sealed class SampleDataAttribute : ExportPropertyAttribute
     /// A string containing the sample data text.
     /// </value>
     public string? SampleData => _data;
-    #endregion
 }

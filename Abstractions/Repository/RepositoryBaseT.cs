@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 
 namespace Provident.Foundations.Abstractions.Repository;
 
@@ -20,7 +20,6 @@ public abstract class RepositoryBase<TIdType, TEntityType>(ILogger? logger) :
     where TEntityType : EntityBase<TIdType>
     where TIdType : struct
 {
-    #region Protected Abstract Methods		
 
     /// <summary>
     /// When overridden in a derived class, performs the create and insert operation on the data source.
@@ -121,9 +120,6 @@ public abstract class RepositoryBase<TIdType, TEntityType>(ILogger? logger) :
     /// <b>true</b> if the operation is successful; otherwise, returns <b>false</b>.
     /// </returns>
     protected abstract Task<bool> PerformSaveAsync(TEntityType instance, CancellationToken token);
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds the specified business object definition to the data store.
     /// </summary>
@@ -393,5 +389,4 @@ public abstract class RepositoryBase<TIdType, TEntityType>(ILogger? logger) :
         LastOperationSuccess = success;
         return success;
     }
-    #endregion
 }

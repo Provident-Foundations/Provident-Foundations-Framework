@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Extensions;
+namespace Provident.Foundations.Extensions;
 
 /// <summary>
 /// Provides extensions to the <see cref="System.Decimal"/> structure.

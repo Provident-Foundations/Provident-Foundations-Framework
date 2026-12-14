@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.Logging;
 using Provident.Foundations.Events.Arguments;
 using Provident.Foundations.Events.Delegates;
@@ -20,7 +20,6 @@ namespace Provident.Foundations.Networking.Tcp;
 /// <seealso cref="LoggableBase" />
 public class TcpServer : LoggableBase
 {
-    #region Public Events
 
     /// <summary>
     /// Occurs when an attempt to accept a connection fails.
@@ -61,10 +60,6 @@ public class TcpServer : LoggableBase
     /// Occurs when the polling thread fails or encounters an exception.
     /// </summary>
     public event ExceptionEventHandler? PollingFailed;
-
-    #endregion
-
-    #region Private Member Declarations
     /// <summary>
     /// The listener end point.
     /// </summary>
@@ -110,10 +105,6 @@ public class TcpServer : LoggableBase
     /// </summary>
     private List<TcpClient>? _clientList = [];
 
-    #endregion
-
-    #region Constructor / Dispose Methods
-
     /// <summary>
     /// Initializes a new instance of the <see cref="TcpServer"/> class.
     /// </summary>
@@ -145,9 +136,6 @@ public class TcpServer : LoggableBase
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets a value indicating whether the current instance is bound to and address
     /// and listening for new connections.
@@ -187,9 +175,6 @@ public class TcpServer : LoggableBase
         get => _maxConnections;
         set => _maxConnections = value;
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Starts listening for new connections.
     /// </summary>
@@ -256,9 +241,6 @@ public class TcpServer : LoggableBase
         _listening = false;
         OnListenStopped(EventArgs.Empty);
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Attempts to bind the socket to the specified end point.
     /// </summary>
@@ -405,9 +387,6 @@ public class TcpServer : LoggableBase
         _clientList ??= [];
         _clientList.Add(client);
     }
-    #endregion
-
-    #region Private Event Methods
     /// <summary>
     /// Raises the <see cref="AcceptFailed"/> event.
     /// </summary>
@@ -491,5 +470,4 @@ public class TcpServer : LoggableBase
     {
         PollingFailed?.Invoke(this, new ExceptionEventArgs(ex));
     }
-    #endregion
 }

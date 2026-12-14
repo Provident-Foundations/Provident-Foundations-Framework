@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+using System.Collections.Concurrent;
 using Provident.Foundations.Constants;
 
 namespace Provident.Foundations.Utility;
@@ -11,7 +11,6 @@ namespace Provident.Foundations.Utility;
 /// </remarks>
 public static class DataTypeProvider
 {
-    #region Constants
 
     private const char GenericCloseChar = '>';
     private const char NullableSuffixChar = '?';
@@ -84,10 +83,6 @@ public static class DataTypeProvider
     private const string SystemUInt16 = "System.UInt16";
     private const string SystemUInt32 = "System.UInt32";
     private const string SystemUInt64 = "System.UInt64";
-
-    #endregion
-
-    #region Type Name Map
 
     private static readonly Dictionary<string, Type> _standardDotNetTypeNames = new(StringComparer.OrdinalIgnoreCase)
     {
@@ -177,10 +172,6 @@ public static class DataTypeProvider
         [SystemGuid] = typeof(Guid),
     };
 
-    #endregion
-
-    #region Public API
-
     /// <summary>
     /// Attempts to resolve a supported textual type name to a <see cref="Type"/>.
     /// </summary>
@@ -212,10 +203,6 @@ public static class DataTypeProvider
     /// </summary>
     public static Type? ResolveTypeOrDefault(string? typeName) =>
         TryResolveType(typeName, out Type? resolvedType) ? resolvedType : null;
-
-    #endregion
-
-    #region Private Helpers
 
     /// <summary>
     /// Attempts to resolve nullable forms:
@@ -286,6 +273,4 @@ public static class DataTypeProvider
 
         return typeof(Nullable<>).MakeGenericType(type);
     }
-
-    #endregion
 }

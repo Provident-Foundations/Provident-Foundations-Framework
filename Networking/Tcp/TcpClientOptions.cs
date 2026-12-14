@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using System.Net;
 using System.Net.Sockets;
 
@@ -10,7 +10,6 @@ namespace Provident.Foundations.Networking.Tcp;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class TcpClientOptions : DisposableObjectBase
 {
-    #region Private Member Declarations
 
     private const int DefaultBufferReceive = 1024000;
     private const int DefaultBufferSend = 1024000;
@@ -21,10 +20,6 @@ public sealed class TcpClientOptions : DisposableObjectBase
     private const int MinPort = 0;
 
     private int _port;
-
-    #endregion
-
-    #region Dispose
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -37,9 +32,6 @@ public sealed class TcpClientOptions : DisposableObjectBase
         RemoteHostNameOrAddress = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the reference to an object indicating whether and how the socket will delay closing
     /// in an attempt ot send all data.
@@ -122,9 +114,6 @@ public sealed class TcpClientOptions : DisposableObjectBase
     /// An integer specifying the send timeout value.
     /// </value>
     public int SendTimeout { get; set; } = DefaultTimeoutSend;
-    #endregion
-
-    #region Default Instance
     /// <summary>
     /// Gets the default <see cref="TcpClientOptions"/> instance.
     /// </summary>
@@ -140,5 +129,4 @@ public sealed class TcpClientOptions : DisposableObjectBase
         ReceiveTimeout = DefaultTimeoutReceive,
         SendTimeout = DefaultTimeoutSend,
     };
-    #endregion
 }

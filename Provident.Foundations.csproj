@@ -71,6 +71,7 @@
 
   <ItemGroup>
     <PackageReference Include="Isopoh.Cryptography.Argon2" Version="2.0.0" />
+    <PackageReference Include="System.Resources.Extensions" Version="10.0.15" />
   </ItemGroup>
 
   <ItemGroup>

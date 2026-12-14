@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Utility;
+using Provident.Foundations.Utility;
 
 namespace Provident.Foundations.Networking.Events;
 
@@ -7,7 +7,6 @@ namespace Provident.Foundations.Networking.Events;
 /// </summary>
 public class DataReceivedEventArgs : EventArgs
 {
-    #region Private Member Declarations
     /// <summary>
     /// The buffer containing the data that was received.
     /// </summary>
@@ -17,9 +16,6 @@ public class DataReceivedEventArgs : EventArgs
     /// The date/time the data was received.
     /// </summary>
     private DateTime? _receptionDate;
-    #endregion
-
-    #region Constructor / Deconstructor Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="DataReceivedEventArgs"/> class.
     /// </summary>
@@ -75,9 +71,6 @@ public class DataReceivedEventArgs : EventArgs
         _buffer = null;
         _receptionDate = null;
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the refernce to the data.
     /// </summary>
@@ -180,7 +173,6 @@ public class DataReceivedEventArgs : EventArgs
     /// A <see cref="DateTime"/> specifying the date/time the data was received, or <b>null</b>.
     /// </value>
     public DateTime? ReceivedDate => _receptionDate;
-    #endregion
 
     /// <summary>
     /// Determines whether the event arguments data content is null or empty.

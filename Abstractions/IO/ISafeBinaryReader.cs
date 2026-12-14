@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Abstractions.IO;
+namespace Provident.Foundations.Abstractions.IO;
 
 /// <summary>
 /// Provides the signature definition for binary reader instances that safely track their own exceptions.
@@ -8,7 +8,6 @@
 /// <seealso cref="IExceptionTracking" />
 public interface ISafeBinaryReader : IDisposable, IAsyncDisposable, IExceptionTracking
 {
-    #region Properties
     /// <summary>
     /// Returns the stream associated with the writer.
     /// </summary>
@@ -32,9 +31,6 @@ public interface ISafeBinaryReader : IDisposable, IAsyncDisposable, IExceptionTr
     /// The <see cref="BinaryReader"/> instance being used to do the reading.
     /// </value>
     BinaryReader? Reader { get; }
-    #endregion
-
-    #region Methods / Functions
     /// <summary>
     /// Closes this reader and releases any system resources associated with the
     /// reader. Following a call to Close, any operations on the reader
@@ -243,5 +239,4 @@ public interface ISafeBinaryReader : IDisposable, IAsyncDisposable, IExceptionTr
     /// The <see cref="long"/> returns that was read.
     /// </returns>
     long Read7BitEncodedInt64();
-    #endregion
 }

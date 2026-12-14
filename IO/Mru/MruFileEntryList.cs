@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO.Mru;
+namespace Provident.Foundations.IO.Mru;
 
 /// <summary>
 /// Provides the class for implementing a list of MRU file entries.
@@ -9,7 +9,6 @@
 /// <seealso cref="MruFileEntry"/>
 public class MruFileEntryList : MruEntryList<MruFileEntry>
 {
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="MruFileEntryList"/> class.
     /// </summary>
@@ -37,9 +36,6 @@ public class MruFileEntryList : MruEntryList<MruFileEntry>
     {
         PopulateFromStream(sourceStream);
     }
-    #endregion
-
-    #region Protected Methods
     /// <summary>
     /// Creates and reads the record from the data source to be added to the current collection.
     /// </summary>
@@ -69,9 +65,6 @@ public class MruFileEntryList : MruEntryList<MruFileEntry>
     {
         recordToWrite.Save(writer);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds the path and file name to the entries list.
     /// </summary>
@@ -123,5 +116,4 @@ public class MruFileEntryList : MruEntryList<MruFileEntry>
             Remove(entry);
         }
     }
-    #endregion
 }

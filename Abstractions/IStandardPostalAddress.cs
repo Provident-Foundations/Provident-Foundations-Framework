@@ -1,11 +1,10 @@
-﻿namespace Provident.Foundations.Abstractions;
+namespace Provident.Foundations.Abstractions;
 
 /// <summary>
 /// Provides the signature definition for a standard United States postal address.
 /// </summary>
 public interface IStandardPostalAddress : IDisposable
 {
-    #region Properties
     /// <summary>
     /// Gets or sets the content of the first address line.
     /// </summary>
@@ -76,5 +75,4 @@ public interface IStandardPostalAddress : IDisposable
     ///   <c>true</c> if the ZIP Plus 4 code is valid; otherwise, <c>false</c>.
     /// </value>
     bool ZipPlus4IsValid { get; }
-    #endregion
 }

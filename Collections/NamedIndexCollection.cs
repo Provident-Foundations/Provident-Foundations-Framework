@@ -10,14 +10,10 @@ namespace Provident.Foundations.Collections;
 /// </typeparam>
 public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> where T : class
 {
-    #region Private Member Declarations
     /// <summary>
     /// Storage by name dictionary.
     /// </summary>
     private readonly Dictionary<string, T> _items;
-    #endregion
-
-    #region Constructor / Destructor Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="NamedIndexCollection{T}"/> class.
     /// </summary>
@@ -37,9 +33,6 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     {
         _items = [with(capacity)];
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the <typeparamref name="T"/> with the specified name.
     /// </summary>
@@ -67,9 +60,6 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
             }
         }
     }
-    #endregion
-
-    #region Protected Abstract Methods / Functions
     /// <summary>
     /// Gets the name / key value of the specified instance.
     /// </summary>
@@ -112,9 +102,6 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
     {
         base.RemoveAt(index);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds an object to the end of the <see cref="NamedIndexCollection{T}" />.
     /// </summary>
@@ -220,5 +207,4 @@ public abstract class NamedIndexCollection<T> : ProvidenceCollectionBase<T> wher
             Remove(name);
         }
     }
-    #endregion
 }

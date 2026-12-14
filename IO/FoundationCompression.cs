@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Utility;
+using Provident.Foundations.Utility;
 using System.IO.Compression;
 using System.Text;
 
@@ -9,9 +9,6 @@ namespace Provident.Foundations.IO;
 /// </summary>
 public static class FoundationCompression
 {
-    #region Public Static Methods / Functions
-
-    #region Compression
 
     /// <summary>
     /// Compresses the specified string into a byte array.
@@ -144,10 +141,6 @@ public static class FoundationCompression
             await compressionStream.DisposeAsync().ConfigureAwait(false);
         }
     }
-
-    #endregion
-
-    #region Decompression
 
     /// <summary>
     /// Decompresses the specified data stream.
@@ -309,12 +302,6 @@ public static class FoundationCompression
 
         await destinationStream.FlushAsync().ConfigureAwait(false);
     }
-
-    #endregion
-
-    #endregion
-
-    #region Private Static Methods / Functions
 
     /// <summary>
     /// Attempts to create the compression stream.
@@ -572,6 +559,4 @@ public static class FoundationCompression
 
         return success;
     }
-
-    #endregion
 }

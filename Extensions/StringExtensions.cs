@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Utility;
+using Provident.Foundations.Utility;
 using System.Globalization;
 
 namespace Provident.Foundations.Extensions;
@@ -8,7 +8,6 @@ namespace Provident.Foundations.Extensions;
 /// </summary>
 public static class StringExtensions
 {
-    #region Private Member Declarations
     /// <summary>
     /// The dollar sign as a string.
     /// </summary>
@@ -57,9 +56,6 @@ public static class StringExtensions
     /// The endings exception strings.
     /// </summary>
     private const string EndingsExceptionPlates = "plates";
-    #endregion
-
-    #region Public Static String Extension Methods / Functions
     /// <summary>
     /// Provides a string extension method for removing US dollar signs from
     /// the string instance.
@@ -253,9 +249,6 @@ public static class StringExtensions
     {
         return GeneralUtils.ToStream(originalValue);
     }
-    #endregion
-
-    #region Private Methods / Functions		
     /// <summary>
     /// Determines whether the specified the word ending Y is pluralized by adding "s".
     /// </summary>
@@ -282,5 +275,4 @@ public static class StringExtensions
         }
         return endsInS;
     }
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Extensions;
+namespace Provident.Foundations.Extensions;
 
 /// <summary>
 /// Provides extension methods for <see cref="Array"/> instances.
@@ -116,9 +116,9 @@ public static class ArrayExtensions
     /// </summary>
     /// <param name="array">The array to be checked.</param>
     /// <returns>
-		/// An integer indicating the index of the first element of training whitespace, or -1 if no whitespace is found, or
-		/// the array is empty.
-		/// </returns>
+    /// An integer indicating the index of the first element of training whitespace, or -1 if no whitespace is found, or
+    /// the array is empty.
+    /// </returns>
     public static int FindTrailingWhitespace(this string[] array)
     {
         int whitespaceStart = array.Length;

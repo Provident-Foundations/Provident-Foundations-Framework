@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Collections;
+using Provident.Foundations.Collections;
 
 namespace Provident.Foundations.Abstractions;
 
@@ -7,7 +7,6 @@ namespace Provident.Foundations.Abstractions;
 /// </summary>
 public interface IOperationResult : IDisposable
 {
-    #region Properties
     /// <summary>
     /// Gets the reference to the list of <see cref="Exception"/>s that were encountered.
     /// </summary>
@@ -49,9 +48,6 @@ public interface IOperationResult : IDisposable
     ///   <c>true</c> if the related operation was successful; otherwise, <c>false</c>.
     /// </value>
     bool Success { get; set; }
-    #endregion
-
-    #region Methods / Functions		
     /// <summary>
     /// Adds exception instance to the current instance's list of exceptions.
     /// </summary>
@@ -82,5 +78,4 @@ public interface IOperationResult : IDisposable
     /// sets the <see cref="Success"/> property to <c>false</c>.
     /// </summary>
     void SetFailureMessage(string? message);
-    #endregion
 }

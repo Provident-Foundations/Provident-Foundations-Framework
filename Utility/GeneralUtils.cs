@@ -1,4 +1,4 @@
-﻿using System.Collections.ObjectModel;
+using System.Collections.ObjectModel;
 using System.Diagnostics;
 using System.Drawing;
 using System.Globalization;
@@ -15,14 +15,10 @@ namespace Provident.Foundations.Utility;
 /// </summary>
 public static class GeneralUtils
 {
-    #region Private Static Members
     /// <summary>
     /// Blank date value.
     /// </summary>
     private static readonly DateTimeOffset _blankDate = new(1900, 1, 1, 0, 0, 0, new TimeSpan(0));
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>
     /// Transforms a list of items in to a list of lists, each sub-list being the specified
     /// block size.
@@ -844,5 +840,4 @@ public static class GeneralUtils
 
         return newStream;
     }
-    #endregion
 }

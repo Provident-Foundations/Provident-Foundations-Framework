@@ -17,4 +17,8 @@ For example, `Provident.Foundations.Abstractions` includes `DisposableObjectBase
 
 The project targets **.NET 11** (`net11.0`) and currently specifies x64 as its platform target. Reference the `Provident.Foundations` package or the project from a compatible application. Some individual APIs are platform-specific; consult their platform annotations and documentation.
 
+## Framework showcase demo
+
+The Windows Forms MDI demo (`demo/Provident Foundations Framework Demo Application.csproj`) retains its text editor and opens a framework showcase dashboard. Its Showcase menu includes component and theme examples, customer and work-order workflows, invoices, payments, reports, service and logging catalogs, diagnostics, a data explorer, architecture guidance, and an application-builder preview. Business records and logs are sample data held in memory for the lifetime of the process; the service catalog is illustrative and does not imply a configured dependency-injection container or external persistence.
+
 The library is provided without guarantees; evaluate its suitability for your application before use. See `License.txt` for licensing terms.

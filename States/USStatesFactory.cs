@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Enumerations;
+using Provident.Foundations.Enumerations;
 
 namespace Provident.Foundations.States;
 
@@ -7,13 +7,10 @@ namespace Provident.Foundations.States;
 /// </summary>
 public static class USStatesFactory
 {
-    #region Private Constants Declarations
     /// <summary>
     /// The list of States.
     /// </summary>
     private static readonly USStateCollection _states;
-
-    #region State Names
     private const string StateNameAlabama = "Alabama";
     private const string StateNameAlaska = "Alaska";
     private const string StateNameAmericanSamoa = "the Territory of American Samoa";
@@ -68,9 +65,6 @@ public static class USStatesFactory
     private const string StateNameWestVirginia = "West Virginia";
     private const string StateNameWisconsin = "Wisconsin";
     private const string StateNameWyoming = "Wyoming";
-    #endregion
-
-    #region State Abbreviations
     private const string StateAbbrevAlabama = "AL";
     private const string StateAbbrevAlaska = "AK";
     private const string StateAbbrevAmericanSamoa = "AS";
@@ -125,7 +119,6 @@ public static class USStatesFactory
     private const string StateAbbrevWestVirginia = "WV";
     private const string StateAbbrevWisconsin = "WI";
     private const string StateAbbrevWyoming = "WY";
-    #endregion
 
     /// <summary>
     /// The list of State names.
@@ -307,9 +300,6 @@ public static class USStatesFactory
             USStates.Wisconsin ,
             USStates.Wyoming
     ];
-    #endregion
-
-    #region Static Constructor
     /// <summary>
     /// Initializes the <see cref="USStatesFactory"/> class.
     /// </summary>
@@ -318,9 +308,6 @@ public static class USStatesFactory
         _states = [];
         CreateStateList();
     }
-    #endregion
-
-    #region Static Properties
     /// <summary>
     /// Gets the reference to the list of US States.
     /// </summary>
@@ -328,9 +315,6 @@ public static class USStatesFactory
     /// A <see cref="USStateCollection"/> instance containing the list of States.
     /// </value>
     public static USStateCollection States => _states;
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>
     /// Gets the name of the specified State.
     /// </summary>
@@ -423,9 +407,6 @@ public static class USStatesFactory
         }
         return foundState;
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     private static void CreateStateList()
     {
 
@@ -448,5 +429,4 @@ public static class USStatesFactory
         _states.First(state => state.Abbreviation == StateAbbrevGuam).IsState = false;
         _states.First(state => state.Abbreviation == StateAbbrevUSVirginIslands).IsState = false;
     }
-    #endregion
 }

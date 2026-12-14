@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Constants;
+using Provident.Foundations.Constants;
 using System.Text;
 
 namespace Provident.Foundations.Extensions;

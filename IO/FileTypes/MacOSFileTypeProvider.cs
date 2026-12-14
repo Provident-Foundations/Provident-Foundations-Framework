@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.Runtime.Versioning;
 
 namespace Provident.Foundations.IO.FileTypes;
@@ -8,16 +8,12 @@ namespace Provident.Foundations.IO.FileTypes;
 /// </summary>
 public class MacOSFileTypeProvider : IFileTypeProvider
 {
-    #region Private Member Declarations
     private const string DelimiterUti = "uti:";
     private const string DelimiterTags = "tags:";
     private const string RecordSeparator = "----";
     private const string FlagDump = "-dump";
     private const char ExtensionDot = '.';
     private const string RegistrationPath = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Gets the list of file types from the operating system.
     /// </summary>
@@ -67,9 +63,6 @@ public class MacOSFileTypeProvider : IFileTypeProvider
         }
         return [.. list.Values];
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Runs "lsregister -dump" and captures its output.
     /// </summary>
@@ -100,5 +93,4 @@ public class MacOSFileTypeProvider : IFileTypeProvider
             return null;
         }
     }
-    #endregion
 }

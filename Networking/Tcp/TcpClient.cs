@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.Logging;
 using Provident.Foundations.Events.Delegates;
 using Provident.Foundations.Events.Arguments;
@@ -16,7 +16,6 @@ namespace Provident.Foundations.Networking.Tcp;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class TcpClient : LoggableBase
 {
-    #region Public Events
     /// <summary>
     /// Occurs when an erorr occurs when binding to a local address.
     /// </summary>
@@ -106,9 +105,6 @@ public sealed class TcpClient : LoggableBase
     /// Occurs when the socket is unexpectedly closed.  Usually closed by the remote host.
     /// </summary>
     public event EventHandler? UnexpectedClose;
-    #endregion
-
-    #region Private Member Declarations
     /// <summary>
     /// The threading synchronization instance.
     /// </summary>
@@ -148,9 +144,6 @@ public sealed class TcpClient : LoggableBase
     /// The polling thread is running indicator.
     /// </summary>
     private bool _pollingThreadRunning;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="TcpClient"/> class.
     /// </summary>
@@ -249,9 +242,6 @@ public sealed class TcpClient : LoggableBase
         LogInformation("Disposing End.");
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the reference to the socket instance - may be provided from a listner instance or created locally.
     /// </summary>
@@ -309,9 +299,6 @@ public sealed class TcpClient : LoggableBase
     /// <b>true</b> if the polling thread is executing; otherwise, <b>false</b>.
     /// </value>
     public bool PollingThreadIsRunning => _pollingThreadRunning;
-    #endregion
-
-    #region Public Methods / Functions    
     /// <summary>
     /// Closes all connections and disposes of the underlying socket.
     /// </summary>
@@ -396,8 +383,6 @@ public sealed class TcpClient : LoggableBase
         }
         return _stream;
     }
-
-    #region Send Data Methods
     /// <summary>
     /// Sends the specified text to the remote host.
     /// </summary>
@@ -495,12 +480,6 @@ public sealed class TcpClient : LoggableBase
             }
         }
     }
-
-    #endregion
-
-    #endregion
-
-    #region Private Event Methods
     /// <summary>
     /// Raises the <see cref="BindingFailed"/> event.
     /// </summary>
@@ -761,10 +740,6 @@ public sealed class TcpClient : LoggableBase
             UnexpectedClose?.Invoke(this, e);
         }
     }
-
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Attempts to create the local binding.
     /// </summary>
@@ -1065,5 +1040,4 @@ public sealed class TcpClient : LoggableBase
             }
         }
     }
-    #endregion
 }

@@ -8,14 +8,10 @@ namespace Provident.Foundations.Abstractions;
 /// <seealso cref="INotifyPropertyChanged" />
 public abstract class PropertyAwareBase : DisposableObjectBase, INotifyPropertyChanged
 {
-    #region Public Events		
     /// <summary>
     /// Occurs when a property value changes.
     /// </summary>
     public event PropertyChangedEventHandler? PropertyChanged;
-    #endregion
-
-    #region Dispose Method
     /// <summary>
     /// Initializes a new instance of the <see cref="PropertyAwareBase"/> class.
     /// </summary>
@@ -36,9 +32,6 @@ public abstract class PropertyAwareBase : DisposableObjectBase, INotifyPropertyC
         PropertyChanged = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Event Methods		
     /// <summary>
     /// Called when a property value is changed.
     /// </summary>
@@ -61,5 +54,4 @@ public abstract class PropertyAwareBase : DisposableObjectBase, INotifyPropertyC
     {
         PropertyChanged?.Invoke(this, e);
     }
-    #endregion
 }

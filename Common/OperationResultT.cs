@@ -7,7 +7,6 @@ namespace Provident.Foundations.Common;
 /// </summary>
 public class OperationResult<T> : OperationResult, IOperationResult<T>
 {
-    #region Constructor(s)
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult{T}" /> class.
     /// </summary>
@@ -89,7 +88,6 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
         DataContent = default;
         base.Dispose(disposing);
     }
-    #endregion
 
     /// <summary>
     /// Gets or sets the content of the data to be returned from a

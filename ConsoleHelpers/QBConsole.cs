@@ -12,7 +12,6 @@ namespace Provident.Foundations.ConsoleHelpers;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class QBConsole : DisposableObjectBase
 {
-    #region Private Member Declarations
 
     /// <summary>
     /// The fore color.
@@ -26,9 +25,6 @@ public sealed class QBConsole : DisposableObjectBase
     /// The character set for old-school ASCII.
     /// </summary>
     private char[]? _characterSet;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="QBConsole"/> class.
     /// </summary>
@@ -67,9 +63,6 @@ public sealed class QBConsole : DisposableObjectBase
         _characterSet = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Centers the text within the specified number of spaces.
     /// </summary>
@@ -342,9 +335,6 @@ public sealed class QBConsole : DisposableObjectBase
         Color(ConsoleColor.Yellow, ConsoleColor.Blue);
         PrintCenter(x + 1, y + 1, width - 2, text);
     }
-    #endregion
-
-    #region Private Methods / Functions		
     /// <summary>
     /// Prints the bottom left character for a double-bordered box. 
     /// </summary>
@@ -454,5 +444,4 @@ public sealed class QBConsole : DisposableObjectBase
 
         return returnChar;
     }
-    #endregion
 }

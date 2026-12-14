@@ -1,13 +1,10 @@
-﻿namespace Provident.Foundations.Financial;
+namespace Provident.Foundations.Financial;
 
 /// <summary>
 /// Provides the static factory methods and functions for creating BIN table rules.
 /// </summary>
 public static class BINRuleFactory
 {
-    #region Private Constants
-
-    #region American Express
     private const string NameAmEx = "American Express";
     private const int AmexMax = 15;
     private const int AmexMin = 15;
@@ -18,9 +15,6 @@ public static class BINRuleFactory
 
     private const string AmexRangeBMin = "370000";
     private const string AmexRangeBMax = "379999";
-    #endregion
-
-    #region BankCard
     private const string NameBankCard = "BankCard";
     private const int BankCardMax = 16;
     private const int BankCardMin = 16;
@@ -30,9 +24,6 @@ public static class BINRuleFactory
 
     private const string BankCardRangeBMin = "560221";
     private const string BankCardRangeBMax = "560225";
-    #endregion
-
-    #region China Union Pay
     private const string NameChina = "China Union Pay";
     private const int ChinaMin = 16;
     private const int ChinaMax = 19;
@@ -49,19 +40,12 @@ public static class BINRuleFactory
 
     private const string ChinaRangeDMin = "628000";
     private const string ChinaRangeDMax = "628999";
-
-    #endregion
-
-    #region Dankort
     private const string DankortName = "Dankort";
     private const int DankortMax = 16;
     private const int DankortMin = 16;
 
     private const string DankortRangeAMin = "501900";
     private const string DankortRangeAMax = "501999";
-    #endregion
-
-    #region Diners Club
     private const string DinersClubName = "Diner's Club international";
     private const string DinersClubEnRouteName = "Diner's Club enRoute";
 
@@ -85,9 +69,6 @@ public static class BINRuleFactory
 
     private const string DinersClubRangeEMin = "380000";
     private const string DinersClubRangeEMax = "399999";
-    #endregion
-
-    #region Discover
     private const string DiscoverName = "Discover";
     private const int DiscoverMax = 19;
     private const int DiscoverMin = 16;
@@ -98,18 +79,12 @@ public static class BINRuleFactory
     private const string DiscoverRangeBMax = "649999";
     private const string DiscoverRangeCMin = "650000";
     private const string DiscoverRangeCMax = "659999";
-    #endregion
-
-    #region Maestro
     private const string MaestroName = "Maestro";
     private const int MaestroMax = 19;
     private const int MaestroMin = 12;
 
     private const string MaestroRangeAMin = "500000";
     private const string MaestroRangeAMax = "509999";
-    #endregion
-
-    #region Master Card
     private const string MCName = "Master Card";
     private const int MCMax = 16;
     private const int MCMin = 16;
@@ -118,20 +93,12 @@ public static class BINRuleFactory
     private const string MCRangeAMax = "272099";
     private const string MCRangeBMin = "510000";
     private const string MCRangeBMax = "559999";
-    #endregion
-
-    #region VISA
     private const string VisaName = "VISA";
     private const int VisaMax = 19;
     private const int VisaMin = 16;
 
     private const string VisaRangeAMin = "400000";
     private const string VisaRangeAMax = "499999";
-    #endregion
-
-    #endregion
-
-    #region Public Static Factory Methods
     /// <summary>
     /// Creates the list of BIN rules.
     /// </summary>
@@ -154,9 +121,6 @@ public static class BINRuleFactory
 
         return ruleList;
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     /// <summary>
     /// Adds the rules for American Express cards.
     /// </summary>
@@ -323,5 +287,4 @@ public static class BINRuleFactory
             ImageData = image
         });
     }
-    #endregion
 }

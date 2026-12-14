@@ -7,8 +7,6 @@ namespace Provident.Foundations.Constants;
 /// </summary>
 public static class FoundationConstants
 {
-
-    #region Data Type Names		
     /// <summary>
     /// The <see cref="DateTimeOffset"/> data type name in lower case.
     /// </summary>
@@ -17,9 +15,6 @@ public static class FoundationConstants
     /// The <see cref="Guid"/> data type name in lower case.
     /// </summary>
     public const string DataTypeGuidLower = "guid";
-    #endregion
-
-    #region Value Constants
     /// <summary>
     /// The "NULL" text.
     /// </summary>
@@ -28,9 +23,6 @@ public static class FoundationConstants
     /// The numeric zero value.
     /// </summary>
     public const string Zero = "0";
-    #endregion
-
-    #region Gender Conversion Constants
     /// <summary>
     /// Specifies a string code for male.
     /// </summary>
@@ -51,9 +43,6 @@ public static class FoundationConstants
     /// Specifies the string text for female.
     /// </summary>
     public const string GenderFemale = "Female";
-    #endregion
-
-    #region Formatting Constants		
     /// <summary>
     /// The hexadecimal format string.
     /// </summary>
@@ -74,16 +63,10 @@ public static class FoundationConstants
     /// A general date/time format string.
     /// </summary>
     public static readonly CompositeFormat DateTimeFormat = CompositeFormat.Parse("{0:MM/dd/yyyy hh:mm tt}");
-    #endregion
-
-    #region File Description Constants
     /// <summary>
     /// The description for a generic file.
     /// </summary>
     public const string FileDescGeneric = "File";
-    #endregion
-
-    #region Registry Constants
     /// <summary>
     /// The registry sub-key value for editing a file.
     /// </summary>
@@ -96,9 +79,6 @@ public static class FoundationConstants
     /// The registry sub-key value for the location of the default icon.
     /// </summary>
     public const string RegSubKeyNameDefaultIcon = "\\DefaultIcon";
-    #endregion
-
-    #region XML Constants        
     /// <summary>
     /// The XML open bracket string.
     /// </summary>
@@ -115,5 +95,4 @@ public static class FoundationConstants
     /// The XML end tag bracket string for self-closing values.
     /// </summary>
     public const string XmlBracketShortTagEnd = "/>";
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿using System.Text;
+using System.Text;
 
 namespace Provident.Foundations.Security.Memory;
 
@@ -8,7 +8,6 @@ namespace Provident.Foundations.Security.Memory;
 /// <seealso cref="SecureMemoryItemBase{T}" />
 public sealed class SecureString : SecureMemoryItemBase<string>
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The ASCII encoding reference.
     /// </summary>
@@ -17,9 +16,6 @@ public sealed class SecureString : SecureMemoryItemBase<string>
     /// The UTF-8 encoding reference.
     /// </summary>
     private Encoding? _utfRef = Encoding.UTF8;
-    #endregion
-
-    #region Constructors		
     /// <summary>
     /// Initializes a new instance of the <see cref="SecureString"/> class.
     /// </summary>
@@ -70,9 +66,6 @@ public sealed class SecureString : SecureMemoryItemBase<string>
         _utfRef = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Gets or sets a value indicating whether this instance uses ASCII encoding.
     /// </summary>
@@ -81,9 +74,6 @@ public sealed class SecureString : SecureMemoryItemBase<string>
     ///   instance uses UTF-8 encoding.
     /// </value>
     public bool IsAscii { get; set; }
-    #endregion
-
-    #region Protected Method Overrides		
     /// <summary>
     /// Translates provided the byte array into a string value.
     /// </summary>
@@ -139,5 +129,4 @@ public sealed class SecureString : SecureMemoryItemBase<string>
             }
         }
     }
-    #endregion
 }
