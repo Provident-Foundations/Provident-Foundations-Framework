@@ -18,6 +18,7 @@ public class FoundationCompressionTests
 	[Fact]
 	public void Compress_rejects_null_input()
 	{
-		Assert.Throws<ArgumentNullException>(() => FoundationCompression.Compress((byte[])null));
+		byte[]? data = null;
+		Assert.Throws<ArgumentNullException>(() => FoundationCompression.Compress(data));
 	}
 }

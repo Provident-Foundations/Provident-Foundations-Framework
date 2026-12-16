@@ -39,7 +39,7 @@ public class DataTypeProviderTests
 	})]
 	public void TryResolveType_resolves_supported_names(string name, Type expected)
 	{
-		Assert.True(DataTypeProvider.TryResolveType(name, out Type resolvedType));
+		Assert.True(DataTypeProvider.TryResolveType(name, out var resolvedType));
 		Assert.Equal(expected, resolvedType);
 		Assert.Equal<Type>(expected, DataTypeProvider.ResolveTypeOrDefault(name));
 	}
@@ -52,7 +52,7 @@ public class DataTypeProviderTests
 	[InlineData(new object[] { "Nullable<int" })]
 	public void TryResolveType_returns_false_for_unsupported_names(string? name)
 	{
-		Assert.False(DataTypeProvider.TryResolveType(name, out Type resolvedType));
+		Assert.False(DataTypeProvider.TryResolveType(name, out var resolvedType));
 		Assert.Null(resolvedType);
 		Assert.Null(DataTypeProvider.ResolveTypeOrDefault(name));
 	}

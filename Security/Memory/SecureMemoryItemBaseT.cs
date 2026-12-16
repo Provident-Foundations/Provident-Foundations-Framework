@@ -202,9 +202,10 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
         if (_storage != null && _storageLength > 0)
         {
             Array.Clear(_storage, 0, _storageLength);
-            _storage = null;
-            _storageLength = -1;
         }
+        _storage = null;
+        _storageLength = -1;
+        _originalLength = 0;
     }
     /// <summary>
     /// Initializes this instance for use.
@@ -283,7 +284,7 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
 
                 // Try to decrypt.
                 byte[]? interimData;
-
+                
                 try
                 {
                     int length = (int)sourceStream.Length;
@@ -369,6 +370,7 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
                 MemoryStream destinationStream = new(contentToEncrypt.Length * 2);
                 CryptoStream encryptionStream = new(destinationStream, _encryptor, CryptoStreamMode.Write);
                 BinaryWriter writer = new(encryptionStream);
+                Exception? writeFailureEx = null;
 
                 try
                 {
@@ -388,13 +390,21 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
                     LogError(ex);
                     _storage = null;
                     _storageLength = -1;
+                    writeFailureEx = ex;
+                }
+                finally
+                {
+
+                    writer.Dispose();
+                    encryptionStream.Dispose();
+                    destinationStream.Dispose();
+                    Array.Clear(contentToEncrypt, 0, contentToEncrypt.Length);
                 }
 
-                // Dispose.
-                writer.Dispose();
-                encryptionStream.Dispose();
-                destinationStream.Dispose();
-                Array.Clear(contentToEncrypt, 0, contentToEncrypt.Length);
+                if (writeFailureEx != null)
+                {
+                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(writeFailureEx).Throw();
+                }
             }
         }
     }

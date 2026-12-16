@@ -203,7 +203,11 @@ public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
     /// <value>
     /// Always returns <b>null</b>.
     /// </value>
-    public byte[]? SecondaryKey { get => null; set => throw new NotImplementedException(); }
+    public byte[]? SecondaryKey
+    {
+        get => null;
+        set => throw new NotSupportedException("Secondary keys are not supported by this key store.");
+    }
 
     /// <summary>
     /// Gets the size of the byte array that contains the secondary key data.
@@ -299,7 +303,6 @@ public sealed class AesKeyStore : DisposableObjectBase, ISymmetricKeyStore
     /// A base-64 encoded string representing the byte array where the first elements contain the key data, including the secondary key data if present,
     /// and the last elements contain the initialization vector data.
     /// </returns>
-    /// <exception cref="NotImplementedException"></exception>
     public string? ConcatenateKeyIVDataAsBase64String()
     {
         string? content = null;

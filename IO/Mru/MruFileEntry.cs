@@ -72,7 +72,8 @@ public class MruFileEntry : DisposableObjectBase, IMruEntry
             }
             else
             {
-                return Path.GetFileName(FileName);
+                var separatorIndex = FileName.LastIndexOfAny(['\\', '/']);
+                return separatorIndex >= 0 ? FileName[(separatorIndex + 1)..] : FileName;
             }
         }
     }

@@ -206,7 +206,7 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
             _currentIndex = 0;
         }
 
-        return EmptyIfNull(ReadKeyByIndex(_currentIndex), KeyIVSize);
+        return ReadKeyByIndex(_currentIndex);
     }
 
     /// <summary>
@@ -277,30 +277,7 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
         // If the key data is null, return an empty array.
         keyData ??= new byte[KeyIVSize];
 
-        return keyData!;
-    }
-
-    /// <summary>
-    /// Returns a copy of the content of the original data, if present, or returns an empty array.
-    /// </summary>
-    /// <param name="originalData">
-    /// The reference to the original byte array whose contents are to be returned.
-    /// </param>
-    /// <param name="expectedSize">
-    /// An integer specifying the expected size of the returned array.
-    /// </param>
-    /// <returns>
-    /// A copy of the original byte array, if not null; otherwise, returns an empty array of the expected size.
-    /// </returns>
-    private static byte[] EmptyIfNull(byte[]? originalData, int expectedSize)
-    {
-        var data = new byte[expectedSize];
-
-        if (originalData != null)
-        {
-            Array.Copy(originalData, 0, data, 0, expectedSize);
-        }
-
-        return data;
+        // Never fall back to an all-zero key: missing key material is a hard error.
+        return keyData ?? throw new InvalidOperationException($"Key data is not available at index {index}.");
     }
 }

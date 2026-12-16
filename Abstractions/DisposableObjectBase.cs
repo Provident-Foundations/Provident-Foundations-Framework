@@ -11,10 +11,12 @@ public abstract class DisposableObjectBase : IDisposable
     /// Occurs when the instance is disposed.
     /// </summary>
     public event EventHandler? Disposed;
+
     /// <summary>
     /// Disposed flag.
     /// </summary>
     private bool _disposed;
+
     /// <summary>
     /// Initializes a new instance of the <see cref="DisposableObjectBase"/> class.
     /// </summary>
@@ -35,18 +37,28 @@ public abstract class DisposableObjectBase : IDisposable
     {
         if (!_disposed && disposing)
         {
+            _disposed = true;
             OnDisposed(EventArgs.Empty);
         }
-        _disposed = true;
-
     }
+
     /// <summary>
     /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
     /// </summary>
     public void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
+        if (_disposed)
+            return;
+
+        try
+        {
+            Dispose(true);
+        }
+        finally
+        {
+            _disposed = true;
+            GC.SuppressFinalize(this);
+        }
     }
 
     /// <summary>

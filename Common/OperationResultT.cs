@@ -16,6 +16,7 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
     public OperationResult()
     {
     }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult"/> class.
     /// </summary>
@@ -25,6 +26,7 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
     public OperationResult(bool success) : base(success, null)
     {
     }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult"/> class.
     /// </summary>
@@ -78,6 +80,7 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
         DataContent = dataContent;
         Success = true;
     }
+
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
