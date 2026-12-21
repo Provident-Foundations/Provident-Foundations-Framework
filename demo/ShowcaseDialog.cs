@@ -164,7 +164,7 @@ public sealed class ShowcaseDialog : Form
 
     private void HandleNavigationSelected(object? sender, TreeViewEventArgs e)
     {
-        if (e.Node.Tag is string pageName)
+        if (e.Node is not null && e.Node.Tag is string pageName)
         {
             ShowPage(pageName);
         }

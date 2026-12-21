@@ -12,7 +12,7 @@
 	  <Platforms>AnyCPU;x64</Platforms>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <RepositoryType>git</RepositoryType>
-	  <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+	  <WarningsAsErrors>$(WarningsAsErrors);CS1573;CS1584;CS1591;CS1712</WarningsAsErrors>
 	  <NeutralLanguage>en-US</NeutralLanguage>
 	  <TieredCompilation>true</TieredCompilation>
 	  <TieredPGO>true</TieredPGO>
@@ -20,16 +20,16 @@
 	  <PackageLicenseFile>License.txt</PackageLicenseFile>
 	  <PackageId>Provident.Foundations</PackageId>
 	  <Title>Provident.Foundations Framework</Title>
-	  <Version>11.98.5.0</Version>
-	  <FileVersion>11.98.5.0</FileVersion>
-	  <AssemblyVersion>11.98.5.0</AssemblyVersion>
+	  <Version>11.98.6.0</Version>
+	  <FileVersion>11.98.6.0</FileVersion>
+	  <AssemblyVersion>11.98.6.0</AssemblyVersion>
 	  <Authors>Sam Jones</Authors>
 	  <Product>Provident Foundations Framework</Product>
 	  <Description>A general-purpose, portable .NET class library for application development on .NET 11</Description>
 	  <Copyright>Copyright © 2024 - 2026 Provident Foundations.</Copyright>
 	  <PackageProjectUrl>https://samjones.azurewebsites.net</PackageProjectUrl>
 	  <AssemblyName>Provident.Foundations.Framework</AssemblyName>
-	  <AssemblyTitle>Provident.Foundations.Framework</AssemblyTitle>
+	  <AssemblyTitle>Provident Foundations Framework</AssemblyTitle>
 	  <RootNamespace>Provident.Foundations</RootNamespace>
 	  <ApplicationIcon>ProvidentFoundations.ico</ApplicationIcon>
 	  <PackageIcon>Nuget Package Logo For Applications.png</PackageIcon>
@@ -37,6 +37,7 @@
 	  <Company>Provident Foundations</Company>
 	  <PackageReleaseNotes>Upgrade of security classes.</PackageReleaseNotes>
 	  <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
+	  <IncludeSymbols>True</IncludeSymbols>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">

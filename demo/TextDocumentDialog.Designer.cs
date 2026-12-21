@@ -478,6 +478,7 @@
         #endregion
 
         private MenuStrip TextMainMenu;
+        /// <summary>Gets or sets the main toolbar for text-document commands.</summary>
         public ToolStrip TextMainToolbar;
         private StatusStrip TextStatus;
         private ToolStripMenuItem TextEditMenu;

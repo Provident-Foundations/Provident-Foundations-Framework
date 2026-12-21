@@ -12,6 +12,7 @@
     <ApplicationIcon>ProvidentFoundations.ico</ApplicationIcon>
     <PlatformTarget>x64</PlatformTarget>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
     <Title>Provident Framework Showcase</Title>
     <Version>11.98.4.0</Version>
     <Authors>Sam Jones</Authors>

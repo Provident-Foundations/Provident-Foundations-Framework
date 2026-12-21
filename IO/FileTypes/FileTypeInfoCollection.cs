@@ -56,7 +56,7 @@ public sealed class FileTypeInfoCollection : List<FileTypeInfo>, IDisposable
     /// <returns>
     /// The matching <see cref="FileTypeInfo"/>, if present; otherwise, <b>null</b>.
     /// </returns>
-    /// <exception cref="ObjectDisposedException"></exception>
+    /// <exception cref="ObjectDisposedException">This collection has been disposed.</exception>
     public FileTypeInfo? this[string extension]
     {
         get
