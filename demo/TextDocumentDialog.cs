@@ -175,7 +175,19 @@ namespace Provident.Foundations.Demo.UI
             if (SafeIO.FileExists(fileName))
             {
                 
-                string? data = SafeIO.ReadTextFromFile(fileName, false);
+                string data;
+                try
+                {
+                    data = File.ReadAllText(fileName);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    MessageBox.Show(ex.Message, "Unable to Open File",
+                        MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    SetPostloadState();
+                    SetState();
+                    return;
+                }
                 MainText.TextChanged -= HandleGenericChangeEvent;
 
                 MainText.Text = data;
