@@ -454,8 +454,6 @@ public sealed class ShowcaseDialog : Form
 
     private void ApplyTheme(Control parent)
     {
-        parent.BackColor = _theme.Background;
-        parent.ForeColor = _theme.Foreground;
         foreach (Control control in parent.Controls)
         {
             control.ForeColor = _theme.Foreground;
