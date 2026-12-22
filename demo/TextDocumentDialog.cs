@@ -572,6 +572,13 @@ namespace Provident.Foundations.Demo.UI
         private void FindText()
         {
             int currentIndex = MainText.SelectionStart;
+            if ((_lastSearchDown && currentIndex >= MainText.Text.Length) ||
+                (!_lastSearchDown && currentIndex == 0))
+            {
+                MessageBox.Show("There are no more results past this point.", "Text Not Found",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
             if (_lastSearchDown)
             {
                 if (_lastMatchCase)
