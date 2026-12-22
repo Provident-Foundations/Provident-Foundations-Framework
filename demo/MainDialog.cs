@@ -383,6 +383,9 @@ public partial class MainDialog : Form
     {
         if (dialog is not null)
         {
+            dialog.FormClosed -= HandleMdiChildClosed;
+            dialog.WindowMaximized -= HandleMdiChildMaximized;
+            dialog.WindowNotMaximized -= HandleMdiChildNotMaximized;
             dialog.FormClosed += HandleMdiChildClosed;
             dialog.WindowMaximized += HandleMdiChildMaximized;
             dialog.WindowNotMaximized += HandleMdiChildNotMaximized;

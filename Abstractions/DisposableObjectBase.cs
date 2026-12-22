@@ -50,15 +50,9 @@ public abstract class DisposableObjectBase : IDisposable
         if (_disposed)
             return;
 
-        try
-        {
-            Dispose(true);
-        }
-        finally
-        {
-            _disposed = true;
-            GC.SuppressFinalize(this);
-        }
+        Dispose(true);
+        _disposed = true;
+        GC.SuppressFinalize(this);
     }
 
     /// <summary>

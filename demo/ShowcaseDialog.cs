@@ -454,8 +454,6 @@ public sealed class ShowcaseDialog : Form
 
     private void ApplyTheme(Control parent)
     {
-        parent.BackColor = _theme.Background;
-        parent.ForeColor = _theme.Foreground;
         foreach (Control control in parent.Controls)
         {
             control.ForeColor = _theme.Foreground;
@@ -591,6 +589,7 @@ public sealed class ShowcaseDialog : Form
                 customer.Phone = fields[4].Text.Trim();
                 customer.Notes = fields[5].Text.Trim();
                 if (existing is null) _data.Customers.Add(customer);
+                _data.Customers.ResetBindings();
                 RefreshCustomerGrid();
                 UpdateCurrentPage();
                 AddLog($"Customer {customer.FullName} saved.");
@@ -766,6 +765,14 @@ public sealed class ShowcaseDialog : Form
                 continue;
             }
             var invoice = existing ?? new ShowcaseInvoice { Date = DateTime.Today };
+            if (existing is not null)
+            {
+                foreach (var payment in _data.Payments.Where(item => item.Reference.Equals(invoice.InvoiceNumber, StringComparison.OrdinalIgnoreCase)))
+                {
+                    payment.Reference = invoiceNumber;
+                    payment.Customer = customer;
+                }
+            }
             invoice.Customer = customer;
             invoice.InvoiceNumber = invoiceNumber;
             invoice.Total = total;

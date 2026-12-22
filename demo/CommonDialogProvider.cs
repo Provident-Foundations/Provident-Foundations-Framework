@@ -13,7 +13,7 @@ public static class CommonDialogProvider
     /// <summary>
     /// The file filter string for text files.
     /// </summary>
-    private const string FilterTextFiles = "Text Files (*.txt)|*.txt|Markdown Files (*.md)|*.md|All Files (*.*)|*.*\"";
+    private const string FilterTextFiles = "Text Files (*.txt)|*.txt|Markdown Files (*.md)|*.md|All Files (*.*)|*.*";
     /// <summary>
     /// The title for an open text file dialog.
     /// </summary>

@@ -492,11 +492,7 @@ namespace Provident.Foundations.Demo.UI
 
                 if (result == DialogResult.Yes)
                 {
-                    if (_fileName is null)
-                    {
-                        SaveAs();
-                        canClose = _saved;
-                    }
+                    canClose = _fileName is null ? SaveAs() : Save();
                 }
                 else if (result == DialogResult.Cancel)
                 {
@@ -572,6 +568,13 @@ namespace Provident.Foundations.Demo.UI
         private void FindText()
         {
             int currentIndex = MainText.SelectionStart;
+            if ((_lastSearchDown && currentIndex >= MainText.Text.Length) ||
+                (!_lastSearchDown && currentIndex == 0))
+            {
+                MessageBox.Show("There are no more results past this point.", "Text Not Found",
+                    MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+                return;
+            }
             if (_lastSearchDown)
             {
                 if (_lastMatchCase)
