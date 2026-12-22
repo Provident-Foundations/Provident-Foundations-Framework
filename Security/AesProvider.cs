@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.Logging;
 using Provident.Foundations.Utility;
 using System.Security.Cryptography;
@@ -11,14 +11,10 @@ namespace Provident.Foundations.Security;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class AesProvider : LoggableBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The AES (Cryptography Next Generation) provider instance to use.
     /// </summary>
     private Aes? _provider;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="AesProvider"/> class.
     /// </summary>
@@ -48,9 +44,6 @@ public sealed class AesProvider : LoggableBase
         _provider = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Cryptographic Methods / Functions
     /// <summary>
     /// Attempts to decrypt the provided data.
     /// </summary>
@@ -148,9 +141,6 @@ public sealed class AesProvider : LoggableBase
         }
         return result;
     }
-    #endregion
-
-    #region Public Key-Related Methods / Functions
     /// <summary>
     /// Gets the AES initialization vector value for exporting to another client or consumer.
     /// </summary>
@@ -341,5 +331,4 @@ public sealed class AesProvider : LoggableBase
             CryptoUtil.SecureClear(iv);
         }
     }
-    #endregion
 }

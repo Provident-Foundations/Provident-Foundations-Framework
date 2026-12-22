@@ -10,7 +10,6 @@ namespace Provident.Foundations.Logging;
 /// </summary>
 public class TextLog : DisposableObjectBase, ILogger
 {
-    #region Private Member Declarations
     /// <summary>
     /// The thread synchronization object used to ensure that log entries are written to the file in a thread-safe manner.
     /// </summary>
@@ -57,9 +56,6 @@ public class TextLog : DisposableObjectBase, ILogger
     /// The text writer to use.
     /// </summary>
     private TextWriter? _writer;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="TextFileLog"/> class with the specified log file name.
     /// </summary>
@@ -95,9 +91,6 @@ public class TextLog : DisposableObjectBase, ILogger
         _destinationStream = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets a value indicating whether the log can write to the destination stream.
     /// </summary>
@@ -222,9 +215,6 @@ public class TextLog : DisposableObjectBase, ILogger
     /// <b>true</b> to write <see cref="LogLevel.Warning"/> messages; otherwise, <b>false</b>.
     /// </value>
     public bool WarningEnabled { get => _warningEnabled; set => _warningEnabled = value; }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Begins a logical operation scope.
     /// </summary>
@@ -309,9 +299,6 @@ public class TextLog : DisposableObjectBase, ILogger
             }
         }
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Creates the file stream and writer instances.
     /// </summary>
@@ -402,5 +389,4 @@ public class TextLog : DisposableObjectBase, ILogger
             }
         }
     }
-    #endregion
 }

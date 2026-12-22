@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 
 namespace Provident.Foundations.IO.Mru;
 
@@ -9,7 +9,6 @@ namespace Provident.Foundations.IO.Mru;
 /// <seealso cref="IMruEntry" />
 public class MruFileEntry : DisposableObjectBase, IMruEntry
 {
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="MruFileEntry"/> class.
     /// </summary>
@@ -35,9 +34,6 @@ public class MruFileEntry : DisposableObjectBase, IMruEntry
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties    
     /// <summary>
     /// Gets or sets the ID assigned to the instance.
     /// </summary>
@@ -76,7 +72,8 @@ public class MruFileEntry : DisposableObjectBase, IMruEntry
             }
             else
             {
-                return Path.GetFileName(FileName);
+                var separatorIndex = FileName.LastIndexOfAny(['\\', '/']);
+                return separatorIndex >= 0 ? FileName[(separatorIndex + 1)..] : FileName;
             }
         }
     }
@@ -99,9 +96,6 @@ public class MruFileEntry : DisposableObjectBase, IMruEntry
     /// An integer containing a value related to permissions, or zero (0) if not used.
     /// </value>
     public int Permissions { get; set; }
-    #endregion
-
-    #region Public Methods / Functions    
     /// <summary>
     /// Loads the content of the instance from the provided data sourrce.
     /// </summary>
@@ -127,5 +121,4 @@ public class MruFileEntry : DisposableObjectBase, IMruEntry
         writer.WriteNullable(MruData);
         writer.Write(Permissions);
     }
-    #endregion
 }

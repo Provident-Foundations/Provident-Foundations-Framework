@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO.FileTypes;
+namespace Provident.Foundations.IO.FileTypes;
 
 /// <summary>
 /// Provides the signature definition for classes that provide the list of file type information based on the 

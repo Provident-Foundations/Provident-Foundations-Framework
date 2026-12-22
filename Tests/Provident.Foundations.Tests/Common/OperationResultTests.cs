@@ -20,7 +20,7 @@ public class OperationResultTests
 		Assert.Equal("could not complete", operationResult2.Message);
 		Assert.False(operationResult2.Success);
 		Assert.Same(ex, operationResult2.FirstException);
-		Assert.Equal("diagnostic", Assert.Single(operationResult.Messages));
+		Assert.Equal("diagnostic", Assert.Single(operationResult.Messages!));
 	}
 
 	[Fact]

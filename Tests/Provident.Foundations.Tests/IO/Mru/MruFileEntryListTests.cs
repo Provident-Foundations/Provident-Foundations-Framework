@@ -52,7 +52,8 @@ public class MruFileEntryListTests
 		MruFileEntryList entries = new MruFileEntryList();
 		Assert.Throws<ArgumentException>(delegate
 		{
-			entries.PopulateFromStream(null);
+			Stream? nullStream = null;
+			entries.PopulateFromStream(nullStream);
 		});
 	}
 }

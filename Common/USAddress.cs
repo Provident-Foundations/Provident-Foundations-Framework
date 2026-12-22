@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Constants;
 using Provident.Foundations.Extensions;
 using System.Text;
@@ -11,7 +11,6 @@ namespace Provident.Foundations.Common;
 /// <seealso cref="IStandardPostalAddress" />
 public sealed class USAddress : DisposableObjectBase, IStandardPostalAddress
 {
-    #region Dispose Method		
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -30,9 +29,6 @@ public sealed class USAddress : DisposableObjectBase, IStandardPostalAddress
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Gets or sets the content of the first address line.
     /// </summary>
@@ -117,9 +113,6 @@ public sealed class USAddress : DisposableObjectBase, IStandardPostalAddress
                 char.IsNumber(ZipPlus4[2]) &&
                 char.IsNumber(ZipPlus4[3])
                 ;
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Converts to string.
     /// </summary>
@@ -177,5 +170,4 @@ public sealed class USAddress : DisposableObjectBase, IStandardPostalAddress
 
         return addressBuilder.ToString() + cityStateZipBuilder.ToString().Trim();
     }
-    #endregion
 }

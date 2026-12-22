@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Networking.Events.Delegates;
+namespace Provident.Foundations.Networking.Events.Delegates;
 
 /// <summary>
 /// Provides a delegate definition for socket error-related events.

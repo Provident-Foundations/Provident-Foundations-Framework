@@ -13,7 +13,6 @@ namespace Provident.Foundations.Abstractions.Repository;
 /// </param>
 public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, IRepository
 {
-    #region Public Events         
     /// <summary>
     /// Occurs when an asynchronous query is started.
     /// </summary>
@@ -22,9 +21,6 @@ public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, I
     /// Occurs when an asynchronous query is completed.
     /// </summary>
     public event StringEventHandler? AsyncQueryCompleted;
-    #endregion
-
-    #region Private Member Declarations
     /// <summary>
     /// The logger instance.
     /// </summary>
@@ -42,9 +38,6 @@ public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, I
     /// The cancellation token source used to cancel asynchronous operations.
     /// </summary>
     private CancellationTokenSource? _cancelSource = new();
-    #endregion
-
-    #region Event Methods
     /// <summary>
     /// Called when a remote query starts to raise the <see cref="AsyncQueryStarted"/> event.
     /// </summary>
@@ -89,9 +82,6 @@ public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, I
             _logger?.LogError(ex, "Implementation of AsyncQueryCompleted event handler threw an exception.");
         }
     }
-    #endregion
-
-    #region Dispose Method		
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -108,9 +98,6 @@ public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, I
         LastOperationError = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the cancellation token used to cancel asynchronous operations.
     /// </summary>
@@ -150,9 +137,6 @@ public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, I
     /// An integer indicating the number of async queries that are currently executing.
     /// </value>
     public virtual int QueriesRunning => _queriesRunning;
-    #endregion
-
-    #region Logging Exceptions
     /// <summary>
     /// Records, logs, or otherwise stores the exception information when an exception is caught.
     /// </summary>
@@ -165,5 +149,4 @@ public abstract class RepositoryBase(ILogger? logger) : ExceptionTrackingBase, I
         LastOperationError = ex.Message;
         _logger?.LogError(ex, "{ErrorMessage}", ex.Message);
     }
-    #endregion
 }

@@ -7,7 +7,6 @@ namespace Provident.Foundations.Common;
 /// </summary>
 public class OperationResult<T> : OperationResult, IOperationResult<T>
 {
-    #region Constructor(s)
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult{T}" /> class.
     /// </summary>
@@ -17,6 +16,7 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
     public OperationResult()
     {
     }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult"/> class.
     /// </summary>
@@ -26,6 +26,7 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
     public OperationResult(bool success) : base(success, null)
     {
     }
+
     /// <summary>
     /// Initializes a new instance of the <see cref="OperationResult"/> class.
     /// </summary>
@@ -79,6 +80,7 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
         DataContent = dataContent;
         Success = true;
     }
+
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -89,7 +91,6 @@ public class OperationResult<T> : OperationResult, IOperationResult<T>
         DataContent = default;
         base.Dispose(disposing);
     }
-    #endregion
 
     /// <summary>
     /// Gets or sets the content of the data to be returned from a

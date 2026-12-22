@@ -7,7 +7,6 @@ namespace Provident.Foundations.Extensions;
 /// </summary>
 public static class ListExtensions
 {
-    #region Public Static Methods / Functions
     /// <summary>
     /// Gets a value indicating whether the specified list is null or empty.
     /// </summary>
@@ -22,5 +21,4 @@ public static class ListExtensions
     {
         return listToCheck == null || listToCheck.Count == 0;
     }
-    #endregion
 }

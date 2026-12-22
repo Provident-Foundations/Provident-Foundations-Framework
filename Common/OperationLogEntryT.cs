@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Logging;
 using Provident.Foundations.Abstractions;
 using Provident.Foundations.Collections;
 

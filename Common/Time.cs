@@ -19,9 +19,6 @@ namespace Provident.Foundations.Common;
 [StructLayout(LayoutKind.Sequential)]
 public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
 {
-    #region Private Member Declarations
-
-    #region Private Constants
     /// <summary>
     /// The seconds per minute.
     /// </summary>
@@ -66,15 +63,11 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
     /// The time component delimiter, as used in the EU.
     /// </summary>
     private const string DelimiterEU = ".";
-    #endregion
 
     /// <summary>
     /// The number of seconds being represented.  Everything else operates of this one variable.
     /// </summary>
     private readonly int _timeData;
-    #endregion
-
-    #region Constructor(s)
     /// <summary>
     /// Initializes a new instance of the <see cref="Time"/> structure.
     /// </summary>
@@ -115,9 +108,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
     {
         _timeData = CalculateSeconds(hour, minute, seconds);
     }
-    #endregion
-
-    #region Public Static Fields
     /// <summary>
     /// Gets the minimum possible <see cref="Time"/> value.
     /// </summary>
@@ -140,10 +130,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
             return new Time(dt.Hour, dt.Minute, dt.Second);
         }
     }
-
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the hour value of the time component.
     /// </summary>
@@ -172,9 +158,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
     /// The number of total seconds in the current <see cref="Time"/> structure.
     /// </value>
     public readonly int TotalSeconds => _timeData;
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds the specified number of hours to the current time value.
     /// </summary>
@@ -426,9 +409,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
     {
         return ToDate(DateTime.Now).ToString(formatString, CultureInfo.CurrentCulture);
     }
-    #endregion
-
-    #region Operators
     /// <summary>
     /// Implements the less than operator.
     /// </summary>
@@ -481,9 +461,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
     {
         return leftTime.TotalSeconds >= rightTime.TotalSeconds;
     }
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>
     /// Creates and returns the <see cref="Time"/> component from the specified <see cref="DateTime"/>.
     /// </summary>
@@ -621,9 +598,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
     {
         return hour < 12 ? "AM" : "PM";
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Calculates the total number of seconds in the specified time after adjusting
     /// the specified parameters to fit within the correct boundaries.
@@ -687,9 +661,6 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
             return totalSeconds < 0 ? 0 : totalSeconds;
         }
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     /// <summary>
     /// Determines whether the specified string only contains numbers.
     /// </summary>
@@ -929,5 +900,4 @@ public readonly struct Time : IComparable, IComparable<Time>, IEquatable<Time>
 
         return new Time(hourValue, minValue, secValue);
     }
-    #endregion
 }

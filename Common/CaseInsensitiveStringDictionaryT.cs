@@ -12,7 +12,6 @@ namespace Provident.Foundations.Common;
 /// </typeparam>
 public class CaseInsensitiveStringDictionary<T> : DisposableObjectBase, IDictionary<string, T>
 {
-    #region Private Member Declarations
     /// <summary>
     /// The main dictionary container.
     /// </summary>
@@ -21,9 +20,6 @@ public class CaseInsensitiveStringDictionary<T> : DisposableObjectBase, IDiction
     /// The original key list.
     /// </summary>
     private List<string>? _originalKeys;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="CaseInsensitiveStringDictionary{T}"/> class.
     /// </summary>
@@ -54,9 +50,6 @@ public class CaseInsensitiveStringDictionary<T> : DisposableObjectBase, IDiction
         _container = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the number of elements contained in the <see cref="CaseInsensitiveStringDictionary{T}"/>.
     /// </summary>
@@ -127,10 +120,6 @@ public class CaseInsensitiveStringDictionary<T> : DisposableObjectBase, IDiction
     /// An <see cref="ICollection{T}"/> containing the values in the object that implements <see cref="CaseInsensitiveStringDictionary{T}" />.
     /// </returns>
     public ICollection<T> Values => _container == null ? [] : _container.Values;
-
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds an element with the provided key and value to the <see cref="CaseInsensitiveStringDictionary{T}" />.
     /// </summary>
@@ -321,5 +310,4 @@ public class CaseInsensitiveStringDictionary<T> : DisposableObjectBase, IDiction
 
         return success;
     }
-    #endregion
 }

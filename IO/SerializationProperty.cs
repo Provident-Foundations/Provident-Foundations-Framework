@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Constants;
 using Provident.Foundations.Utility;
 using System.Reflection;
@@ -11,7 +11,6 @@ namespace Provident.Foundations.IO;
 /// <seealso cref="BinarySerializationReader{T}"/>
 public sealed class SerializationProperty : DisposableObjectBase
 {
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="SerializationProperty"/> class.
     /// </summary>
@@ -38,9 +37,6 @@ public sealed class SerializationProperty : DisposableObjectBase
         PropertyType = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the name of the data type.
     /// </summary>
@@ -70,9 +66,6 @@ public sealed class SerializationProperty : DisposableObjectBase
     /// The <see cref="Type"/> of the property.
     /// </value>
     public Type? PropertyType { get; private set; }
-    #endregion
-
-    #region Private Methods / Functions		
     /// <summary>
     /// Parses the provided string into a property definition.
     /// </summary>
@@ -94,5 +87,4 @@ public sealed class SerializationProperty : DisposableObjectBase
             PropertyType = DataTypeProvider.ResolveTypeOrDefault(DataType);
         }
     }
-    #endregion
 }

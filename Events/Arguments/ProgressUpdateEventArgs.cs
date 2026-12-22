@@ -1,11 +1,10 @@
-﻿namespace Provident.Foundations.Events.Arguments;
+namespace Provident.Foundations.Events.Arguments;
 
 /// <summary>
 /// Provides event arguments for UI progress update events.
 /// </summary>
 public sealed class ProgressUpdateEventArgs : EventArgs
 {
-    #region Constructor / Destructor Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="ProgressUpdateEventArgs"/> class.
     /// </summary>
@@ -73,9 +72,6 @@ public sealed class ProgressUpdateEventArgs : EventArgs
         SubStatus = null;
         Status = null;
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the current operation status.
     /// </summary>
@@ -97,5 +93,4 @@ public sealed class ProgressUpdateEventArgs : EventArgs
     /// An integer value indicating the current completion percentage.
     /// </value>
     public int PercentDone { get; set; }
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Enumerations;
+namespace Provident.Foundations.Enumerations;
 
 /// <summary>
 /// Represents the days of the week, in a bitwise combination.

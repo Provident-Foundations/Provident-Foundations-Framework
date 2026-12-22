@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Events.Arguments;
+namespace Provident.Foundations.Events.Arguments;
 
 /// <summary>
 /// Provides event arguments events that communicate exceptions.
@@ -14,7 +14,6 @@
 /// </param>
 public sealed class ExceptionEventArgs(Exception? exception, string? errorMessage) : EventArgs
 {
-    #region Constructor / Destructor Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="ExceptionEventArgs"/> class.
     /// </summary>
@@ -54,9 +53,6 @@ public sealed class ExceptionEventArgs(Exception? exception, string? errorMessag
         ErrorMessage = null;
         Exception = null;
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the current error message.
     /// </summary>
@@ -71,5 +67,4 @@ public sealed class ExceptionEventArgs(Exception? exception, string? errorMessag
     /// An <see cref="Exception"/> reference, or <b>null</b> if not supplied.
     /// </value>
     public Exception? Exception { get; set; } = exception;
-    #endregion
 }

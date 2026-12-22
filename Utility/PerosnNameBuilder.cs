@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Constants;
 using Provident.Foundations.Extensions;
 using System.Text;
@@ -11,7 +11,6 @@ namespace Provident.Foundations.Utility;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class PersonNameBuilder : DisposableObjectBase
 {
-    #region Private Member Declarations        
     /// <summary>
     /// The name prefix.
     /// </summary>
@@ -32,9 +31,6 @@ public sealed class PersonNameBuilder : DisposableObjectBase
     /// The name suffix.
     /// </summary>
     private string? _suffix;
-    #endregion
-
-    #region Constructor / Dispose Methods        
     /// <summary>
     /// Initializes a new instance of the <see cref="PersonNameBuilder"/> class.
     /// </summary>
@@ -97,9 +93,6 @@ public sealed class PersonNameBuilder : DisposableObjectBase
         _suffix = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties        
     /// <summary>
     /// Gets or sets the first name value.
     /// </summary>
@@ -168,10 +161,6 @@ public sealed class PersonNameBuilder : DisposableObjectBase
         get => _suffix;
         set => _suffix = value;
     }
-
-    #endregion
-
-    #region Public Methods / Functions        
     /// <summary>
     /// Converts to string.
     /// </summary>
@@ -234,9 +223,6 @@ public sealed class PersonNameBuilder : DisposableObjectBase
 
         return builder.ToString();
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Parses the specified original value into a name value.
     /// </summary>
@@ -282,5 +268,4 @@ public sealed class PersonNameBuilder : DisposableObjectBase
                 break;
         }
     }
-    #endregion
 }

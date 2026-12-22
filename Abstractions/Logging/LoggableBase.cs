@@ -7,14 +7,10 @@ namespace Provident.Foundations.Abstractions.Logging;
 /// </summary>
 public abstract class LoggableBase : PropertyAwareBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The logger instance to use.
     /// </summary>
     private ILogger? _logger;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="LoggableBase"/> class.
     /// </summary>
@@ -44,9 +40,6 @@ public abstract class LoggableBase : PropertyAwareBase
         _logger = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Log Methods
     /// <summary>
     /// Formats and writes a critical log message.
     /// </summary>
@@ -283,5 +276,4 @@ public abstract class LoggableBase : PropertyAwareBase
             _logger?.LogWarning("{Message}", message);
         }
     }
-    #endregion
 }

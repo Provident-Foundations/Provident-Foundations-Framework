@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.States;
+namespace Provident.Foundations.States;
 
 /// <summary>
 /// Contains a list of the US State definitions.

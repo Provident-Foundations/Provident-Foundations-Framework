@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Utility;
+using Provident.Foundations.Utility;
 using System.Security.Cryptography;
 
 namespace Provident.Foundations.Security;

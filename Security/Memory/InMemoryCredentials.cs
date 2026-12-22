@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using System.Text;
 
 namespace Provident.Foundations.Security.Memory;
@@ -9,7 +9,6 @@ namespace Provident.Foundations.Security.Memory;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class InMemoryCredentials : DisposableObjectBase, ICloneable
 {
-    #region Private Member Declarations
     /// <summary>
     /// The user identifier stored as a secure string.
     /// </summary>
@@ -40,9 +39,6 @@ public sealed class InMemoryCredentials : DisposableObjectBase, ICloneable
     /// </summary>
     private SecureByteArray? _tertiaryKey;
     private SecureByteArray? _tertiaryIV;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="InMemoryCredentials"/> class.
     /// </summary>
@@ -128,9 +124,6 @@ public sealed class InMemoryCredentials : DisposableObjectBase, ICloneable
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the user ID value.
     /// </summary>
@@ -185,9 +178,6 @@ public sealed class InMemoryCredentials : DisposableObjectBase, ICloneable
 
         }
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Creates a new object that is a copy of the current instance.
     /// </summary>
@@ -271,9 +261,6 @@ public sealed class InMemoryCredentials : DisposableObjectBase, ICloneable
         Array.Clear(saltValueTertiary, 0, saltValueTertiary.Length);
 
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Encodes the string as a byte array.
     /// </summary>
@@ -383,5 +370,4 @@ public sealed class InMemoryCredentials : DisposableObjectBase, ICloneable
         }
         return clearValue;
     }
-    #endregion
 }

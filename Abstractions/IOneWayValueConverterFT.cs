@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Abstractions;
+namespace Provident.Foundations.Abstractions;
 
 /// <summary>
 /// Provides a signature definition for types that convert one type to another, in

@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Security.Memory;
 using System.Runtime.Versioning;
 using System.Security.Cryptography;
@@ -13,7 +13,6 @@ namespace Provident.Foundations.Security;
 [SupportedOSPlatform("Windows")]
 public sealed class RsaKeyStore : DisposableObjectBase, ICloneable
 {
-    #region Private Member Declarations
     /// <summary>
     /// The byte array containing the original key.
     /// </summary>
@@ -23,9 +22,6 @@ public sealed class RsaKeyStore : DisposableObjectBase, ICloneable
     /// The key instance.
     /// </summary>
     private CngKey? _key;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="RsaKeyStore"/> class.
     /// </summary>
@@ -68,9 +64,6 @@ public sealed class RsaKeyStore : DisposableObjectBase, ICloneable
         ClearKeyMemory();
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the reference to the CNG key instance.
     /// </summary>
@@ -78,9 +71,6 @@ public sealed class RsaKeyStore : DisposableObjectBase, ICloneable
     /// The <see cref="CngKey"/> instance.
     /// </value>
     public CngKey? Key => _key;
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Clears the byte arrays, erasing the key data memory content.
     /// </summary>
@@ -194,5 +184,4 @@ public sealed class RsaKeyStore : DisposableObjectBase, ICloneable
             Array.Clear(data, 0, data.Length);
         }
     }
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Utility;
+using Provident.Foundations.Utility;
 
 namespace Provident.Foundations.Extensions;
 
@@ -7,7 +7,6 @@ namespace Provident.Foundations.Extensions;
 /// </summary>
 public static class TimeSpanExtensions
 {
-    #region Private Constants
     /// <summary>
     /// The day text.
     /// </summary>
@@ -24,9 +23,6 @@ public static class TimeSpanExtensions
     /// The plural "s" value.
     /// </summary>
     private const string PluralS = "s";
-    #endregion
-
-    #region TimeSpan Extension Methods
     /// <summary>
     /// Translates the specified <see cref="TimeSpan"/> to an English string.
     /// </summary>
@@ -59,5 +55,4 @@ public static class TimeSpanExtensions
 
         return GeneralUtils.EnglishStringAppend([days, hours, minutes]);
     }
-    #endregion
 }

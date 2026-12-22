@@ -3,6 +3,7 @@
   <PropertyGroup>
     <TargetFramework>net11.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
+    <Features>runtime-async=on</Features>
     <Nullable>enable</Nullable>
 	  <PlatformTarget>x64</PlatformTarget>
 	  <GenerateDocumentationFile>True</GenerateDocumentationFile>
@@ -11,7 +12,7 @@
 	  <Platforms>AnyCPU;x64</Platforms>
 	  <PackageReadmeFile>README.md</PackageReadmeFile>
 	  <RepositoryType>git</RepositoryType>
-	  <WarningsAsErrors>$(WarningsAsErrors);CS1591</WarningsAsErrors>
+	  <WarningsAsErrors>$(WarningsAsErrors);CS1573;CS1584;CS1591;CS1712</WarningsAsErrors>
 	  <NeutralLanguage>en-US</NeutralLanguage>
 	  <TieredCompilation>true</TieredCompilation>
 	  <TieredPGO>true</TieredPGO>
@@ -19,16 +20,16 @@
 	  <PackageLicenseFile>License.txt</PackageLicenseFile>
 	  <PackageId>Provident.Foundations</PackageId>
 	  <Title>Provident.Foundations Framework</Title>
-	  <Version>11.98.4.0</Version>
-	  <FileVersion>11.98.4.0</FileVersion>
-	  <AssemblyVersion>11.98.4.0</AssemblyVersion>
+	  <Version>11.98.7.0</Version>
+	  <FileVersion>11.98.7.0</FileVersion>
+	  <AssemblyVersion>11.98.7.0</AssemblyVersion>
 	  <Authors>Sam Jones</Authors>
 	  <Product>Provident Foundations Framework</Product>
 	  <Description>A general-purpose, portable .NET class library for application development on .NET 11</Description>
 	  <Copyright>Copyright © 2024 - 2026 Provident Foundations.</Copyright>
 	  <PackageProjectUrl>https://samjones.azurewebsites.net</PackageProjectUrl>
 	  <AssemblyName>Provident.Foundations.Framework</AssemblyName>
-	  <AssemblyTitle>Provident.Foundations.Framework</AssemblyTitle>
+	  <AssemblyTitle>Provident Foundations Framework</AssemblyTitle>
 	  <RootNamespace>Provident.Foundations</RootNamespace>
 	  <ApplicationIcon>ProvidentFoundations.ico</ApplicationIcon>
 	  <PackageIcon>Nuget Package Logo For Applications.png</PackageIcon>
@@ -36,14 +37,7 @@
 	  <Company>Provident Foundations</Company>
 	  <PackageReleaseNotes>Upgrade of security classes.</PackageReleaseNotes>
 	  <EnforceCodeStyleInBuild>True</EnforceCodeStyleInBuild>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
-  </PropertyGroup>
-
-  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
-    <CheckForOverflowUnderflow>True</CheckForOverflowUnderflow>
+	  <IncludeSymbols>True</IncludeSymbols>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
@@ -55,25 +49,25 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="Mvvm\**" />
-    <Compile Remove="Resources\**" />
     <Compile Remove="demo\**" />
+    <Compile Remove="session-state\**" />
     <Compile Remove="Tests\**" />
+    <EmbeddedResource Remove="demo\**" />
     <EmbeddedResource Remove="Mvvm\**" />
     <EmbeddedResource Remove="Resources\**" />
+    <EmbeddedResource Remove="session-state\**" />
     <EmbeddedResource Remove="Tests\**" />
     <Content Remove="Tests\**" />
+    <None Remove="demo\**" />
     <None Remove="Mvvm\**" />
     <None Remove="Resources\**" />
+    <None Remove="session-state\**" />
     <None Remove="Tests\**" />
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Isopoh.Cryptography.Argon2" Version="2.0.0" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Content Include="ProvidentFoundations.ico" />
+    <PackageReference Include="System.Resources.Extensions" Version="11.0.1" />
   </ItemGroup>
 
   <ItemGroup>
@@ -83,6 +77,5 @@
     </None>
 	<None Include="License.txt" Pack="true" PackagePath="\" />
 	<None Include="README.md" Pack="true" PackagePath="\" />
-	<None Include="session-state\SecurityUpgradeSmoke.csproj" />
   </ItemGroup>
 </Project>

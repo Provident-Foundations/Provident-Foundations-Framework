@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Events.Arguments;
+using Provident.Foundations.Events.Arguments;
 
 namespace Provident.Foundations.Events.Delegates;
 

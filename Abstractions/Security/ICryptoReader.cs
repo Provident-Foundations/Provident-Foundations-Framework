@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Abstractions.Security;
+namespace Provident.Foundations.Abstractions.Security;
 
 /// <summary>
 /// Provides the signature definition for classes to read data streams from encrypted content.

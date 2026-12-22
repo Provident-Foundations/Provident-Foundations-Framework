@@ -23,7 +23,7 @@ internal static class EvenOddBits
             var low = Unzip[source[2 * index]];
             var high = Unzip[source[2 * index + 1]];
 
-            destination[index] = (byte)((low & 0x0F) | (high << 4));
+            destination[index] = (byte)((low & 0x0F) | ((high << 4) & 0xF0));
             destination[halfLength + index] = (byte)((low >> 4) | (high & 0xF0));
         }
     }

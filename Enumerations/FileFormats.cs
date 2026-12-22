@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Enumerations;
+namespace Provident.Foundations.Enumerations;
 
 /// <summary>
 /// Lists the types of file formats that are known, used or supported in the shared library.
@@ -9,8 +9,6 @@ public enum FileFormats
     /// Indicates the file format is not specified.
     /// </summary>
     NotSpecified = 0,
-
-    #region MS Office Document Types		
     /// <summary>
     /// Indicates a legacy MS Excel spreadsheet (.XLS).
     /// </summary>
@@ -91,9 +89,6 @@ public enum FileFormats
     /// Indicates an MS XML Paper Specification file (.XPS),
     /// </summary>
     Xps,
-    #endregion
-
-    #region Text File Types		
     /// <summary>
     /// Indicates a comma-separated value text file (.CSV).
     /// </summary>
@@ -110,9 +105,6 @@ public enum FileFormats
     /// Indicates a standard text file (.TXT).
     /// </summary>
     TextFile,
-    #endregion
-
-    #region Executable and OS File Types		
     /// <summary>
     /// Indicates a batch file (.BAT).
     /// </summary>
@@ -165,9 +157,6 @@ public enum FileFormats
     /// Indicates a Windows/Microsoft Installer file (.MSI).
     /// </summary>
     WindowsInstallerFile,
-    #endregion
-
-    #region Common Image Files		
     /// <summary>
     /// Indicates a bitmap image file (.BMP).
     /// </summary>
@@ -208,9 +197,6 @@ public enum FileFormats
     /// Indicates a Windows Icon image file (.ICO).
     /// </summary>
     WindowsIcon,
-    #endregion
-
-    #region Common Video Files		
     /// <summary>
     /// Indicates a video file (.MOV).
     /// </summary>
@@ -239,9 +225,6 @@ public enum FileFormats
     /// Indicates a Windows Movie file (.WMV).
     /// </summary>
     WindowsMovieFile,
-    #endregion
-
-    #region Common Compressed Data File Types		
     /// <summary>
     /// Indicates a cabinet compression archive file (.CAB).
     /// </summary>
@@ -262,9 +245,6 @@ public enum FileFormats
     /// Indicates a TAR+GZIP compression archive file (.TAR.GZ).
     /// </summary>
     TarGZip,
-    #endregion
-
-    #region Common Coding File Types		
     /// <summary>
     /// Indicates an ASP .NET page definition. (.ASPX).
     /// </summary>
@@ -353,9 +333,6 @@ public enum FileFormats
     /// Indicates an Extensible Markup Language file. (.XML).
     /// </summary>
     XmlFile,
-    #endregion
-
-    #region Common Generic File Types		
     /// <summary>
     /// Indicates a binary data file (.BIN).
     /// </summary>
@@ -400,5 +377,4 @@ public enum FileFormats
     /// Indicates a general temporary file (.TMP).
     /// </summary>
     TemporaryFile
-    #endregion
 }

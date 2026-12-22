@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Abstractions.Security;
+namespace Provident.Foundations.Abstractions.Security;
 
 /// <summary>
 /// Provides the signature definition for a cryptographic Key table.
@@ -6,7 +6,6 @@
 /// <seealso cref="IDisposable" />
 public interface IKeyTable : IDisposable
 {
-    #region Properties		
     /// <summary>
     /// Gets the primary key data.
     /// </summary>
@@ -52,9 +51,6 @@ public interface IKeyTable : IDisposable
     /// A byte array containing the senary (6th) key data.
     /// </value>
     byte[] Senary { get; }
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Clears the key data from memory.
     /// </summary>
@@ -76,5 +72,4 @@ public interface IKeyTable : IDisposable
     /// A byte array containing the key data.
     /// </returns>
     byte[] NextKeyValue();
-    #endregion
 }

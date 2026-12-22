@@ -8,7 +8,6 @@ namespace Provident.Foundations.Abstractions.Repository;
 /// </summary>
 public interface IRepository : IExceptionTracking
 {
-    #region Public Events         
     /// <summary>
     /// Occurs when an asynchronous query is started.
     /// </summary>
@@ -17,9 +16,6 @@ public interface IRepository : IExceptionTracking
     /// Occurs when an asynchronous query is completed.
     /// </summary>
     event StringEventHandler? AsyncQueryCompleted;
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the cancellation token used to cancel asynchronous operations.
     /// </summary>
@@ -52,9 +48,6 @@ public interface IRepository : IExceptionTracking
     /// An integer indicating the number of async queries that are currently executing.
     /// </value>
     int QueriesRunning { get; }
-    #endregion
-
-    #region Protected Abstract Methods		
     /// <summary>
     /// Records, logs, or otherwise stores the exception information when an exception is caught.
     /// </summary>
@@ -62,5 +55,4 @@ public interface IRepository : IExceptionTracking
     /// The <see cref="Exception"/> instance that was caught.
     /// </param>
     void RecordException(Exception ex);
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO.Mru;
+namespace Provident.Foundations.IO.Mru;
 
 /// <summary>
 /// Provides the signature definition for a list or collection containing a list of MRU entries.

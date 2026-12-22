@@ -1,4 +1,4 @@
-﻿using Microsoft.Win32;
+using Microsoft.Win32;
 using System.Runtime.Versioning;
 
 namespace Provident.Foundations.IO.FileTypes;
@@ -8,14 +8,10 @@ namespace Provident.Foundations.IO.FileTypes;
 /// </summary>
 public class WindowsFileTypeProvider : IFileTypeProvider
 {
-    #region Private Member Declarations
     /// <summary>
     /// The file extension character.
     /// </summary>
     private const char ExtensionDot = '.';
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Gets the list of known file types with associated information.
     /// </summary>
@@ -46,9 +42,6 @@ public class WindowsFileTypeProvider : IFileTypeProvider
 
         return infoList;
     }
-    #endregion
-
-    #region Private Methods / Functions
     [SupportedOSPlatform("windows")]
     private static FileTypeInfo? ReadFileTypeInformation(RegistryKey? root, RegistryKey? extensionKey, string name)
     {
@@ -170,5 +163,4 @@ public class WindowsFileTypeProvider : IFileTypeProvider
         if (owp is not null)
             info.OpenWithProgIds.AddRange(owp.GetValueNames().Where(n => n.Length > 0));
     }
-    #endregion
 }

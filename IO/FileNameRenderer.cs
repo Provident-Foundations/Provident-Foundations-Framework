@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO;
+namespace Provident.Foundations.IO;
 
 /// <summary>
 /// Provides static methods and functions for rendering file and path names with
@@ -6,7 +6,6 @@
 /// </summary>
 public static class FileNameRenderer
 {
-    #region Private Static Members
 
     /// <summary>
     /// Is Windows Flag.
@@ -17,10 +16,6 @@ public static class FileNameRenderer
     /// Is Not Windows Flag.
     /// </summary>
     private static readonly bool _linuxOrMac;
-
-    #endregion
-
-    #region Static Constructor
     /// <summary>
     /// Performs static initialization.
     /// </summary>
@@ -35,9 +30,6 @@ public static class FileNameRenderer
             System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(
                 System.Runtime.InteropServices.OSPlatform.OSX);
     }
-    #endregion
-
-    #region Public Static Methods
     /// <summary>
     /// Rewrites the path and file name to the appropriate OS format.
     /// </summary>
@@ -103,5 +95,4 @@ public static class FileNameRenderer
                 path);
         }
     }
-    #endregion
 }

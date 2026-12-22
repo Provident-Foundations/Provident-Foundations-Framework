@@ -7,7 +7,6 @@ namespace Provident.Foundations.Abstractions.Logging;
 /// </summary>
 public abstract record StructuredLogRecordBase : DisposableRecordBase, ILogRecord
 {
-    #region Public Properties
     /// <summary>
     /// Gets or sets the date/time the record was created.
     /// </summary>
@@ -79,5 +78,4 @@ public abstract record StructuredLogRecordBase : DisposableRecordBase, ILogRecor
     /// A <see cref="string"/> value that represents the trace information for the record, if provided.
     /// </value>
     public virtual string? TraceInformation { get; set; }
-    #endregion
 }

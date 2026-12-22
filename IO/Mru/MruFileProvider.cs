@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 
 namespace Provident.Foundations.IO.Mru;
 
@@ -10,7 +10,6 @@ namespace Provident.Foundations.IO.Mru;
 /// <seealso cref="IMruProvider" />
 public class MruFileProvider : DisposableObjectBase, IMruProvider
 {
-    #region Private Member Declarations
     /// <summary>
     /// The entries list.
     /// </summary>
@@ -19,9 +18,6 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
     /// The name of the file where the MRU content is stored.
     /// </summary>
     private string? _fileName;
-    #endregion
-
-    #region Constructor / Dispose Methods    
     /// <summary>
     /// Initializes a new instance of the <see cref="MruFileProvider"/> class.
     /// </summary>
@@ -75,9 +71,6 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
         _fileName = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the reference to the list of entries.
     /// </summary>
@@ -124,10 +117,6 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
     ///   otherwise, <c>false</c>.
     /// </value>
     public bool UseLocalExecutionPath { get; set; }
-
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds the path and file name to the entries list.
     /// </summary>
@@ -237,7 +226,7 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
         if (sourceStream != null)
         {
             _entries?.Clear();
-            _entries = new MruFileEntryList(sourceStream);
+            _entries = [with(sourceStream)];
 
             sourceStream.Close();
             sourceStream.Dispose();
@@ -276,9 +265,6 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
             File.Move(tempFileName, fileToSave);
         }
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Determines the path and file name combination to use.
     /// </summary>
@@ -302,6 +288,4 @@ public class MruFileProvider : DisposableObjectBase, IMruProvider
         }
         return file;
     }
-
-    #endregion
 }

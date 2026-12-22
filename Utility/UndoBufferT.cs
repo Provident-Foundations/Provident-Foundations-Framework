@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 
 namespace Provident.Foundations.Utility;
 
@@ -8,21 +8,14 @@ namespace Provident.Foundations.Utility;
 /// <seealso cref="DisposableObjectBase" />
 public class UndoBuffer<T> : DisposableObjectBase
 {
-    #region Public Events        
     /// <summary>
     /// Occurs when the undo buffer changes.
     /// </summary>
     public event EventHandler? UndoBufferChanged;
-    #endregion
-
-    #region Private Member Declarations        
     /// <summary>
     /// The buffer/stack.
     /// </summary>
     private Stack<T>? _buffer;
-    #endregion
-
-    #region Constructor / Dispose Methods        
     /// <summary>
     /// Initializes a new instance of the <see cref="UndoBuffer{T}"/> class.
     /// </summary>
@@ -49,9 +42,6 @@ public class UndoBuffer<T> : DisposableObjectBase
         _buffer = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties        
     /// <summary>
     /// Gets a value indicating whether there is anything present in the undo buffer.
     /// </summary>
@@ -59,9 +49,6 @@ public class UndoBuffer<T> : DisposableObjectBase
     ///   <c>true</c> if the undo buffer has data; otherwise, <c>false</c>.
     /// </value>
     public bool HasData => _buffer!.Count > 0;
-    #endregion
-
-    #region Public Methods / Functions        
     /// <summary>
     /// Adds the specified item to the undo stack.
     /// </summary>
@@ -110,9 +97,6 @@ public class UndoBuffer<T> : DisposableObjectBase
         }
         return value;
     }
-    #endregion
-
-    #region Protected Event Methods        
     /// <summary>
     /// Raises the <see cref="UndoBufferChanged"/> event.
     /// </summary>
@@ -120,5 +104,4 @@ public class UndoBuffer<T> : DisposableObjectBase
     {
         UndoBufferChanged?.Invoke(this, EventArgs.Empty);
     }
-    #endregion
 }

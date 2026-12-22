@@ -7,7 +7,6 @@ namespace Provident.Foundations.Collections;
 /// <seealso cref="Exception"/>
 public class ExceptionCollection : List<Exception>, IDisposable, ICloneable
 {
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Initializes a new instance of the <see cref="ExceptionCollection"/> class.
     /// </summary>
@@ -58,9 +57,6 @@ public class ExceptionCollection : List<Exception>, IDisposable, ICloneable
         Dispose(true);
         GC.SuppressFinalize(this);
     }
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Creates a new object that is a copy of the current instance.
     /// </summary>
@@ -83,5 +79,4 @@ public class ExceptionCollection : List<Exception>, IDisposable, ICloneable
     {
         return Clone();
     }
-    #endregion
 }

@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO.Mru;
+namespace Provident.Foundations.IO.Mru;
 
 /// <summary>
 /// Provides a base class for implementing a list of MRU entries.
@@ -12,7 +12,6 @@
 public abstract class MruEntryList<T> : List<T>, IMruEntryList
     where T : IMruEntry
 {
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="MruEntryList{T}"/> class.
     /// </summary>
@@ -41,9 +40,6 @@ public abstract class MruEntryList<T> : List<T>, IMruEntryList
     {
         PopulateFromStream(sourceStream);
     }
-    #endregion
-
-    #region Protected Methods
     /// <summary>
     /// Creates and reads the record from the data source to be added to the current collection.
     /// </summary>
@@ -65,9 +61,6 @@ public abstract class MruEntryList<T> : List<T>, IMruEntryList
     /// The <typeparamref name="T"/> instance whose content is being saved.
     /// </param>
     protected abstract void WriteRecord(SafeBinaryWriter writer, T recordToWrite);
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Populates the list from  the provided stream instance.
     /// </summary>
@@ -128,5 +121,4 @@ public abstract class MruEntryList<T> : List<T>, IMruEntryList
         }
         writer.Flush();
     }
-    #endregion
 }

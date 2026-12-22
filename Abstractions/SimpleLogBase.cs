@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.IO;
+using Provident.Foundations.IO;
 using System.Diagnostics;
 using System.Text;
 
@@ -10,14 +10,10 @@ namespace Provident.Foundations.Abstractions;
 /// </summary>
 public abstract class SimpleLogBase : DisposableObjectBase
 {
-    #region Public Events
     /// <summary>
     /// Occurs when the log encounters an exception.
     /// </summary>
     public event UnhandledExceptionEventHandler? LoggerException;
-    #endregion
-
-    #region Private Member Declarations
     /// <summary>
     /// The default file name to use when one is not specified.
     /// </summary>
@@ -46,9 +42,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
     /// Flag to suspend writing to the log.
     /// </summary>
     private bool _suspend;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="SimpleLogBase"/> class.
     /// </summary>
@@ -99,9 +92,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
         _local = false;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets the log file name, if provided.
     /// </summary>
@@ -109,9 +99,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
     /// A string containing the name of the log file, or <b>null</b> if not specified.
     /// </value>
     public string? FileName => _fileName;
-    #endregion
-
-    #region Public Abstract Methods / Functions
     /// <summary>
     /// Formats the exception content into the log output to be written.
     /// </summary>
@@ -138,9 +125,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
     /// A string containing the content to be written, or <b>null</b>.
     /// </returns>
     protected abstract string? FormatFileHeader();
-    #endregion
-
-    #region Event Methods
     /// <summary>
     /// Raises the <see cref="LoggerException"/> event.
     /// </summary>
@@ -151,9 +135,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
     {
         LoggerException?.Invoke(this, new UnhandledExceptionEventArgs(ex, false));
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Logs the specified text to the output stream.
     /// </summary>
@@ -214,9 +195,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
             WriteException(ex, st.ToString());
         }
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     /// <summary>
     /// Writes the exception to the output stream.
     /// </summary>
@@ -255,9 +233,6 @@ public abstract class SimpleLogBase : DisposableObjectBase
     {
         _suspend = false;
     }
-    #endregion
-
-    #region Private Instance Methods / Functions
     /// <summary>
     /// Initializes the underlying stream objects for writing to the log.
     /// </summary>
@@ -342,5 +317,4 @@ public abstract class SimpleLogBase : DisposableObjectBase
             }
         }
     }
-    #endregion
 }

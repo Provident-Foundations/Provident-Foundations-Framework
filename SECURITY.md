@@ -2,20 +2,25 @@
 
 ## Supported Versions
 
-Use this section to tell people about which versions of your project are
-currently being supported with security updates.
+Security fixes are provided for the latest 11.98.x release of `Provident.Foundations`.
 
 | Version | Supported          |
 | ------- | ------------------ |
-| 5.1.x   | :white_check_mark: |
-| 5.0.x   | :x:                |
-| 4.0.x   | :white_check_mark: |
-| < 4.0   | :x:                |
+| 11.98.x | :white_check_mark: |
+| < 11.98 | :x:                |
 
 ## Reporting a Vulnerability
 
-Use this section to tell people how to report a vulnerability.
+Please report vulnerabilities privately through GitHub's private vulnerability reporting
+("Report a vulnerability" on the repository's Security tab) rather than in a public issue.
+Include the affected version, a description of the issue and, if possible, a minimal reproduction.
 
-Tell them where to go, how often they can expect to get an update on a
-reported vulnerability, what to expect if the vulnerability is accepted or
-declined, etc.
+Reports are acknowledged as soon as possible and you will be updated once the report has been
+assessed. Accepted reports are fixed in the next release and credited unless you ask otherwise.
+
+## Legacy cryptography
+
+`SuperCrypt` encrypts with `PasswordEncryptor` (Argon2id + AES-256-GCM). Its decryption also reads the
+legacy unauthenticated AES-CBC format with fixed-salt PBKDF2 key derivation that older versions wrote, so
+existing data stays readable. The legacy format is never written; re-encrypt legacy data by decrypting it
+and encrypting it again.

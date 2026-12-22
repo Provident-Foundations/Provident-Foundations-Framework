@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Enumerations;
+namespace Provident.Foundations.Enumerations;
 
 /// <summary>
 /// Provides a list of sort ordering options.

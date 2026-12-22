@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Networking.Events;
+namespace Provident.Foundations.Networking.Events;
 
 /// <summary>
 /// Provides an event arguments instnace for socket-error related events.

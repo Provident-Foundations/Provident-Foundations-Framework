@@ -11,7 +11,6 @@ namespace Provident.Foundations.Common;
 /// <seealso cref="DisposableObjectBase" />
 public class NameValuePair<T> : DisposableObjectBase
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The name to associate with the value.
     /// </summary>
@@ -20,9 +19,6 @@ public class NameValuePair<T> : DisposableObjectBase
     /// The value to associate with the name.
     /// </summary>
     private T? _value;
-    #endregion
-
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Initializes a new instance of the <see cref="NameValuePair{T}"/> class.
     /// </summary>
@@ -58,9 +54,6 @@ public class NameValuePair<T> : DisposableObjectBase
         _value = default;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Gets or sets the name.
     /// </summary>
@@ -83,5 +76,4 @@ public class NameValuePair<T> : DisposableObjectBase
         get => _value;
         set => _value = value;
     }
-    #endregion
 }

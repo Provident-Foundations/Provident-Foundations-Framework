@@ -7,21 +7,16 @@ namespace Provident.Foundations.Abstractions;
 /// </summary>
 public abstract class DisposableObjectBase : IDisposable
 {
-    #region Public Events
     /// <summary>
     /// Occurs when the instance is disposed.
     /// </summary>
     public event EventHandler? Disposed;
-    #endregion
 
-    #region Private Member Declarations
     /// <summary>
     /// Disposed flag.
     /// </summary>
     private bool _disposed;
-    #endregion
 
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="DisposableObjectBase"/> class.
     /// </summary>
@@ -42,18 +37,22 @@ public abstract class DisposableObjectBase : IDisposable
     {
         if (!_disposed && disposing)
         {
+            _disposed = true;
             OnDisposed(EventArgs.Empty);
         }
-        _disposed = true;
-
     }
+
     /// <summary>
     /// Performs application-defined tasks associated with freeing, releasing, or resetting unmanaged resources.
     /// </summary>
     public void Dispose()
     {
-        Dispose(true);
-        GC.SuppressFinalize(this);
+        if (_disposed)
+            return;
+
+        Dispose(true);
+        _disposed = true;
+        GC.SuppressFinalize(this);
     }
 
     /// <summary>
@@ -63,9 +62,6 @@ public abstract class DisposableObjectBase : IDisposable
     {
         Dispose(false);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets a value indicating whether this instance is disposed.
     /// </summary>
@@ -74,9 +70,6 @@ public abstract class DisposableObjectBase : IDisposable
     /// </value>
     [JsonIgnore()]
     protected bool IsDisposed => _disposed;
-    #endregion
-
-    #region Protected Event Methods
     /// <summary>
     /// Raises the <see cref="Disposed" /> event.
     /// </summary>
@@ -87,5 +80,4 @@ public abstract class DisposableObjectBase : IDisposable
     {
         Disposed?.Invoke(this, e);
     }
-    #endregion
 }

@@ -5,14 +5,10 @@ namespace Provident.Foundations.Abstractions.Logging;
 /// </summary>
 public class StructuredLogRecordCollection : ProvidenceCollectionBase<StructuredLogRecordBase>
 {
-    #region Private Member Declarations
     /// <summary>
     /// The synchronization root object used to synchronize access to the collection.
     /// </summary>
     private readonly Lock _syncRoot = new();
-    #endregion
-
-    #region Constructors
     /// <summary>
     /// Initializes a new instance of the <see cref="StructuredLogRecordCollection"/> class.
     /// </summary>
@@ -38,9 +34,6 @@ public class StructuredLogRecordCollection : ProvidenceCollectionBase<Structured
     public StructuredLogRecordCollection(IEnumerable<StructuredLogRecordBase> collection) : base(collection)
     {
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the structured log record at the specified index in a thread-safe manner.
     /// </summary>
@@ -70,9 +63,6 @@ public class StructuredLogRecordCollection : ProvidenceCollectionBase<Structured
             }
         }
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Adds a structured log record to the collection in a thread-safe manner.
     /// </summary>
@@ -181,5 +171,4 @@ public class StructuredLogRecordCollection : ProvidenceCollectionBase<Structured
             base.Reverse();
         }
     }
-    #endregion
 }

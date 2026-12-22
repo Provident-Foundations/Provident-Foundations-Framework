@@ -1,4 +1,4 @@
-﻿#if DEBUG
+#if DEBUG
 using Provident.Foundations.Constants;
 using Provident.Foundations.IO;
 using System.Diagnostics;
@@ -17,7 +17,6 @@ namespace Provident.Foundations.Logging;
 /// </remarks>
 public static class FoundationDebug
 {
-    #region Private Constants
     /// <summary>
     /// A string describing the date format for creating a log file name.
     /// </summary>
@@ -44,9 +43,6 @@ public static class FoundationDebug
     private const string DefaultThreadIdPrefix = "TID: ";
     private const string ElapsedPrefix = "Elapsed: ";
     private const string ElapsedSuffix = " tick(s).";
-    #endregion
-
-    #region Private Static Members
     /// <summary>
     /// Thread synchronization instance.
     /// </summary>
@@ -100,9 +96,6 @@ public static class FoundationDebug
     /// between each call.
     /// </summary>
     private static bool _useElapsedTime = true;
-    #endregion
-
-    #region Public Static Properties
     /// <summary>
     /// Gets or sets the date format for the output.
     /// </summary>
@@ -240,10 +233,6 @@ public static class FoundationDebug
             }
         }
     }
-
-    #endregion
-
-    #region Public Static Methods / Functions
     /// <summary>
     /// Signals a break point to an attached debugger.
     /// </summary>
@@ -353,7 +342,7 @@ public static class FoundationDebug
     {
         lock (_syncRoot)
         {
-            ProvidentDebugLogRecord log = new ProvidentDebugLogRecord
+            ProvidentDebugLogRecord log = new()
             {
                 DateTime = RenderDate(),
                 ElapsedTime = RenderElapsedTime(),
@@ -382,11 +371,6 @@ public static class FoundationDebug
             }
         }
     }
-    #endregion
-
-    #region Private Methods / Functions
-
-    #region Rendering Methods
     /// <summary>
     /// Renders the currnet date and time in the user-specified format.
     /// </summary>
@@ -427,7 +411,7 @@ public static class FoundationDebug
     /// </param>
     private static string RenderLogRecord(ProvidentDebugLogRecord record)
     {
-        StringBuilder builder = new StringBuilder(100);
+        StringBuilder builder = new(100);
 
         builder.Append(record.DateTime);
         builder.Append(CharacterConstants.TabChar);
@@ -452,7 +436,6 @@ public static class FoundationDebug
 
         return builder.ToString();
     }
-    #endregion
 
     /// <summary>
     /// Writes the content to an output file.
@@ -463,7 +446,5 @@ public static class FoundationDebug
     {
         _outputFile?.WriteLine(content);
     }
-
-    #endregion
 }
 #endif

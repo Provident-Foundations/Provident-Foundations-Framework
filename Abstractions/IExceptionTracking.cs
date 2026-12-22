@@ -8,7 +8,6 @@ namespace Provident.Foundations.Abstractions;
 /// <seealso cref="IDisposable" />
 public interface IExceptionTracking : IDisposable
 {
-    #region Properties
     /// <summary>
     /// Gets the reference to the list of exceptions that have been caught.
     /// </summary>
@@ -24,10 +23,6 @@ public interface IExceptionTracking : IDisposable
     ///   <c>true</c> if exceptions have been caught; otherwise, <c>false</c>.
     /// </value>
     bool HasExceptions { get; }
-
-    #endregion
-
-    #region Methods / Functions
     /// <summary>
     /// Adds the exception to the list.
     /// </summary>
@@ -40,5 +35,4 @@ public interface IExceptionTracking : IDisposable
     /// Clears the current exception list.
     /// </summary>
     void ClearExceptions();
-    #endregion
 }

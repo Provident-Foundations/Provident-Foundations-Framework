@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Common;
+using Provident.Foundations.Common;
 using Provident.Foundations.Converters;
 using Provident.Foundations.Enumerations;
 using System.IO.Compression;
@@ -13,7 +13,6 @@ namespace Provident.Foundations.IO;
 /// </summary>
 public static class SafeIO
 {
-    #region Private Win32 API Declarations		
     /// <summary>
     /// Closes the handle.
     /// </summary>
@@ -21,7 +20,9 @@ public static class SafeIO
     /// An <see cref="IntPtr"/> containing the specified handle.
     /// </param>
     [DllImport("kernel32.dll", SetLastError = true)]
+#pragma warning disable SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     private static extern void CloseHandle(IntPtr handle);
+#pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
 
     /// <summary>
     /// Creates the file.
@@ -36,7 +37,9 @@ public static class SafeIO
     /// <param name="templateFile">The template file.</param>
     /// <returns></returns>
     [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+#pragma warning disable SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     private static extern IntPtr CreateFile(string fileName, FileAccess access, FileShare share, IntPtr securityAttributes, FileMode creationDisposition, FileAttributes flagsAndAttributes, IntPtr templateFile);
+#pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
 
     /// <summary>
     /// Gets the file size ex.
@@ -45,10 +48,9 @@ public static class SafeIO
     /// <param name="fileSize">Size of the file.</param>
     /// <returns></returns>
     [DllImport("kernel32.dll", SetLastError = true)]
+#pragma warning disable SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     private static extern long GetFileSizeEx(IntPtr fileHandle, out long fileSize);
-    #endregion
-
-    #region Public Static Methods / Functions		
+#pragma warning restore SYSLIB1054 // Use 'LibraryImportAttribute' instead of 'DllImportAttribute' to generate P/Invoke marshalling code at compile time
     /// <summary>
     /// Copies the specified file to the specified location.
     /// </summary>
@@ -1181,5 +1183,4 @@ public static class SafeIO
         }
         return result;
     }
-    #endregion
 }

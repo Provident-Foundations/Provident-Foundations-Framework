@@ -9,14 +9,10 @@ namespace Provident.Foundations.Logging;
 /// </summary>
 public class SimpleStructuredLog : ExceptionTrackingBase, ILogger<SimpleStructuredLog>
 {
-    #region Private Member Declarations
     /// <summary>
     /// The collection in which to store the structured log records. This collection is used to maintain a record of all structured log entries made during the execution of the application.
     /// </summary>
     private StructuredLogRecordCollection? _recordCollection;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="SimpleStructuredLog"/> class. This constructor sets up the necessary components for structured logging and exception tracking.
     /// </summary>
@@ -42,9 +38,6 @@ public class SimpleStructuredLog : ExceptionTrackingBase, ILogger<SimpleStructur
         _recordCollection = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Logger Methods
     /// <summary>
     /// Begins a logical operation scope.
     /// </summary>
@@ -116,5 +109,4 @@ public class SimpleStructuredLog : ExceptionTrackingBase, ILogger<SimpleStructur
             _recordCollection.Add(newRecord);
         }
     }
-    #endregion
 }

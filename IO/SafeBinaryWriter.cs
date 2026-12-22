@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.IO;
 
 namespace Provident.Foundations.IO;
@@ -10,7 +10,6 @@ namespace Provident.Foundations.IO;
 /// <seealso cref="ISafeBinaryWriter" />
 public sealed class SafeBinaryWriter : ExceptionTrackingBase, ISafeBinaryWriter
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The underlying writer instance.
     /// </summary>
@@ -23,9 +22,6 @@ public sealed class SafeBinaryWriter : ExceptionTrackingBase, ISafeBinaryWriter
     /// The reference to the stream to be written to.
     /// </summary>
     private Stream? _outputStream;
-    #endregion
-
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Initializes a new instance of the <see cref="SafeBinaryWriter"/> class.
     /// </summary>
@@ -79,9 +75,6 @@ public sealed class SafeBinaryWriter : ExceptionTrackingBase, ISafeBinaryWriter
     {
         Dispose(true);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Returns the stream associated with the writer. It flushes all pending
     /// writes before returning. All subclasses should override Flush to
@@ -106,9 +99,6 @@ public sealed class SafeBinaryWriter : ExceptionTrackingBase, ISafeBinaryWriter
     /// The <see cref="BinaryWriter" /> instance being used to do the writing.
     /// </value>
     public BinaryWriter? Writer => _writer;
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Closes this writer and releases any system resources associated with the
     /// writer. Following a call to Close, any operations on the writer
@@ -676,5 +666,4 @@ public sealed class SafeBinaryWriter : ExceptionTrackingBase, ISafeBinaryWriter
             Exceptions?.Add(ex);
         }
     }
-    #endregion
 }

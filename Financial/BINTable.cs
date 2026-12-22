@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 
 namespace Provident.Foundations.Financial;
 
@@ -8,14 +8,10 @@ namespace Provident.Foundations.Financial;
 /// <seealso cref="DisposableObjectBase" />
 public sealed class BINTable : DisposableObjectBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The rule list.
     /// </summary>
     private BINRuleCollection? _ruleList;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="BINTable"/> class.
     /// </summary>
@@ -39,9 +35,6 @@ public sealed class BINTable : DisposableObjectBase
         _ruleList = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Gets the BIN rule that the specified card number matches.
     /// </summary>
@@ -76,5 +69,4 @@ public sealed class BINTable : DisposableObjectBase
 
         return matching;
     }
-    #endregion
 }

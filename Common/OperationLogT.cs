@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.Logging.Abstractions;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace Provident.Foundations.Common
 {
@@ -26,7 +26,7 @@ namespace Provident.Foundations.Common
                 Message = message
             });
         }
-        
+
         /// <summary>
         /// Adds a failure message to the log.
         /// </summary>

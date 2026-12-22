@@ -159,10 +159,10 @@ internal sealed class FrameCodec : IDisposable
     }
 
     private static byte RotateLeft(byte value, int amount) =>
-        (byte)((value << amount) | (value >> (8 - amount)));
+        (byte)(((value << amount) | (value >> (8 - amount))) & 0xFF);
 
     private static byte RotateRight(byte value, int amount) =>
-        (byte)((value >> amount) | (value << (8 - amount)));
+        (byte)(((value >> amount) | (value << (8 - amount))) & 0xFF);
 
     private void ComputeTag(ReadOnlySpan<byte> data, long index, bool isFinal, Span<byte> tag)
     {

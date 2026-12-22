@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Logging;
+namespace Provident.Foundations.Logging;
 
 /// <summary>
 /// Contains the structure for the <see cref="FoundationDebug"/>  structured log.

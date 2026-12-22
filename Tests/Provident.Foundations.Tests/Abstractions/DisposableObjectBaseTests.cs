@@ -31,6 +31,6 @@ public class DisposableObjectBaseTests
 		disposableProbe.Dispose();
 		Assert.True(disposableProbe.DisposedState);
 		Assert.Equal(1, eventsRaised);
-		Assert.Equal(2, disposableProbe.DisposeCalls);
+		Assert.Equal(1, disposableProbe.DisposeCalls);
 	}
 }

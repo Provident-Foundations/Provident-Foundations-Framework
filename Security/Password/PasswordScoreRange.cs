@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Security.Password;
+namespace Provident.Foundations.Security.Password;
 
 /// <summary>
 /// Lists the password strength categories that are currently supported.

@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Security.Memory;
+namespace Provident.Foundations.Security.Memory;
 
 /// <summary>
 /// Provides the implementation for securely storing a byte array in memory.
@@ -6,7 +6,6 @@
 /// <seealso cref="SecureMemoryItemBase{T}" />
 public sealed class SecureByteArray : SecureMemoryItemBase<byte[]>
 {
-    #region Constructors		
     /// <summary>
     /// Initializes a new instance of the <see cref="SecureByteArray"/> class.
     /// </summary>
@@ -46,9 +45,6 @@ public sealed class SecureByteArray : SecureMemoryItemBase<byte[]>
     public SecureByteArray(int iterations, byte[] value) : base(iterations, value)
     {
     }
-    #endregion
-
-    #region Protected Method Overrides
     /// <summary>
     /// Translates provided the byte array into a byte array.
     /// </summary>
@@ -75,6 +71,5 @@ public sealed class SecureByteArray : SecureMemoryItemBase<byte[]>
     {
         return value;
     }
-    #endregion
 }
 

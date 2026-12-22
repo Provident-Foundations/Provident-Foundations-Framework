@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Constants;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
@@ -17,7 +17,6 @@ public sealed class BinarySerializationReader<
         DynamicallyAccessedMemberTypes.PublicParameterlessConstructor |
         DynamicallyAccessedMemberTypes.PublicProperties)] T> : DisposableObjectBase
 {
-    #region Private Member Declarations
     /// <summary>
     /// The reader instance.
     /// </summary>
@@ -33,9 +32,6 @@ public sealed class BinarySerializationReader<
     /// The list of serialization properties.
     /// </summary>
     private List<SerializationProperty>? _serialProps;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="BinarySerializationReader{T}"/> class.
     /// </summary>
@@ -72,9 +68,6 @@ public sealed class BinarySerializationReader<
 
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Closes this instance, but does not close the underlying stream.
     /// </summary>
@@ -114,9 +107,6 @@ public sealed class BinarySerializationReader<
         return list;
 
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Reads the property list from the start of the stream.
     /// </summary>
@@ -474,5 +464,4 @@ public sealed class BinarySerializationReader<
         }
         return returnValue;
     }
-    #endregion
 }

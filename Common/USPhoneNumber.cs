@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Constants;
 using System.Text;
 
@@ -9,7 +9,6 @@ namespace Provident.Foundations.Common;
 /// </summary>
 public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable<USPhoneNumber>
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The country code value.
     /// </summary>
@@ -31,9 +30,6 @@ public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable
     /// The county code for the US.
     /// </summary>
     private const string CountryCodeUS = "1";
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="USPhoneNumber"/> class.
     /// </summary>
@@ -76,9 +72,6 @@ public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable
         _number = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets or sets the area code value for the phone number.
     /// </summary>
@@ -166,9 +159,6 @@ public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable
     }
 
     private static readonly char[] separator = ['.'];
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Creates a new object that is a copy of the current instance.
     /// </summary>
@@ -356,9 +346,6 @@ public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable
         }
         return returnValue;
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Parses the specified original data.
     /// </summary>
@@ -386,9 +373,6 @@ public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable
             }
         }
     }
-    #endregion
-
-    #region Private Static Methods / Functions
     /// <summary>
     /// Determines whether the specified string data contains only numbers.
     /// </summary>
@@ -522,6 +506,4 @@ public sealed class USPhoneNumber : DisposableObjectBase, ICloneable, IEquatable
             _number = null;
         }
     }
-
-    #endregion
 }

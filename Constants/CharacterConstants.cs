@@ -14,6 +14,14 @@ public static class CharacterConstants
     /// </summary>
     public const char BackslashChar = '\\';
     /// <summary>
+    /// The close bracket character.
+    /// </summary>
+    public const char CloseBracketChar = ']';
+    /// <summary>
+    /// The close curly bracket character.
+    /// </summary>
+    public const char CloseCurlyBracketChar = '}';
+    /// <summary>
     /// The close parenthesis string.
     /// </summary>
     public const char CloseParenChar = ')';
@@ -34,13 +42,30 @@ public static class CharacterConstants
     /// </summary>
     public const char DotChar = '.';
     /// <summary>
+    /// The double quote character.
+    /// </summary>
+    public const char DoubleQuoteChar = '"';
+    /// <summary>
     /// The null character.
     /// </summary>
     public const char NullChar = '\0';
     /// <summary>
+    /// The open bracket character.
+    /// </summary>
+    public const char OpenBracketChar = '[';
+    /// <summary>
+    /// The open curly bracket character.
+    /// </summary>
+    public const char OpenCurlyBracketChar = '{';
+
+    /// <summary>
     /// The open parenthesis string.
     /// </summary>
     public const char OpenParenChar = '(';
+    /// <summary>
+    /// The single quote character.
+    /// </summary>
+    public const char SingleQuoteChar = '\'';
     /// <summary>
     /// The forward slash string.
     /// </summary>
@@ -49,10 +74,6 @@ public static class CharacterConstants
     /// The space string.
     /// </summary>
     public const char SpaceChar = ' ';
-    /// <summary>
-    /// The single quote character.
-    /// </summary>
-    public const char SingleQuoteChar = '\'';
     /// <summary>
     /// The tab character.
     /// </summary>
@@ -115,10 +136,6 @@ public static class CharacterConstants
     /// </summary>
     public const string Linefeed = "\n";
     /// <summary>
-    /// The percent sign.
-    /// </summary>
-    public const string PercentSign = "%";
-    /// <summary>
     /// The open bracket string.
     /// </summary>
     public const string OpenBracket = "[";
@@ -130,6 +147,10 @@ public static class CharacterConstants
     /// The open parenthesis string.
     /// </summary>
     public const string OpenParen = "(";
+    /// <summary>
+    /// The percent sign.
+    /// </summary>
+    public const string PercentSign = "%";
     /// <summary>
     /// The semi colon string.
     /// </summary>

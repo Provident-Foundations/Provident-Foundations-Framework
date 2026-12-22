@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Abstractions;
+namespace Provident.Foundations.Abstractions;
 
 /// <summary>
 /// Provides the signature definition for an instance that contains the result of an attempt to execute an operation

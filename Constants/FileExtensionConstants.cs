@@ -5,7 +5,6 @@ namespace Provident.Foundations.Constants;
 /// </summary>
 public static class FileExtensionConstants
 {
-    #region MS Office Document Types
 
     /// <summary>
     /// Defines the file extension for a legacy MS Excel spreadsheet.
@@ -87,9 +86,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for an MS XML Paper Specification file.
     /// </summary>
     public const string ExtXps = "xps";
-    #endregion
-
-    #region Text File Types		
     /// <summary>
     /// Defines the file extension for comma-separated value text file.
     /// </summary>
@@ -106,9 +102,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for standard text file.
     /// </summary>
     public const string ExtTextFile = "txt";
-    #endregion
-
-    #region Executable and OS File Types		
     /// <summary>
     /// Defines the file extension for batch file
     /// </summary>
@@ -161,9 +154,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for Windows/Microsoft Installer file.
     /// </summary>
     public const string ExtWindowsInstallerFile = "msi";
-    #endregion
-
-    #region Common Image Files		
     /// <summary>
     /// Defines the file extension for bitmap image file.
     /// </summary>
@@ -204,9 +194,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for Windows Icon image file.
     /// </summary>
     public const string ExtWindowsIcon = "ico";
-    #endregion
-
-    #region Common Video Files		
     /// <summary>
     /// Defines the file extension for video file.
     /// </summary>
@@ -235,9 +222,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for Windows Movie file.
     /// </summary>
     public const string ExtWindowsMovieFile = "wmv";
-    #endregion
-
-    #region Common Compressed Data File Types		
     /// <summary>
     /// Defines the file extension for cabinet compression archive file.
     /// </summary>
@@ -258,9 +242,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for TAR+GZIP compression archive file.
     /// </summary>
     public const string ExtTarGZip = "tar.gz";
-    #endregion
-
-    #region Common Coding File Types		
     /// <summary>
     /// Defines the file extension for an ASP .NET page definition.
     /// </summary>
@@ -349,9 +330,6 @@ public static class FileExtensionConstants
     /// Defines the file extension for an Extensible Markup Language file.
     /// </summary>
     public const string ExtXmlFile = "xml";
-    #endregion
-
-    #region Common Generic File Types		
     /// <summary>
     /// Defines the file extension for binary data file.
     /// </summary>
@@ -396,5 +374,4 @@ public static class FileExtensionConstants
     /// Defines the file extension for general temporary file.
     /// </summary>
     public const string ExtTemporaryFile = "tmp";
-    #endregion
 }

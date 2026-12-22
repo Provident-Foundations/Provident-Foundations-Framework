@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.Logging;
 using System.Security.Cryptography;
 
@@ -13,7 +13,6 @@ namespace Provident.Foundations.Security.Memory;
 /// <seealso cref="DisposableObjectBase" />
 public abstract class SecureMemoryItemBase<T> : LoggableBase
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The default number of random number generator key iterations.
     /// </summary>
@@ -55,9 +54,6 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
     private int _storageLength = -1;
 
     private int _originalLength = -1;
-    #endregion
-
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Initializes a new instance of the <see cref="SecureMemoryItemBase{T}"/> class.
     /// </summary>
@@ -129,9 +125,6 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
         _iterations = 0;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Gets a value indicating whether this instance represents a <b>null</b> value.
     /// </summary>
@@ -183,9 +176,6 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
             }
         }
     }
-    #endregion
-
-    #region Protected Abstract Methods / Functions		
     /// <summary>
     /// Translates provided byte array into a value of <typeparamref name="T"/>.
     /// </summary>
@@ -204,9 +194,6 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
     /// A byte array representing the binary representation of the specified value.
     /// </returns>
     protected abstract byte[]? TranslateValueToBytes(T? value);
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Clears and removes the byte array acting as the storage for the memory item.
     /// </summary>
@@ -215,13 +202,11 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
         if (_storage != null && _storageLength > 0)
         {
             Array.Clear(_storage, 0, _storageLength);
-            _storage = null;
-            _storageLength = -1;
         }
+        _storage = null;
+        _storageLength = -1;
+        _originalLength = 0;
     }
-    #endregion
-
-    #region Private Methods / Functions		
     /// <summary>
     /// Initializes this instance for use.
     /// </summary>
@@ -299,7 +284,7 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
 
                 // Try to decrypt.
                 byte[]? interimData;
-
+                
                 try
                 {
                     int length = (int)sourceStream.Length;
@@ -385,6 +370,7 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
                 MemoryStream destinationStream = new(contentToEncrypt.Length * 2);
                 CryptoStream encryptionStream = new(destinationStream, _encryptor, CryptoStreamMode.Write);
                 BinaryWriter writer = new(encryptionStream);
+                Exception? writeFailureEx = null;
 
                 try
                 {
@@ -404,15 +390,22 @@ public abstract class SecureMemoryItemBase<T> : LoggableBase
                     LogError(ex);
                     _storage = null;
                     _storageLength = -1;
+                    writeFailureEx = ex;
+                }
+                finally
+                {
+
+                    writer.Dispose();
+                    encryptionStream.Dispose();
+                    destinationStream.Dispose();
+                    Array.Clear(contentToEncrypt, 0, contentToEncrypt.Length);
                 }
 
-                // Dispose.
-                writer.Dispose();
-                encryptionStream.Dispose();
-                destinationStream.Dispose();
-                Array.Clear(contentToEncrypt, 0, contentToEncrypt.Length);
+                if (writeFailureEx != null)
+                {
+                    System.Runtime.ExceptionServices.ExceptionDispatchInfo.Capture(writeFailureEx).Throw();
+                }
             }
         }
     }
-    #endregion
 }

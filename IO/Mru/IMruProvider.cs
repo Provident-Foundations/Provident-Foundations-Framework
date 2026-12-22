@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO.Mru;
+namespace Provident.Foundations.IO.Mru;
 
 /// <summary>
 /// Provides the mechanism for creating, containing, reading, and writing a list of MRU entries.

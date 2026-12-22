@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.IO.FileTypes;
+namespace Provident.Foundations.IO.FileTypes;
 
 /// <summary>
 /// Contains the information for a known file type.

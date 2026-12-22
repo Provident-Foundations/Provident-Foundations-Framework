@@ -21,7 +21,7 @@ public class PropertyAwareBaseTests
 	public void OnPropertyChanged_raises_event_with_named_property()
 	{
 		TestModel testModel = new TestModel();
-		PropertyChangedEventArgs raised = null;
+		PropertyChangedEventArgs? raised = null;
 		testModel.PropertyChanged += delegate(object? _, PropertyChangedEventArgs args)
 		{
 			raised = args;

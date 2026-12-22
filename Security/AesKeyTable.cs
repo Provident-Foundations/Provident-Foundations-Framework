@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Abstractions.Security;
 
 namespace Provident.Foundations.Security;
@@ -10,9 +10,6 @@ namespace Provident.Foundations.Security;
 /// <seealso cref="IKeyTable" />
 public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
 {
-    #region Private Member Declarations
-
-    #region Constants		
     /// <summary>
     /// The size of an AES 256-bit key and 128-bit Initialization vector as a single array.
     /// </summary>
@@ -25,7 +22,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
     /// The list length.
     /// </summary>
     private const int ListLength = 6;
-    #endregion
 
     /// <summary>
     /// The list of AES key and IV values.
@@ -35,9 +31,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
     /// The current enumeration index.
     /// </summary>
     private int _currentIndex = -1;
-    #endregion
-
-    #region Constructor / Dispose Methods		
     /// <summary>
     /// Initializes a new instance of the <see cref="AesKeyTable"/> class.
     /// </summary>
@@ -132,9 +125,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
         _currentIndex = -1;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties		
     /// <summary>
     /// Gets the primary key data.
     /// </summary>
@@ -177,9 +167,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
     /// A byte array containing the senary (6th) key data.
     /// </value>
     public byte[] Senary => ReadKeyByIndex(5);
-    #endregion
-
-    #region Public Methods / Functions		
     /// <summary>
     /// Clears the key data from memory.
     /// </summary>
@@ -219,7 +206,7 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
             _currentIndex = 0;
         }
 
-        return EmptyIfNull(ReadKeyByIndex(_currentIndex), KeyIVSize);
+        return ReadKeyByIndex(_currentIndex);
     }
 
     /// <summary>
@@ -241,9 +228,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
     {
         _currentIndex = -1;
     }
-    #endregion
-
-    #region Public Static Methods / Functions		
     /// <summary>
     /// Creates an AES Key table with randomly generated key and IV pairs.
     /// </summary>
@@ -273,9 +257,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
         CryptoUtil.SecureClear(keyData);
         return table;
     }
-    #endregion
-
-    #region Private Methods / Functions		
     /// <summary>
     /// Reads the key value at the specified index.
     /// </summary>
@@ -293,35 +274,7 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
             keyData = _keyData[index].ConcatenateKeyIVData();
         }
 
-        // If the key data is null, return an empty array.
-        keyData ??= new byte[KeyIVSize];
-
-        return keyData!;
+        // Never fall back to an all-zero key: missing key material is a hard error.
+        return keyData ?? throw new InvalidOperationException($"Key data is not available at index {index}.");
     }
-
-    /// <summary>
-    /// Returns a copy of the content of the original data, if present, or returns an empty array.
-    /// </summary>
-    /// <param name="originalData">
-    /// The reference to the original byte array whose contents are to be returned.
-    /// </param>
-    /// <param name="expectedSize">
-    /// An integer specifying the expected size of the returned array.
-    /// </param>
-    /// <returns>
-    /// A copy of the original byte array, if not null; otherwise, returns an empty array of the expected size.
-    /// </returns>
-    private static byte[] EmptyIfNull(byte[]? originalData, int expectedSize)
-    {
-        var data = new byte[expectedSize];
-
-        if (originalData != null)
-        {
-            Array.Copy(originalData, 0, data, 0, expectedSize);
-        }
-
-        return data;
-    }
-
-    #endregion
 }

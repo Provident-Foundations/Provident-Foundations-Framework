@@ -33,7 +33,13 @@ public sealed class PasswordEncryptor : IPasswordEncryptor
     {
     }
 
-    /// <summary>Creates an encryptor with the given options.</summary>
+    /// <summary>Creates an encryptor with the specified options.</summary>
+    /// <param name="options">The cost limits, password policy, and key-derivation queue settings to use.</param>
+    /// <remarks>
+    /// The options are validated before this instance is created. Decryption cost limits must permit the
+    /// configured encryption cost.
+    /// </remarks>
+    /// <exception cref="ArgumentNullException"><paramref name="options"/> is <see langword="null"/>.</exception>
     /// <exception cref="ArgumentException">The options are inconsistent.</exception>
     public PasswordEncryptor(PasswordEncryptionOptions options)
         : this(options,
@@ -71,6 +77,8 @@ public sealed class PasswordEncryptor : IPasswordEncryptor
     public PasswordEncryptionOptions Options => _options;
 
     /// <inheritdoc />
+    /// <param name="plaintext">The data to encrypt. The caller remains responsible for wiping it after use.</param>
+    /// <param name="password">The password used to derive the encryption key.</param>
     /// <exception cref="ArgumentException">
     /// The password is shorter than <see cref="PasswordEncryptionOptions.MinPasswordLength"/> or contains
     /// invalid characters.
@@ -98,6 +106,9 @@ public sealed class PasswordEncryptor : IPasswordEncryptor
     }
 
     /// <inheritdoc />
+    /// <param name="encrypted">The encrypted blob to decrypt.</param>
+    /// <param name="password">The password used to derive the decryption key.</param>
+    /// <returns>The original plaintext. Wipe this buffer as soon as it is no longer needed.</returns>
     public byte[] Decrypt(ReadOnlySpan<byte> encrypted, ReadOnlySpan<char> password)
     {
         var header = EncryptedBlobHeader.Read(encrypted, _options.Limits);

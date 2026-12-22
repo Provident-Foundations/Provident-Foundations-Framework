@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using Provident.Foundations.Enumerations;
 using System.Text.Json.Serialization;
 
@@ -9,7 +9,6 @@ namespace Provident.Foundations.States;
 /// </summary>
 public sealed class USState : DisposableObjectBase
 {
-    #region Dispose Method
     /// <summary>
     /// Releases unmanaged and - optionally - managed resources.
     /// </summary>
@@ -21,7 +20,6 @@ public sealed class USState : DisposableObjectBase
         Name = null;
         base.Dispose(disposing);
     }
-    #endregion
 
     /// <summary>
     /// Gets or sets the postal abbreviation for the State.

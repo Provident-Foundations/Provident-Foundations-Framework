@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Security.Password;
+namespace Provident.Foundations.Security.Password;
 
 /// <summary>
 /// Contains the results of a password analysis.

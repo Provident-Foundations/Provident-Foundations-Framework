@@ -1,4 +1,4 @@
-﻿namespace Provident.Foundations.Networking.Events.Delegates;
+namespace Provident.Foundations.Networking.Events.Delegates;
 
 /// <summary>
 /// Provides the event handler delegate definition for handling TCP client events.

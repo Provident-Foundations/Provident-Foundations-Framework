@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Abstractions;
+using Provident.Foundations.Abstractions;
 using System.Security;
 
 namespace Provident.Foundations.IO;
@@ -9,7 +9,6 @@ namespace Provident.Foundations.IO;
 /// </summary>
 public sealed class TextFile : DisposableObjectBase
 {
-    #region Private Member Declarations		
     /// <summary>
     /// The underlying file stream instance.
     /// </summary>
@@ -26,9 +25,6 @@ public sealed class TextFile : DisposableObjectBase
     /// The file name.
     /// </summary>
     private string? _fileName;
-    #endregion
-
-    #region Constructor / Dispose Methods
     /// <summary>
     /// Initializes a new instance of the <see cref="TextFile"/> class.
     /// </summary>
@@ -68,9 +64,6 @@ public sealed class TextFile : DisposableObjectBase
         _fileName = null;
         base.Dispose(disposing);
     }
-    #endregion
-
-    #region Public Properties
     /// <summary>
     /// Gets a value indicating whether the file can be read.
     /// </summary>
@@ -112,9 +105,6 @@ public sealed class TextFile : DisposableObjectBase
     ///   <c>true</c> if the file is open; otherwise, <c>false</c>.
     /// </value>
     public bool IsOpen => _stream != null;
-    #endregion
-
-    #region Public Methods / Functions
     /// <summary>
     /// Closes the file, if open.
     /// </summary>
@@ -435,9 +425,6 @@ public sealed class TextFile : DisposableObjectBase
         }
         return success;
     }
-    #endregion
-
-    #region Private Methods / Functions
     /// <summary>
     /// Attempts to create the internal <see cref="StreamReader"/> instance.
     /// </summary>
@@ -561,5 +548,4 @@ public sealed class TextFile : DisposableObjectBase
         }
         return success;
     }
-    #endregion
 }

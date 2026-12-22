@@ -1,4 +1,4 @@
-﻿using Provident.Foundations.Networking.Tcp;
+using Provident.Foundations.Networking.Tcp;
 
 namespace Provident.Foundations.Networking.Events;
 
