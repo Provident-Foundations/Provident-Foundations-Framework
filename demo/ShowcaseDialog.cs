@@ -765,6 +765,14 @@ public sealed class ShowcaseDialog : Form
                 continue;
             }
             var invoice = existing ?? new ShowcaseInvoice { Date = DateTime.Today };
+            if (existing is not null)
+            {
+                foreach (var payment in _data.Payments.Where(item => item.Reference.Equals(invoice.InvoiceNumber, StringComparison.OrdinalIgnoreCase)))
+                {
+                    payment.Reference = invoiceNumber;
+                    payment.Customer = customer;
+                }
+            }
             invoice.Customer = customer;
             invoice.InvoiceNumber = invoiceNumber;
             invoice.Total = total;
