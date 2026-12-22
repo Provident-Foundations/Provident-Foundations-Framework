@@ -1,4 +1,4 @@
-namespace Provident.Foundations.Extensions;
+namespace Provident.Foundations;
 
 /// <summary>
 /// Provides static math functions, like <see cref="System.Math"/>

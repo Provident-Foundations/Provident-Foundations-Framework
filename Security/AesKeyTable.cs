@@ -274,9 +274,6 @@ public sealed class AesKeyTable : DisposableObjectBase, IKeyTable
             keyData = _keyData[index].ConcatenateKeyIVData();
         }
 
-        // If the key data is null, return an empty array.
-        keyData ??= new byte[KeyIVSize];
-
         // Never fall back to an all-zero key: missing key material is a hard error.
         return keyData ?? throw new InvalidOperationException($"Key data is not available at index {index}.");
     }

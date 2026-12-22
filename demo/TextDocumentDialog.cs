@@ -210,6 +210,10 @@ namespace Provident.Foundations.Demo.UI
                         _saved = true;
                     }
                 }
+                else
+                {
+                    return SaveAs();
+                }
             }
             return _saved;
         }
@@ -227,6 +231,7 @@ namespace Provident.Foundations.Demo.UI
             if (fileName is not null)
             {
                 _fileName = fileName;
+                _saved = false;
                 Save();
             }
             return _saved;
@@ -241,7 +246,6 @@ namespace Provident.Foundations.Demo.UI
         {
             // The main text box.
             MainText.KeyPress += HandleGenericChangeEvent;
-            MainText.MouseUp += HandleGenericChangeEvent;
             MainText.TextChanged += HandleGenericChangeEvent;
             MainText.ChangeUICues += HandleGenericNoTextChangeEvent;
             MainText.Invalidated += HandleGenericNoTextChangeEvent;    
@@ -253,6 +257,10 @@ namespace Provident.Foundations.Demo.UI
             // Find Text Menu Items / Buttons
             TextEditMenuFind.Click += HandleFindButtonClick;
             FindButton.Click += HandleFindButtonClick;
+            UndoButton.Click += HandleUndoClick;
+            CopyButton.Click += HandleCopyClick;
+            CutButton.Click += HandleCutClick;
+            PasteButton.Click += HandlePasteClick;
 
         }
 
@@ -263,7 +271,6 @@ namespace Provident.Foundations.Demo.UI
         {
             // The main text box.
             MainText.KeyPress -= HandleGenericChangeEvent;
-            MainText.MouseUp -= HandleGenericChangeEvent;
             MainText.TextChanged -= HandleGenericChangeEvent;
             MainText.ChangeUICues -= HandleGenericNoTextChangeEvent;
             MainText.Invalidated -= HandleGenericNoTextChangeEvent;
@@ -273,9 +280,12 @@ namespace Provident.Foundations.Demo.UI
             FontSizeList.SelectedIndexChanged -= HandleFontSpecChanged;
 
             // Find Text Menu Items / Buttons
-            TextEditMenuFind.Click += HandleFindButtonClick;
-            FindButton.Click += HandleFindButtonClick;
-
+            TextEditMenuFind.Click -= HandleFindButtonClick;
+            FindButton.Click -= HandleFindButtonClick;
+            UndoButton.Click -= HandleUndoClick;
+            CopyButton.Click -= HandleCopyClick;
+            CutButton.Click -= HandleCutClick;
+            PasteButton.Click -= HandlePasteClick;
         }
 
         /// <summary>
@@ -421,6 +431,84 @@ namespace Provident.Foundations.Demo.UI
             SetPostloadState();
             SetState();
         }
+
+        /// <summary>
+        /// Handles the event when the Undo button or menu item is clicked.
+        /// </summary>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
+        private void HandleUndoClick(object? sender, EventArgs e)
+        {
+            if (MainText.CanUndo)
+            {
+                SetPreloadState();
+                MainText.Undo();
+                SetPostloadState();
+            }
+        }
+
+        /// <summary>
+        /// Handles the event when the Cut button or menu item is clicked.
+        /// </summary>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
+        private void HandleCutClick(object? sender, EventArgs e)
+        {
+            if (MainText.SelectionLength > 0)
+            {
+                SetPreloadState();
+                MainText.Cut();
+                SetPostloadState();
+            }
+        }
+
+        /// <summary>
+        /// Handles the event when the Copy button or menu item is clicked.
+        /// </summary>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
+        private void HandleCopyClick(object? sender, EventArgs e)
+        {
+            if (MainText.SelectionLength > 0)
+            {
+                SetPreloadState();
+                MainText.Copy();
+                SetPostloadState();
+            }
+
+        }
+
+        /// <summary>
+        /// Handles the event when the Paste button or menu item is clicked.
+        /// </summary>
+        /// <param name="sender">
+        /// The object raising the event.
+        /// </param>
+        /// <param name="e">
+        /// An <see cref="EventArgs"/> event arguments instance containing the event data.
+        /// </param>
+        private void HandlePasteClick(object? sender, EventArgs e)
+        {
+            if (Clipboard.ContainsText())
+            {
+                SetPreloadState();
+                MainText.Paste();
+                SetPostloadState();
+            }
+        }
+
         #endregion
 
         #region Private Methods / Functions

@@ -261,7 +261,7 @@
             // TextMainToolbar
             // 
             TextMainToolbar.Items.AddRange(new ToolStripItem[] { UndoButton, UndoSeperator, CutButton, CopyButton, PasteButton, DeleteButton, ClipboardSeperator, FindButton, InsertDateButton, FontSeperator, ToolbarFontLabel, FontList, FontSizeList });
-            TextMainToolbar.Location = new Point(0, 24);
+            TextMainToolbar.Location = new Point(0, 0);
             TextMainToolbar.Name = "TextMainToolbar";
             TextMainToolbar.RenderMode = ToolStripRenderMode.Professional;
             TextMainToolbar.Size = new Size(1040, 25);
@@ -438,11 +438,12 @@
             MainText.BorderStyle = BorderStyle.None;
             MainText.Dock = DockStyle.Fill;
             MainText.HideSelection = false;
-            MainText.Location = new Point(0, 49);
+            MainText.Location = new Point(0, 25);
             MainText.Multiline = true;
             MainText.Name = "MainText";
+            MainText.Padding = new Padding(5, 5, 5, 0);
             MainText.ScrollBars = ScrollBars.Both;
-            MainText.Size = new Size(1040, 667);
+            MainText.Size = new Size(1040, 691);
             MainText.TabIndex = 3;
             MainText.VisualStylesMode = VisualStylesMode.Latest;
             // 

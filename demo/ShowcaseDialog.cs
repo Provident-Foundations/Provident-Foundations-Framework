@@ -221,7 +221,7 @@ public sealed class ShowcaseDialog : Form
 
     private void ResizePageContent()
     {
-        int width = Math.Max(360, _pageHost.ClientSize.Width - 35);
+        int width = System.Math.Max(360, _pageHost.ClientSize.Width - 35);
         foreach (Control page in _pageHost.Controls)
         {
             page.Width = width;
@@ -248,11 +248,11 @@ public sealed class ShowcaseDialog : Form
             FlowDirection = FlowDirection.TopDown,
             WrapContents = false,
             Padding = new Padding(0, 0, 10, 12),
-            Width = Math.Max(360, _pageHost.ClientSize.Width - 25)
+            Width = System.Math.Max(360, _pageHost.ClientSize.Width - 25)
         };
     }
 
-    private int PageWidth => Math.Max(360, _pageHost.ClientSize.Width - 45);
+    private int PageWidth => System.Math.Max(360, _pageHost.ClientSize.Width - 45);
 
     private GroupBox Section(string title, Control content, int? height = null)
     {

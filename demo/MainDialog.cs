@@ -107,7 +107,7 @@ public partial class MainDialog : Form
         CreateNewTextFileButton.Click += HandleCreateNewTextClicked;
         OpenTextFileButton.Click += HandleOpenTextClicked;
         SaveButton.Click += HandleSaveClicked;
-        SaveAllButton.Click += HandleSaveAsClicked;
+        SaveAllButton.Click += HandleSaveAllClicked;
 
         var showcaseMenu = new ToolStripMenuItem("&Showcase");
         string[] showcasePages =
@@ -142,7 +142,7 @@ public partial class MainDialog : Form
         CreateNewTextFileButton.Click -= HandleCreateNewTextClicked;
         OpenTextFileButton.Click -= HandleOpenTextClicked;
         SaveButton.Click -= HandleSaveClicked;
-        SaveAllButton.Click -= HandleSaveAsClicked;
+        SaveAllButton.Click -= HandleSaveAllClicked;
     }
 
     /// <summary>
@@ -264,6 +264,7 @@ public partial class MainDialog : Form
         SetState();
 
     }
+
     /// <summary>
     /// Handles the event when the File->New Text File menu option is clicked.
     /// </summary>
@@ -279,7 +280,27 @@ public partial class MainDialog : Form
     }
 
     /// <summary>
-    /// Handles the event when the File->New Text File menu option is clicked.
+    /// Handles the event when the File->Save All menu option is clicked.
+    /// </summary>
+    /// <param name="sender"></param>
+    /// <param name="e"></param>
+    private void HandleSaveAllClicked(object? sender, EventArgs e)
+    {
+        SetPreloadState();
+
+        foreach(Form child in MdiChildren)
+        {
+            if (child is TextDocumentDialog dialog)
+            {
+                dialog.Save();
+            }
+        }
+        SetPostloadState();
+        SetState();
+    }
+    /// <summary>
+    /// 
+    /// Handles the event when the File->Exit menu option is clicked.
     /// </summary>
     /// <param name="sender"></param>
     /// <param name="e"></param>
@@ -297,7 +318,9 @@ public partial class MainDialog : Form
             SetPostloadState();
             SetState();
         }
+        Close();
     }
+
     /// <summary>
     /// Handles the event when a child window is closed.
     /// </summary>
