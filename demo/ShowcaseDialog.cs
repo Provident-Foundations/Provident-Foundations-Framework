@@ -589,6 +589,7 @@ public sealed class ShowcaseDialog : Form
                 customer.Phone = fields[4].Text.Trim();
                 customer.Notes = fields[5].Text.Trim();
                 if (existing is null) _data.Customers.Add(customer);
+                _data.Customers.ResetBindings();
                 RefreshCustomerGrid();
                 UpdateCurrentPage();
                 AddLog($"Customer {customer.FullName} saved.");
