@@ -1,9 +1,9 @@
-namespace Provident.Foundations;
+namespace System;
 
 /// <summary>
-/// Provides static math functions, like <see cref="System.Math"/>
+/// Provides extensions to static math functions, for the <see cref="System.Math"/> class.
 /// </summary>
-public static class Math
+public static class MathExt
 {
     /// <summary>
     /// Calculates the percentage value from the provided values.

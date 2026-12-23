@@ -47,7 +47,7 @@ internal sealed class FramedBitSplicer : IBitShuffler
         int inputOffset = 0, outputOffset = HEADER_SIZE;
         for (long index = 0; ; index++)
         {
-            var count = System.Math.Min(CHUNK_SIZE, data.Length - inputOffset);
+            var count = Math.Min(CHUNK_SIZE, data.Length - inputOffset);
             var isFinal = count < CHUNK_SIZE;
             codec.Encode(data.Slice(inputOffset, count), output.AsSpan(outputOffset, count + TAG_SIZE), index, isFinal);
             inputOffset += count;
